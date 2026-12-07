@@ -1,0 +1,15 @@
+# Material de terceros (apuntes, libros, PDF, páginas guardadas): queda solo en la compu.
+# Las carpetas de cada tema se versionan con su README; los originales y los textos extraídos, no.
+0*_*/originales/
+0*_*/texto/
+0*_*/web/
+00_Planificacion/
+
+# Configuración local de herramientas
+.claude/
+.vercel/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

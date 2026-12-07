@@ -1,0 +1,54 @@
+/* ===== PLANO: valores exactos de Veta ===== */
+[data-tema=plano]{
+  color-scheme:dark;
+  --bg:#143a78; --grid:rgba(219,231,255,.07); --side:#0f2e62; --panel:#0f2e62;
+  --txt:#dbe7ff; --txt2:#8fb0e6; --line:rgba(143,176,230,.35); --hover:rgba(219,231,255,.08);
+  --acc:#ffd23f; --acc-soft:rgba(255,210,63,.12);
+  --ficha:#ffd23f; --ficha-txt:#10244a; --ficha-hover:#ffe07a;
+  --track:rgba(143,176,230,.25); --tema-tit:#ffd23f;
+  --sheet:#f7f9ff; --ink:#10244a; --ink2:#4f6083; --sheet-line:#c6d2e8; --shadow:rgba(6,22,52,.35);
+  --opt-bg:#ffffff; --opt-line:#8796b3; --opt-hover:#e6edfb;
+  --ok:#0f7a4f; --ok-bg:#dcf5e8; --ok-ink:#0a5637;
+  --bad:#b3261e; --bad-bg:#fde7e4; --bad-ink:#7c1a14;
+  --clave-bg:#fff6d1; --clave-line:#e9b500; --clave-mark:#c99a00;
+  --ojo-bg:#fdecea; --ojo-line:#b3261e; --mark:#fff0b3;
+  /* Plano se queda fiel a Veta: sin tira de color por tema, barras amarillas */
+  --tira:0px; --n-col:var(--txt2); --bar-col:var(--ficha);
+  --t1:#ffd23f; --t2:#ffd23f; --t3:#ffd23f; --t4:#ffd23f; --t5:#ffd23f; --t6:#ffd23f; --t7:#ffd23f;
+}
+/* ===== FINAL: Claro y Noche, hermanos de Veta con un color por tema =====
+   Claro = papel de plano (descanso) + sombra dura sólida en tinta azul + barra lateral más marcada.
+   Noche = Veta de noche (fiel) + sombra dura sólida + paleta de temas alineada con Claro.
+   Cada tema de la materia conserva el mismo tono en ambos temas:
+   t1 azul · t2 ocre/tostado · t3 petróleo · t4 violeta · t5 frambuesa/rosa · t6 oliva · t7 magenta/orquídea.
+   Ninguno es rojo, verde ni amarillo: esos quedan para error, acierto y ficha. */
+[data-tema=claro]{
+  color-scheme:light;
+  --bg:#e3e9f2; --grid:rgba(20,58,120,.085); --side:#cdd9ec; --panel:#f0f3f8;
+  --txt:#10244a; --txt2:#475a7c; --line:#b9c6da; --hover:rgba(20,58,120,.07);
+  --acc:#1b4a9c; --acc-soft:rgba(27,74,156,.12);
+  --ficha:#f8cd3c; --ficha-txt:#10244a; --ficha-hover:#fad865;
+  --track:#cdd7e6; --tema-tit:#143a78;
+  --sheet:#f6f7fa; --ink:#10244a; --ink2:#4b5c7e; --sheet-line:#c3cee0; --shadow:#56709f;
+  --opt-bg:#fbfbfd; --opt-line:#8494b0; --opt-hover:#e4ebf6;
+  --ok:#0f7a4f; --ok-bg:#d9f0e3; --ok-ink:#0a5637;
+  --bad:#b3261e; --bad-bg:#f9e3df; --bad-ink:#7c1a14;
+  --clave-bg:#fbf0c6; --clave-line:#dcaa0a; --clave-mark:#b48700;
+  --ojo-bg:#f9e5e2; --ojo-line:#b3261e; --mark:#f9e7a0;
+  --t1:#2f63b8; --t2:#a3591c; --t3:#0b6f86; --t4:#6a4bbd; --t5:#ad3b6b; --t6:#687318; --t7:#94279c;
+}
+[data-tema=noche]{
+  color-scheme:dark;
+  --bg:#0d2148; --grid:rgba(143,176,230,.06); --side:#0a1a3a; --panel:#0a1a3a;
+  --txt:#d6e3fb; --txt2:#8aa6d6; --line:rgba(143,176,230,.28); --hover:rgba(214,227,251,.07);
+  --acc:#f5cb45; --acc-soft:rgba(245,203,69,.11);
+  --ficha:#f2c94c; --ficha-txt:#0b1d40; --ficha-hover:#f7d872;
+  --track:rgba(143,176,230,.20); --tema-tit:#edcc68;
+  --sheet:#132c5a; --ink:#e1eaff; --ink2:#9fb5dc; --sheet-line:#2f4c82; --shadow:#061430;
+  --opt-bg:#0f2550; --opt-line:#5a77ab; --opt-hover:#1b3668;
+  --ok:#4cc38a; --ok-bg:#0f3a35; --ok-ink:#c4f2dc;
+  --bad:#ef6b5e; --bad-bg:#43192a; --bad-ink:#ffd6d0;
+  --clave-bg:#32321f; --clave-line:#e0b52e; --clave-mark:#f2c94c;
+  --ojo-bg:#3d1c29; --ojo-line:#ef6b5e; --mark:#4b4222;
+  --t1:#7fb0ff; --t2:#e0a85a; --t3:#4fc9dc; --t4:#b29cff; --t5:#f592b8; --t6:#a9cc5a; --t7:#d884f0;
+}
