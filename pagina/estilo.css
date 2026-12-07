@@ -79,7 +79,9 @@ a{color:var(--acc)}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:1px solid var(--txt2);border-radius:2px;padding:.55rem 1rem}
 button:hover:not(:disabled){background:var(--hover);border-color:var(--txt)}
 button:disabled{cursor:default;opacity:.55}
-:focus-visible{outline:3px solid var(--ficha);outline-offset:2px}
+/* Anillo de foco: amarillo sobre fondo oscuro; azul en Claro y dentro de las hojas, donde el amarillo no se ve */
+:focus-visible{outline:3px solid var(--foco,var(--ficha));outline-offset:2px}
+[data-tema=claro]{--foco:#1b4a9c}
 [tabindex="-1"]:focus{outline:none}
 h1,h2,h3{font-family:var(--disp);font-weight:500;line-height:1.25;margin:0}
 .sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -105,7 +107,7 @@ nav.menu a .cnt{margin-left:auto;font:.75rem var(--mono);color:var(--txt2)}
 .selt{display:flex;gap:4px;margin:6px 0 10px}
 .selt button{font-size:.8rem;padding:.3rem .6rem}
 .selt button[aria-pressed=true]{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
-main{max-width:800px;width:100%;margin:0 auto;padding:40px 32px 90px}
+main{max-width:800px;width:100%;min-width:0;margin:0 auto;padding:40px 32px 90px}
 main.ancho{max-width:960px}
 /* Modo foco: en sesión y examen se oculta la barra lateral */
 body.foco .shell{grid-template-columns:minmax(0,1fr)}
@@ -187,6 +189,7 @@ h2.sec{font-size:1.4rem;margin:34px 0 12px}
 /* ===== Hojas (pregunta, lección, tarjeta) ===== */
 .hoja{background:var(--sheet);color:var(--ink);box-shadow:8px 8px 0 var(--shadow);padding:26px 30px 28px;margin-bottom:22px}
 .hoja a{color:var(--ink-acc)}
+.hoja :focus-visible{outline-color:var(--ink-acc)}
 .hoja button{border-color:var(--opt-line);color:var(--ink)}
 .hoja button:hover:not(:disabled){background:var(--opt-hover);border-color:var(--ink)}
 .hoja .pri{border-color:var(--ink-acc);color:var(--ink-acc)}
@@ -409,10 +412,13 @@ kbd{font:.78rem var(--mono);border:1px solid var(--line);padding:0 5px;border-ra
 /* Caso de estudio sobre la pregunta */
 .escenario{margin:8px 0 4px;background:var(--clave-bg);border-left:4px solid var(--clave-line);font-size:.95rem}
 .escenario summary{cursor:pointer;padding:8px 14px;font:500 1.02rem var(--disp);color:var(--ink)}
+.pensa summary:focus-visible,.extra summary:focus-visible,.escenario summary:focus-visible{outline-offset:-3px}
 .escenario>div{padding:0 14px 10px}
 .escenario>div p{margin:.3em 0}
 .tag.nivel{border-style:dashed}
 .tag.nivel.n3{border:1px solid var(--ink-acc);color:var(--ink-acc)}
+.tag.fuera{border:1px dashed var(--ink2)}
+.tag.fuera::before{content:"○ "}
 /* Desarrollo */
 .des .qq{font-size:1.45rem;margin:10px 0 12px}
 .des label.consigna{display:block;margin:0 0 6px}
@@ -436,7 +442,7 @@ kbd{font:.78rem var(--mono);border:1px solid var(--line);padding:0 5px;border-ra
   .camino li{grid-template-columns:2rem minmax(0,1fr)}
   .camino button{grid-column:2;justify-self:start}
   .u-m{margin-left:0}
-  .shell{grid-template-columns:1fr}
+  .shell{grid-template-columns:minmax(0,1fr)} /* 1fr dejaría que una tabla o un pre ancho estire toda la página */
   aside.lat{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px 16px}
   .marca b{font-size:1.6rem}
   nav.menu{flex-direction:row;flex-wrap:wrap;gap:0 2px}
@@ -456,17 +462,36 @@ kbd{font:.78rem var(--mono);border:1px solid var(--line);padding:0 5px;border-ra
   .desglose li{grid-template-columns:1fr 3.5rem}
   .desglose li .barra{display:none}
 }
+/* Celular angosto: tablas un poco más compactas para que menos necesiten scroll */
+@media (max-width:420px){
+  .tabla table{font-size:.85rem}
+  .tabla th,.tabla td{padding:6px}
+  .tabla th{font-size:.9rem}
+}
+/* Tablas de 3+ columnas en celular: cada fila es una ficha; la 1.ª celda hace de título y las demás llevan su encabezado */
+@media (max-width:600px){
+  .tabla.pila table,.tabla.pila tbody,.tabla.pila tr,.tabla.pila td{display:block;width:auto}
+  .tabla.pila thead{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .tabla.pila tr{padding:8px 0 10px;border-bottom:1px solid var(--sheet-line)}
+  .tabla.pila tr:first-child{border-top:1.5px solid var(--ink)}
+  .tabla.pila td{border:0;padding:2px 0}
+  .tabla.pila td:first-child{font:500 1.05rem/1.3 var(--disp);padding-bottom:4px}
+  .tabla.pila td:not(:first-child)[data-label]:not([data-label=""])::before{content:attr(data-label) ": ";font-weight:700;color:var(--ink2)}
+  .tabla.pila td:empty{display:none}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* ===== Impresión (Resumen y lecciones) ===== */
 @media print{
+  /* En papel, siempre la paleta clara (si no, con Noche los títulos salen casi blancos). (0,1,1) le gana a [data-tema=…] */
+  html[data-tema]{color-scheme:light;--txt:#000;--txt2:#444;--line:#bbb;--acc:#1b4a9c;--sheet:#fff;--ink:#000;--ink2:#444;--ink-acc:#1b4a9c;--sheet-line:#bbb;--opt-bg:#fff;--opt-hover:#eef2f8;--opt-line:#888;--clave-bg:#fbf0c6;--clave-line:#dcaa0a;--clave-mark:#b48700;--ojo-bg:#f9e5e2;--ojo-line:#b3261e;--mark:#f9e7a0;--ok:#0f7a4f;--ok-bg:#d9f0e3;--ok-ink:#0a5637;--bad:#b3261e;--bad-bg:#f9e3df;--bad-ink:#7c1a14}
   body{background:#fff;color:#000;font-size:11.5pt}
   aside.lat,.noprint,.acc,.navlec,.control,.atajos{display:none!important}
   .shell{display:block}
   main{max-width:none;padding:0}
   .hoja{box-shadow:none;padding:0;background:#fff;color:#000}
   .caja{break-inside:avoid}
-  .extra .ex{display:block}
+  .pensa .ver{display:none}
   h2,h3{break-after:avoid}
   a{color:#000;text-decoration:none}
 }

@@ -19,8 +19,10 @@ function fuera(h) { return '<div class="caja fuera"><b class="t">Fuera del mater
 function fig(src, alt, pie) { return '<figure class="fig"><img src="img/' + src + '" alt="' + alt.replace(/"/g, '&quot;') + '" loading="lazy">' + (pie ? '<figcaption>' + pie + '</figcaption>' : '') + '</figure>'; }
 /* Figura con SVG propio (dibujado con currentColor y las clases .s-* de estilo.css) */
 function figsvg(svg, pie) { return '<figure class="fig svg">' + svg + (pie ? '<figcaption>' + pie + '</figcaption>' : '') + '</figure>'; }
-/* Tabla: tabla(['Col 1','Col 2'], [['a','b'],['c','d']]) */
+/* Tabla: tabla(['Col 1','Col 2'], [['a','b'],['c','d']]).
+   Con 3 columnas o más, en celular cada fila se apila como ficha y cada celda muestra su encabezado (data-label). */
 function tabla(cab, filas) {
-  return '<div class="tabla"><table><thead><tr>' + cab.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>' +
-    filas.map(function (f) { return '<tr>' + f.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+  var lab = cab.map(function (c) { return String(c).replace(/<[^>]+>/g, '').replace(/"/g, '&quot;').trim(); });
+  return '<div class="tabla' + (cab.length >= 3 ? ' pila' : '') + '"><table><thead><tr>' + cab.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    filas.map(function (f) { return '<tr>' + f.map(function (c, k) { return '<td data-label="' + (lab[k] || '') + '">' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
 }

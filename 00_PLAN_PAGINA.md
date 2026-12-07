@@ -29,27 +29,30 @@ Analicé el repo **FTInform/VETA** (página de AyD II). Funciona muy bien como h
 | Un solo estilo (plano técnico) | **Se conserva el estilo de Veta como tema principal ("Plano")** y se suman dos alternativas sobre la misma base, con un color por tema: **Claro** (plano impreso en papel) y **Noche** (Veta de noche). Se elige en la barra lateral y queda guardado. Ver §7. |
 | Portada tipo **tablero/benchmark** con 4 métricas, 5 botones de modo, mapa, examen y sync | Portada **de un solo foco**: un número de avance, un botón "seguir", y la lista de temas. Lo demás, un nivel más abajo. |
 | Un único `index.html` de **424 KB** con fuentes en base64 (difícil de editar) | **Varios archivos chicos** (`datos/01-tgs.js`, etc.) que se siguen abriendo con doble clic. Sin build. Ver §6. |
-| Parcial armado sobre las 10 preguntas reales del parcial de AyD II | Depende de si tenés **parciales o guías** de AyD I (decisión pendiente). |
-| El avance se mide por lecciones leídas | **Porcentaje de completitud** que combina lecciones, preguntas y tarjetas. Ver §3. |
+| Parcial armado sobre las 10 preguntas reales del parcial de AyD II | Sección **Desarrollo** con 46 preguntas armadas desde el material, con respuesta modelo y puntos clave. |
+| El avance se mide por lecciones leídas | **Porcentaje de completitud** que combina lecciones, preguntas, tarjetas y desarrollo. Ver §3. |
 
 ---
 
 ## 2. Secciones
 
 ```
-Inicio · Temas · Practicar · Examen rápido · Tarjetas · Resumen · Glosario
+Inicio · Temas · Practicar · Examen rápido · Tarjetas · Desarrollo · Resumen · Glosario · Cómo estudiar
 ```
+
+El detalle vigente de cada sección está en `pagina/README.md` («Qué hay»).
 
 | Sección | Qué hay |
 |---|---|
-| **Inicio** | Avance total (%), botón **"Seguí donde quedaste"**, botón **"Una pregunta al azar"**, lista de los 7 temas con su % y su estado. Abajo, discreto: tema más flojo y "Mis errores (n)". |
-| **Temas** | Los 7 temas → lecciones cortas (5-8 min). Cada lección: *En pocas palabras* → contenido → *Para memorizar* → 3 preguntas de control. Al terminarlas se marca como leída. |
-| **Practicar** | Elegís temas y tipo de pregunta. Modos: **Sesión de 10**, **Solo nuevas**, **Mis errores**, **Por qué (V/F)**, **Todas**. Feedback inmediato con explicación. |
+| **Inicio** | Avance total (%), botón **"Seguí donde quedaste"**, **Para repasar hoy**, botón **"Una pregunta al azar"**, lista de los 8 temas con su % y su estado. Abajo, discreto: tema más flojo y "Mis errores (n)". |
+| **Temas** | Los 8 temas → lecciones cortas (5-9 min). Cada lección: *En pocas palabras* → objetivos → contenido (cajas *Definición*, tablas, *Pensalo antes de seguir*, desplegable *Para ampliar*) → *Para memorizar* → 3 preguntas de control. Al terminarlas se marca como leída. |
+| **Practicar** | Elegís temas, tipo de pregunta y nivel. Modos: **Sesión de 10**, **Para repasar hoy**, **Solo nuevas**, **Mis errores**, **Todas** y **Una al azar**. Feedback inmediato con explicación. |
 | **Examen rápido** | 15 preguntas **al azar de todos los temas** (o de los que elijas), **sin feedback hasta el final**, reloj visible opcional. Nota /10, desglose por tema y las que fallaste con su explicación. Variante **"Examen largo"** (30). |
 | **Tarjetas** | Concepto ↔ definición. Filtro por tema. Repetición espaciada simple (ver §3). |
 | **Resumen** | El `00_RESUMEN_GENERAL.md` convertido en página, con índice lateral e **imprimible / PDF**. |
 | **Glosario** | Buscador de todos los términos (sin tildes, sin mayúsculas), con link a la lección. |
-| *(Desarrollo / Parcial)* | Solo si conseguimos preguntas de parcial o guías de AyD I. Mismo esquema que Veta: escribir → respuesta modelo → puntos clave. |
+| **Desarrollo** | 46 preguntas para el parcial y la defensa oral. Mismo esquema que Veta: escribir → respuesta modelo → puntos clave. |
+| **Cómo estudiar** | Guía: el método en tres pasos, la plantilla de respuesta, el camino de cada tema, una semana tipo, antes del parcial y la defensa oral. |
 
 **Atajos de teclado:** `1-7` elegir opción · `Enter` comprobar / siguiente · `Espacio` dar vuelta tarjeta · `R` pregunta al azar · `Esc` salir de la sesión.
 
@@ -61,9 +64,10 @@ Inicio · Temas · Practicar · Examen rápido · Tarjetas · Resumen · Glosari
 
 ### Porcentaje de completitud (por tema y total)
 ```
-completitud(tema) = 40% · lecciones leídas / lecciones del tema
-                  + 40% · preguntas dominadas / preguntas del tema
-                  + 20% · tarjetas sabidas / tarjetas del tema
+completitud(tema) = 35% · lecciones leídas / lecciones del tema
+                  + 35% · preguntas dominadas / preguntas del tema (incluidas las de los casos)
+                  + 15% · tarjetas sabidas / tarjetas del tema
+                  + 15% · desarrollo (según los puntos clave marcados)
 
 total = promedio de los temas ponderado por la cantidad de contenido
 ```
@@ -76,9 +80,9 @@ total = promedio de los temas ponderado por la cantidad de contenido
 - Las opciones **siempre se mezclan** (como Veta).
 
 ### Repaso espaciado (simple, sin estrés)
-- Cada pregunta y tarjeta está en una **caja 0-3** (Leitner). Acertar sube una caja; fallar vuelve a 0.
+- Cada pregunta y tarjeta está en una **caja 0-4**. Un acierto la sube una caja y el próximo repaso vence en 1, 3, 7 o 15 días. Un error la vuelve a 0 (vence ya).
 - "Mis errores" = caja 0 vista al menos una vez.
-- El modo **"Repaso del día"** prioriza cajas bajas. No hay rachas ni notificaciones (para no distraer).
+- Todo lo vencido aparece en **Para repasar hoy** (Inicio y Practicar). No hay rachas ni notificaciones (para no distraer).
 
 ### Guardado
 - `localStorage` con clave `ayd1-v1`.
@@ -104,34 +108,9 @@ total = promedio de los temas ponderado por la cantidad de contenido
 
 ## 5. Formato de los datos
 
-Un archivo por tema. Ejemplo (`datos/04-requerimientos.js`):
-
-```js
-TEMA({
-  id: 'ir', n: 4, t: 'Ingeniería de requerimientos',
-  c: 'Qué necesita el cliente y cómo se documenta',
-  lecciones: [
-    { id: 'ir1', t: 'Qué es un requisito',
-      pp: 'Un requisito es una condición o capacidad que…',        // En pocas palabras
-      html: `<p>…</p>${clave('…')}${ojo('…')}`,                      // contenido
-      mem: 'IEEE: usuario · sistema · documento',                    // Para memorizar
-      chk: [ /* 3 preguntas de control */ ] }
-  ],
-  preguntas: [
-    { l:'ir3', t:'ord', q:'Ordená las actividades de la IR.',
-      o:['Extracción','Análisis','Especificación','Validación'],
-      w:'Primero se descubren, se analizan, se documentan y se validan.' },
-    { l:'ir2', t:'s', q:'¿Qué tipo de requisito es "responder en menos de 2 s"?',
-      o:['No funcional de producto','Funcional','Organizacional','Del dominio'],
-      n:[null,'No describe un servicio.','No sale de políticas de la empresa.','No sale del área de aplicación.'],
-      w:'Es una restricción de eficiencia (desempeño) del producto.' }
-  ],
-  tarjetas: [ ['ERS','Especificación de Requisitos de Software…','ir5'] ],
-  desarrollo: [ /* opcional */ ]
-});
-```
+Un archivo por tema (`datos/NN-tema.js`) que llama a `TEMA({...})`. El formato vigente (campos, tipos, ayudantes y estilo simple y directo) está en `pagina/DATOS.md`; se valida con `node herramientas/validar.js`.
 - La **primera opción es siempre la correcta** en el archivo; la página las mezcla (igual que Veta).
-- `fuente:` opcional en cada ítem (ej. `'Sommerville cap. 5'`), y `fuera:true` para lo que no sale del material.
+- `src` obligatorio en cada lección y pregunta (ej. `'Sommerville, cap. 5'`), y `fuera:true` para lo que no sale del material.
 
 ---
 
@@ -190,7 +169,7 @@ Los tres temas comparten **todo** el CSS de Veta: retícula, marca stencil con r
 | Bien / mal | `#0a5637` sobre `#d9f0e3` · `#7c1a14` sobre `#f9e3df` | `#c4f2dc` sobre `#0f3a35` · `#ffd6d0` sobre `#43192a` |
 | Caja clave / ojo | `#fbf0c6` borde `#dcaa0a` · `#f9e5e2` borde `#b3261e` | `#32321f` borde `#e0b52e` · `#3d1c29` borde `#ef6b5e` |
 
-**Más color: un color por tema de la materia** (tira izquierda de la fila, número, barra de avance y rombito de la etiqueta de la pregunta). Cada tema conserva el mismo tono en Claro y en Noche, y ninguno es rojo, verde ni amarillo, porque esos colores quedan para error, acierto y ficha:
+**Más color: un color por tema de la materia** (tira izquierda de la fila, número, barra de avance y rombito de la etiqueta de la pregunta). Cada tema conserva el mismo tono en Claro y en Noche, y ninguno es rojo, verde ni amarillo, porque esos colores quedan para error, acierto y ficha. La excepción es el Tema 8, que se sumó después y hoy usa un verde (`--t8` en `estilo.css`):
 
 | Tema | Color | Claro | Noche |
 |---|---|---|---|
@@ -201,6 +180,7 @@ Los tres temas comparten **todo** el CSS de Veta: retícula, marca stencil con r
 | 5 DFD | frambuesa | `#ad3b6b` | `#f592b8` |
 | 6 Orientación a objetos | oliva | `#687318` | `#a9cc5a` |
 | 7 Calidad y auditoría | magenta | `#94279c` | `#d884f0` |
+| 8 Patrones de diseño | verde (excepción) | `#2e7d4f` | `#6fd39a` |
 
 Plano se queda **igual que Veta**: barras amarillas y sin tira de color. Si después se quiere, se le pueden activar los mismos colores de tema.
 
@@ -249,9 +229,9 @@ Plano se queda **igual que Veta**: barras amarillas y sin tira de color. Si desp
 
 ---
 
-## 10. Decisiones pendientes
-1. **Nombre** de la página. Ideas: *Cimiento* (AyD I es la base de AyD II/Veta), *Trazo*, *Plano*, *Base*. Por ahora la página usa **Cimiento** (se cambia en `index.html` y en `document.title` de `app.js`).
-2. **Repo:** ¿uno nuevo (recomendado) o una carpeta dentro de VETA?
-3. **Parcial:** ¿tenés preguntas de parciales o guías de AyD I? Con eso se arma la sección de desarrollo y se priorizan temas.
-4. **Huecos de material:** ¿sumamos fuentes para UML/casos de uso, diccionario de datos y modelos de proceso, o se queda con lo que hay (marcado como "fuera del material")?
-5. ~~¿Modo noche sí o no?~~ Resuelto: tema **Plano** (Veta) por defecto, con Claro y Noche como alternativas.
+## 10. Decisiones (resueltas)
+1. **Nombre:** Cimiento (AyD I es la base de AyD II/Veta). Se cambia en `index.html` y en `document.title` de `app.js`.
+2. **Repo:** propio (`cimiento-ayd1`).
+3. **Desarrollo:** construido (46 preguntas con respuesta modelo y puntos clave).
+4. **Huecos de material:** UML no entra (lo confirmó la cátedra). Los huecos que quedan están en `00_PLANIFICACION_VS_MATERIAL.md`.
+5. **Modo noche:** tema **Plano** (Veta) por defecto, con Claro y Noche como alternativas.

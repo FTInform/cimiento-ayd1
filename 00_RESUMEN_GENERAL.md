@@ -53,7 +53,7 @@ La **TGS (Teoría General de Sistemas)** es una forma de estudiar la realidad mi
 | Complejidad | **Simples** → **complejos** |
 | Gobierno | **Gobernados** (dirigidos desde afuera) / **autogobernados** (se corrigen solos → cibernética) |
 
-**Conceptos fundamentales** (Flórez-Thomas)
+**Conceptos fundamentales**
 - **Interacción:** las relaciones son de ida y vuelta; si cambia un elemento, cambia el sistema.
 - **Globalidad:** el sistema tiene cualidades que no tienen las partes (**sinergia**).
   - **Emergencias:** propiedades nuevas que aparecen al formar el sistema → "el todo es **más** que la suma".
@@ -61,7 +61,7 @@ La **TGS (Teoría General de Sistemas)** es una forma de estudiar la realidad mi
 - **Organización:** la disposición de las relaciones; **transforma, produce, reúne y mantiene**.
 - **Complejidad:** cantidad de elementos, interacciones y estados posibles. **No es lo mismo que complicación.**
 
-**Glosario esencial** (Arnold-Osorio)
+**Glosario esencial**
 | Concepto | Definición corta |
 |---|---|
 | **Ambiente** | Sucesos y condiciones que influyen sobre el sistema. |
@@ -91,7 +91,7 @@ La **TGS (Teoría General de Sistemas)** es una forma de estudiar la realidad mi
 | **Variedad / variabilidad** | Cantidad de elementos / máximo de relaciones posibles. |
 | **Viabilidad** | Capacidad de sobrevivir y adaptarse a un medio que cambia. |
 
-**Principios** (Flórez-Thomas)
+**Principios**
 - **Estructurales:** límite · categorías de elementos · almacenamiento · red de comunicación.
 - **Funcionales:** flujos · compuertas (centros de decisión) · discontinuidades (umbrales) · feedback.
 - **Umbrales:** manifestación (aparece un fenómeno) · extinción (deja de funcionar) · divergencia (cambia la velocidad, no el sentido) · inversión (cambia el sentido) · saturación (capacidad máxima).
@@ -106,14 +106,14 @@ La **TGS (Teoría General de Sistemas)** es una forma de estudiar la realidad mi
 ### Ojo
 - "Retroalimentación negativa" **no** es algo malo: es la que estabiliza.
 - Complejo ≠ complicado.
-- Los dos papers explican la entropía con matices distintos; si te preguntan, definí y citá la idea general (tendencia al desorden).
+- La entropía aparece con dos vocabularios para la misma idea: **entropía / negentropía**, o **entropía positiva** (el desorden le gana al sistema; típico de los cerrados) / **entropía negativa o negantropía** (el sistema contrarresta el desorden; típico de los seres vivos).
 
 ---
 
 ## 2. Modelos de proceso (paradigmas de desarrollo)
 
 ### En pocas palabras
-Son formas de **organizar las etapas** del desarrollo de software (análisis, diseño, codificación, pruebas, mantenimiento). Cada modelo maneja distinto **el riesgo y el cambio**.
+Un **modelo de proceso** (o paradigma de desarrollo) es una forma de **organizar las etapas** del desarrollo de software (análisis, diseño, codificación, pruebas, mantenimiento): en qué orden se hacen y si se repiten. No hay uno correcto para todo: cada modelo maneja distinto **el riesgo y el cambio**.
 
 ### Ideas clave
 | Modelo | Cómo funciona | Cuándo conviene | Debilidad |
@@ -139,7 +139,7 @@ Son formas de **organizar las etapas** del desarrollo de software (análisis, di
 ## 3. Metodologías ágiles
 
 ### En pocas palabras
-Son formas de desarrollar que priorizan **entregar software que funciona seguido**, **colaborar con el cliente** y **adaptarse al cambio**, con equipos chicos y motivados, en vez de planificar todo al principio y documentar de más.
+Las **metodologías ágiles** son formas de desarrollar software en **ciclos cortos**: se entrega seguido **software que funciona**, el cliente opina en cada entrega y las decisiones se toman **sobre la marcha**. Su base es el **Manifiesto ágil** (4 valores y 12 principios). Las más conocidas son **XP** y **Scrum**.
 
 ### Ideas clave
 **Manifiesto ágil — 4 valores** (se valora lo de la izquierda **más que** lo de la derecha)
@@ -163,6 +163,8 @@ Son formas de desarrollar que priorizan **entregar software que funciona seguido
 10. **Simplicidad**.
 11. Equipos **autoorganizados**.
 12. El equipo **reflexiona** y se ajusta a intervalos regulares.
+
+**Ciclo ágil** (5 pasos que se repiten): análisis de los requisitos → planificación de las actividades → reunión del equipo → producción (sprints) → análisis, documentación y lanzamiento. No es obligatorio: es la guía habitual.
 
 **Características del proceso ágil:** flexibilidad, adaptación a los cambios, fluidez, colaboración, respeto mutuo, enfoque común, resolución de problemas, competencias.
 
@@ -191,6 +193,7 @@ Son formas de desarrollar que priorizan **entregar software que funciona seguido
 
 ### Ojo
 - El manifiesto **no** dice que la documentación o los planes no sirvan: dice que se valoran **menos** que lo otro.
+- Lo ágil pone la entrega por encima del análisis y el diseño, pero no los elimina.
 - ⚠️ El apunte PDF trae unos "12 principios" (cliente como objetivo, flexibilidad, prototipos, soporte, coordinación…) que **no son los oficiales**. Usá los de arriba.
 
 ---
@@ -198,7 +201,7 @@ Son formas de desarrollar que priorizan **entregar software que funciona seguido
 ## 4. Ingeniería de requerimientos (IR)
 
 ### En pocas palabras
-Es el proceso de **descubrir, analizar, documentar y validar** lo que el cliente necesita que haga el sistema, para obtener una **especificación correcta y completa** que sirva de **acuerdo** entre cliente y desarrolladores.
+Un **requisito** es una condición o capacidad que el sistema tiene que tener: algo que hace o una restricción que respeta. La **ingeniería de requisitos (IR)** es el proceso de **descubrir, documentar y mantener** los requisitos de un sistema de forma **sistemática y repetible**. Su resultado es la **ERS**, el documento que sirve de **acuerdo** entre el cliente y los desarrolladores.
 
 ### Ideas clave
 **Requisito (IEEE)**
@@ -206,14 +209,7 @@ Es el proceso de **descubrir, analizar, documentar y validar** lo que el cliente
 2. Condición o capacidad que debe tener un **sistema** para cumplir un contrato, estándar u otro documento formal.
 3. La **representación documentada** de 1 o 2.
 
-**Definiciones de IR por autor**
-| Autor | Idea |
-|---|---|
-| Cátedra | Proceso de desarrollar una especificación de software; principios, métodos, técnicas y herramientas para descubrir, documentar y mantener requisitos de forma **sistemática y repetible**. |
-| **Zave** | Rama que establece **objetivos, funciones y restricciones** del sistema. |
-| **Boehm** | Disciplina para una especificación **completa, consistente y no ambigua**, base de acuerdos. |
-| **Loucopoulos** | Trabajo **iterativo y cooperativo** de análisis del problema, documentación y validación. |
-| **Leite** | Intercambio de **puntos de vista** para modelar lo que el sistema hará. |
+**Otras definiciones de IR:** el material trae otras (Zave, Boehm, Loucopoulos, Leite). Subrayan matices: objetivos y restricciones del sistema, una especificación completa y no ambigua, un trabajo iterativo y cooperativo, el intercambio de puntos de vista. Para el examen, usá la de la cátedra (arriba).
 
 **Tipos de requisitos**
 - **De usuario:** en **lenguaje natural** y diagramas simples, para gente sin conocimientos técnicos.
@@ -234,7 +230,7 @@ Es el proceso de **descubrir, analizar, documentar y validar** lo que el cliente
 **Actividades (cátedra)**
 1. **Extracción** (elicitación): descubrir los requisitos.
 2. **Análisis:** estudiarlos, detectar problemas, buscar alternativas, discutirlos con el cliente.
-3. **Especificación:** documentarlos ("pasar en limpio"), con estándares como **UML**.
+3. **Especificación:** documentar lo acordado con el nivel de detalle adecuado ("pasar en limpio").
 4. **Validación:** verificar que sean **consistentes y completos**; control **interno** (equipo) y **externo** (cliente).
 
 **Otros procesos**
@@ -247,16 +243,18 @@ Es el proceso de **descubrir, analizar, documentar y validar** lo que el cliente
 **Técnicas de elicitación**
 - **Entrevistas** (la más usada): **preparación** (estudiar el dominio, elegir a quién entrevistar —de arriba hacia abajo—, objetivo, agenda) → **realización** (apertura, desarrollo de **máx. 2 h**, **20 % habla el entrevistador / 80 % el entrevistado**, cierre) → **análisis**. Preguntas **abiertas** (responde con sus palabras) o **cerradas** (elige entre opciones).
 - **Brainstorming:** 4 a 10 personas con un jefe de sesión. Fases: **preparación → generación** (no se critica, se buscan muchas ideas, se combinan) **→ consolidación** (revisar, descartar, priorizar) **→ documentación**.
-- **Casos de uso:** de **Jacobson**, hoy en **UML**. Secuencia de interacciones entre el sistema (como **caja negra**) y **actores** (personas u otros sistemas). Son fáciles de entender para el usuario y sirven de base para las pruebas.
+- **Casos de uso:** descripción de una secuencia de interacciones entre el sistema (visto como **caja negra**) y los **actores** (personas u otros sistemas). Los entiende el usuario y sirven de base para las pruebas. No confundir con un **evento**: algo atómico que pasa afuera del sistema (una entrada, un proceso, una salida). Un caso de uso puede agrupar varios eventos.
 - **JAD** (IBM, 1977): reuniones grupales de 2-4 días con clientes y usuarios; dinámica de grupo, ayudas visuales, proceso organizado, documentos "lo que se ve es lo que se obtiene".
 - Grabaciones de audio/video, observación, prototipos, cuestionarios, estudio de documentación.
 
 **Cómo redactar requisitos:** formato estándar · lenguaje consistente · resaltar lo importante · evitar la jerga técnica. Alternativas al lenguaje natural: lenguaje estructurado, **PDL** (parecido a un lenguaje de programación), notaciones gráficas, especificaciones matemáticas.
 
-**ERS según IEEE 830**
+La **ERS** (especificación de requisitos del software) es el **documento oficial** que dice qué se les pide a los desarrolladores. Incluye los requisitos del usuario y los del sistema.
+
+**Secciones de la ERS (IEEE 830)**
 1. **Introducción:** propósito, ámbito, definiciones, referencias, visión general.
 2. **Descripción general:** perspectiva del producto, funciones, características de los usuarios, restricciones, suposiciones y dependencias, requisitos futuros.
-3. **Requisitos específicos:** interfaces externas, funciones, rendimiento, restricciones de diseño, atributos del sistema, otros.
+3. **Requisitos específicos:** interfaces externas, funciones, rendimiento, restricciones de diseño, atributos del sistema, otros. Cada requisito lleva un **identificador único** (R1, 3.2.1…).
 4. **Apéndices.**
 
 **Características de una buena ERS:** **correcta · no ambigua · completa · consistente · clasificada · verificable · modificable · trazable** (hacia atrás: de dónde salió; hacia adelante: qué componente lo implementa).
@@ -271,14 +269,14 @@ Es el proceso de **descubrir, analizar, documentar y validar** lo que el cliente
 ### Ojo
 - "Requisito" y "requerimiento" son sinónimos; "extracción" = "elicitación".
 - Palabras como *a veces, bien, adecuado, rápido* hacen que un requisito **no sea verificable**.
-- Validar ≠ el último paso aislado: también se valida durante la elicitación y la especificación.
+- Para la cátedra, la **validación** es la **etapa final** (control interno del equipo y externo del cliente). Igual conviene validar también antes, durante la elicitación y la especificación, cuando corregir es más barato.
 
 ---
 
 ## 5. Análisis estructurado: Diagramas de Flujo de Datos (DFD)
 
 ### En pocas palabras
-Un **DFD** muestra **cómo se mueven los datos** dentro de un sistema: de dónde vienen, qué procesos los transforman, dónde se guardan y a dónde van. No muestra **el orden** ni la lógica de control.
+Un **DFD (diagrama de flujo de datos)** es un dibujo que muestra cómo se mueven los **datos** en un sistema: por dónde entran, qué procesos los transforman, dónde se guardan y por dónde salen. Mira los datos, no los procedimientos del programa.
 
 ### Ideas clave
 - **Historia:** **Constantine y Yourdon** (1970s, *Structured Design*); **DeMarco, Gane y Sarson** estandarizan los símbolos. Desde **UML** (1990s) son un complemento de alto nivel.
@@ -320,7 +318,7 @@ Un **DFD** muestra **cómo se mueven los datos** dentro de un sistema: de dónde
 ## 6. Orientación a objetos
 
 ### En pocas palabras
-El sistema se piensa como un conjunto de **objetos que interactúan**, imitando el mundo real. Cada objeto tiene **datos** (atributos) y **comportamiento** (métodos), y se crea a partir de una **clase** que funciona como plantilla.
+La **orientación a objetos (OO)** es una forma de pensar un sistema como un conjunto de **objetos que interactúan**, parecidos a las cosas del mundo real. Cada objeto tiene **datos** (atributos) y **comportamiento** (métodos), y se crea a partir de una **clase**, que es su plantilla.
 
 ### Ideas clave
 - **Objeto:** tiene **identidad** (es distinto de los demás), **estado** (atributos) y **comportamiento** (métodos). Ej.: un auto tiene color, marca, modelo (estado) y acelera, frena (comportamiento).
@@ -354,7 +352,7 @@ El sistema se piensa como un conjunto de **objetos que interactúan**, imitando 
 ## 7. Gestión de calidad y auditoría
 
 ### En pocas palabras
-La **gestión de calidad** asegura que el software cumpla requisitos, expectativas y estándares. Se divide en **planificar** la calidad, **asegurarla en el proceso** (QA, preventivo) y **controlarla en el producto** (QC, detectivo). Las **auditorías** verifican con evidencia que se cumple lo establecido.
+La **gestión de calidad** es el conjunto de actividades que buscan que el software cumpla sus requisitos, lo que espera el cliente y los estándares. Tiene tres partes: **planificar** la calidad, **asegurarla en el proceso** (QA, preventivo) y **controlarla en el producto** (QC, detectivo). Una **auditoría** es una evaluación sistemática, independiente y documentada que busca evidencia de que se cumple lo establecido.
 
 ### Ideas clave
 **Las 3 partes**
@@ -391,7 +389,7 @@ La **gestión de calidad** asegura que el software cumpla requisitos, expectativ
 - Objetivo: **encontrar defectos**, no demostrar que no hay.
 - **Por nivel:** **unitarias** (una función/clase; las hace el desarrollador) → **integración** (módulos juntos) → **sistema** (todo contra los requisitos) → **aceptación** (el cliente decide si lo acepta).
 - **Por lo que evalúan:** **funcionales** (hace lo que debe; ej. iniciar sesión) / **no funcionales** (rendimiento, seguridad, usabilidad, disponibilidad, escalabilidad).
-- **Otras:** **regresión** (un cambio no rompió lo que andaba) · **rendimiento** · **carga** (muchos usuarios) · **estrés** (más allá del límite) · **seguridad** · **usabilidad**.
+- **Otras:** **regresión** (un cambio no rompió lo que andaba) · **rendimiento** · **carga** (la cantidad prevista de usuarios o solicitudes) · **estrés** (más allá del límite, a propósito) · **seguridad** · **usabilidad**.
 - **Caja negra:** sin ver el código; entrada → salida. **Caja blanca:** viendo el código (condiciones, bucles, caminos, cobertura).
 
 **Auditoría**
@@ -408,7 +406,7 @@ La **gestión de calidad** asegura que el software cumpla requisitos, expectativ
 - **QA = proceso = prevenir. QC = producto = detectar.**
 - ISO **9001** = certificar calidad · **12207** = ciclo de vida · **25010** = calidad del producto.
 - CMMI: **Inicial → Gestionado → Definido → Cuantitativo → Optimizado**.
-- Carga = muchos usuarios; estrés = más allá del límite; regresión = después de un cambio.
+- Carga = cantidad prevista; estrés = más allá del límite; regresión = después de un cambio.
 - 3.ª parte = certificación.
 
 ### Ojo
@@ -420,24 +418,26 @@ La **gestión de calidad** asegura que el software cumpla requisitos, expectativ
 ## 8. Principios y patrones de diseño
 
 ### En pocas palabras
-Un **patrón de diseño** es una **solución probada a un problema de diseño que se repite**, descripta de forma que se pueda reutilizar muchas veces (Alexander; Gamma). Los patrones **capturan la experiencia** de los expertos, dan un **vocabulario común** y apuntan a un diseño **reutilizable, flexible y preparado para el cambio**. El catálogo de referencia es el del **GoF** (*Gang of Four*: Gamma, Helm, Johnson y Vlissides, 1995): **23 patrones** en tres categorías, **de creación, estructurales y de comportamiento**. Como entra todo salvo UML, cada patrón se estudia con palabras y código, no con su diagrama de clases.
+Un **patrón de diseño** es una **solución probada a un problema de diseño que se repite**, con un **nombre** que la identifica. Sirve para aprovechar la experiencia de otros, tener un **vocabulario común** y preparar el diseño **para el cambio**. El catálogo de referencia es el del **GoF** (*Gang of Four*: Gamma, Helm, Johnson y Vlissides, 1995), con **23 patrones** en tres familias: **de creación, estructurales y de comportamiento**. Los diagramas de clases (UML) no entran: cada patrón se explica con palabras y código.
 
 ### Ideas clave
 **Qué es y para qué sirve**
-- **Alexander:** cada patrón describe un problema que ocurre una y otra vez y el núcleo de su solución, para usarla un millón de veces. **Gamma:** clases y objetos que se comunican para resolver un problema de diseño general **en un contexto particular**.
+- La idea viene de la arquitectura de edificios (**Alexander**, 1977): un patrón describe un problema que ocurre una y otra vez y el núcleo de su solución, que se reutiliza sin aplicarla nunca exactamente igual.
 - Un patrón: resuelve un problema **en un contexto**, es **recurrente**, **enseña** y **tiene nombre**.
 - Sirven para: capturar experiencia · vocabulario común · entender un sistema más rápido · reestructurar · **reutilizar** · **diseñar para el cambio** (pensar qué puede cambiar).
 - **Descripción de un patrón** (Pavón): nombre e intención · problema y contexto · solución (estructura + código) · **consecuencias** (+ y −) · patrones relacionados. La EHU da solo nombre, problema y solución.
-- **Niveles:** **arquitecturales** (capas, cliente/servidor, tuberías y filtros) · **de diseño** · **idioms** (propios de un lenguaje). **MVC** es de arquitectura (según el video; Pavón lo da como ejemplo de patrón de diseño).
+- **Niveles:** **arquitecturales** (capas, cliente/servidor, tuberías y filtros) · **de diseño** · **idioms** (propios de un lenguaje). **MVC** es un patrón de arquitectura.
 - **Armazón (framework)** = aplicación medio acabada de un dominio; **invierte el control** (él llama a tu código). Biblioteca → reúso **de código**; armazón → reúso **de diseño y código**. Un armazón contiene varios patrones.
-- **Patrones fundamentales** (EHU): **Delegation** (reutilizar sin heredar: la clase *usa* otra y le reenvía), **Interface** (parámetros de tipo interfaz → desacople), **Marker Interface** (interfaz vacía que marca, ej. `Serializable`, `Cloneable`).
+- **Patrones fundamentales** (no están en el catálogo del GoF): **Delegation** (reutilizar sin heredar: la clase *usa* otra y le reenvía), **Interface** (parámetros de tipo interfaz → desacople), **Marker Interface** (interfaz vacía que marca, ej. `Serializable`, `Cloneable`).
 
-**Las 3 categorías**
+**Las 3 categorías (por propósito)**
 | Categoría | De qué trata | Patrones (GoF) |
 |---|---|---|
 | **De creación** | Cómo se **crean** e inicializan los objetos; ocultan qué clase concreta se instancia | Factory Method, Abstract Factory, Builder, **Prototype**, **Singleton** |
 | **Estructurales** | Cómo se **componen** clases y objetos; desacoplar interfaz e implementación | Adapter, Bridge, Composite, Decorator, Facade, Flyweight, **Proxy** |
 | **De comportamiento** | Cómo **interactúan** y se **reparten responsabilidades** | Chain of Responsibility, Command, Interpreter, Iterator, Mediator, **Memento**, Observer, State, Strategy, Template Method, Visitor |
+
+**Por ámbito:** **de clase** (usa herencia y se fija al compilar: Factory Method, Adapter de clase, Template Method, Interpreter) / **de objeto** (usa composición y se puede cambiar en ejecución: todos los demás). Total: 5 de creación + 7 estructurales + 11 de comportamiento = 23.
 
 **Los patrones del programa**
 | Patrón | Intención | Solución en una línea | Ejemplo de la fuente |
@@ -475,7 +475,7 @@ Un **patrón de diseño** es una **solución probada a un problema de diseño qu
 - **Descomposición:** subsistemas y capas (Fachada), todo-parte (Composite), modularidad.
 - **Cohesión** (que cada módulo tenga una sola responsabilidad bien enfocada) y **testeabilidad** (qué tan fácil es probar el software) **[fuera del material: no aparecen en las fuentes]**.
 
-**Antipatrón:** una **mala práctica** típica, «lo contrario a una solución estandarizada» (solo lo menciona el video). Ejemplo de diseño malo en la EHU: un `Frame` con `addButton`, `addCheckBox`, `addTextField`… que hay que modificar para cada componente nuevo. Ejemplos con nombre (*God Object*, *Spaghetti code*) **[fuera del material]**.
+**Antipatrón:** una **mala práctica** muy común, lo contrario de un patrón (de una solución estandarizada). Ejemplo de diseño malo en la EHU: un `Frame` con `addButton`, `addCheckBox`, `addTextField`… que hay que modificar para cada componente nuevo. Ejemplos con nombre (*God Object*, *Spaghetti code*) **[fuera del material]**.
 
 ### Para memorizar
 - **GoF** = Gamma, Helm, Johnson, Vlissides (1995) · **23** patrones · **creación / estructurales / comportamiento**.
@@ -506,7 +506,7 @@ Un **patrón de diseño** es una **solución probada a un problema de diseño qu
 | Iterar / cambio | Espiral, prototipos · principios ágiles · validación continua de requisitos |
 | Atributos de calidad | Requisitos no funcionales · sección 3.5 de la ERS · ISO 25010 |
 | Verificable | Buena ERS · requisito no funcional medible · pruebas |
-| UML | Especificación de requisitos · casos de uso · reemplazo/complemento de los DFD · OO · diagramas de los patrones (no entran: explicarlos con palabras o código) |
+| UML | **No entra en la materia.** Aparece solo como contexto: los casos de uso hoy forman parte de UML y, desde los 90, los DFD quedaron como complemento de alto nivel. Los patrones se explican con palabras o código. |
 | Herencia vs. composición | OO (herencia, polimorfismo) · patrones Delegation, Decorator, Strategy, Bridge («composición antes que herencia») · Template Method (herencia) vs. Strategy (delegación) |
 | Reutilización / reúso | Modelo orientado a la reutilización (componentes) · herencia en OO · patrones (reúso de diseño) y armazones (diseño y código) |
 | Mantenibilidad / portabilidad | ISO 25010 · requisitos no funcionales del producto (portabilidad) · patrones: Fachada (menos acoplamiento, portabilidad), Bridge y Abstract Factory (varias plataformas) |

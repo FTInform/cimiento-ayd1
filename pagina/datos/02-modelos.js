@@ -232,11 +232,11 @@ ${extra(`<p><b>De qué fuente salen:</b> transformación formal y reutilización
           w: 'En el centro del diagrama está el repositorio: base de datos con catálogo y métodos para acceder a él y administrarlo.',
           n: [null, 'Pertenece al diagrama de transformación formal.', 'Es el prototipado evolutivo.', 'Es un cuadrante del espiral.'],
           src: 'Capturas de clase, sitio B' },
-        { id: 'mod3-c3', t: 'vf', q: 'Los cinco modelos del sitio B también aparecen en el sitio A.',
-          o: ['Falso: el sitio A presenta solo cascada, espiral y prototipos', 'Verdadero: los dos sitios presentan los mismos cinco modelos', 'Falso: el sitio A presenta seis, uno más que el sitio B'],
-          w: 'El sitio A muestra tres modelos; transformación formal y reutilización aparecen solo en el sitio B.',
-          n: [null, 'El sitio A no incluye transformación formal ni reutilización.', 'El sitio A muestra menos modelos, no más.'],
-          src: 'Capturas de clase (sitios A y B)' }
+        { id: 'mod3-c3', t: 'vf', q: 'La transformación formal sirve para un cliente que todavía no sabe qué quiere.',
+          o: ['Falso: para escribir la especificación formal hay que saber qué hace el sistema', 'Verdadero: la especificación formal se va corrigiendo con el cliente', 'Falso: la transformación formal no parte de los requisitos'],
+          w: 'La transformación formal arranca de una especificación matemática, y para escribirla hay que saber qué tiene que hacer el sistema. Si el cliente no sabe qué quiere, conviene un prototipo.',
+          n: [null, 'La especificación se compara con los requisitos y se corrige, pero no sirve para descubrirlos: si el cliente no sabe qué quiere, no hay nada que especificar.', 'Sí parte de los requisitos del sistema, aunque a veces sean informales o incompletos. El problema es que acá no hay requisitos.'],
+          src: 'Capturas de clase, sitio B; Resumen de cátedra' }
       ] }
   ],
 
@@ -484,14 +484,14 @@ ${extra(`<p><b>De qué fuente salen:</b> transformación formal y reutilización
     ['Modelo en cascada', 'Modelo clásico o lineal secuencial: etapas en secuencia que permiten volver a la anterior. Original de Royce (1970). Poco flexible; conviene con requisitos claros y estables.', 'mod1'],
     ['Límites de la cascada', 'Es poco flexible y obliga a iterar; en la práctica las etapas no se ejecutan en secuencia estricta; integra todo el código de una sola vez, al final.', 'mod1'],
     ['Modelo de prototipos', 'Se definen objetivos generales, se arma un prototipo rápido y se refinan los requisitos con la retroalimentación del cliente. Conviene cuando el cliente no sabe qué quiere o hay dudas técnicas.', 'mod2'],
-    ['Ciclo de construcción de prototipo (sitio B)', 'Comunicación → plan rápido → modelado / diseño rápido → construcción del prototipo → desarrollo, entrega y retroalimentación → vuelve a comunicación.', 'mod2'],
+    ['Ciclo del modelo de prototipos', 'Comunicación → plan rápido → modelado / diseño rápido → construcción del prototipo → desarrollo, entrega y retroalimentación → vuelve a comunicación.', 'mod2', 'Ciclo de construcción de prototipo (sitio B)'],
     ['Riesgo del modelo de prototipos', 'Que el cliente no quiera involucrarse: sin sus comentarios, el prototipo no avanza.', 'mod2'],
     ['Prototipado evolutivo', 'Versión temprana con funcionalidad reducida que crece por refinamientos sucesivos de las especificaciones hasta llegar al sistema final.', 'mod2'],
     ['Modelo espiral', 'Propuesto por Boehm en 1988 para superar la cascada. Ciclos que se repiten; cada uno se planifica según un objetivo y el análisis de riesgo de las alternativas.', 'mod2'],
     ['Cuadrantes del espiral', 'Determinar objetivos → análisis del riesgo → desarrollar y probar → planificación.', 'mod2'],
     ['Dimensiones del espiral', 'Radial = costos acumulados. Angular = progreso. Ciclos internos = análisis y prototipado; externos = modelo clásico.', 'mod2'],
     ['Transformación formal', 'Especificación formal con notación matemática que se transforma en una serie de pasos hasta obtener el programa; un registro formal guarda las transformaciones y su justificación.', 'mod3'],
-    ['Orientado a la reutilización', 'Define roles que identifican qué elementos del software son reutilizables, según sus actividades. En el centro, un repositorio con catálogo.', 'mod3']
+    ['Orientado a la reutilización', 'Modelo que organiza el desarrollo alrededor de las piezas de software que se pueden volver a usar. Define roles que las identifican y las guarda en un repositorio con catálogo. Ej.: reusar el cobro de cuotas en otro sistema de colegio.', 'mod3']
   ],
 
   desarrollo: [

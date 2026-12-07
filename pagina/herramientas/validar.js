@@ -175,13 +175,16 @@ for (const arg of args) {
       nCasoP++;
     });
   });
-  const frentes = new Set();
+  const frentes = new Set(), idsTarj = new Set();
   (t.tarjetas || []).forEach((c, i) => {
     const d = `tarjeta ${i + 1}`;
-    if (!Array.isArray(c) || c.length !== 3 || !c[0] || !c[1]) return E(`${d}: formato ['frente','dorso','idLeccion']`);
+    if (!Array.isArray(c) || c.length < 3 || c.length > 4 || !c[0] || !c[1] || (c.length === 4 && (typeof c[3] !== 'string' || !c[3].trim()))) return E(`${d}: formato ['frente','dorso','idLeccion'] o ['frente','dorso','idLeccion','frenteAnterior']`);
     if (!lecs.has(c[2])) E(`${d} (${c[0]}): lección ${c[2]} no existe`);
     if (frentes.has(c[0].toLowerCase())) W(`${d}: frente repetido «${c[0]}»`);
     frentes.add(c[0].toLowerCase());
+    const idT = quitarTags(c[3] || c[0]).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
+    if (idsTarj.has(idT)) E(`${d}: id de tarjeta repetido «${c[3] || c[0]}» (el progreso se guarda por frente o frente anterior)`);
+    idsTarj.add(idT);
     if (quitarTags(c[1]).split(/\s+/).length > 55) W(`${d} (${c[0]}): dorso largo`);
   });
   if (conOpciones && largaCorrecta / conOpciones > 0.25) W(`la correcta es claramente la más larga en ${largaCorrecta}/${conOpciones} preguntas: emparejá largos`);

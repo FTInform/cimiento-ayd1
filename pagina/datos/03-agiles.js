@@ -590,17 +590,18 @@ ${fuera('En la guía oficial de Scrum, el equipo se forma con Product Owner, Scr
 
   /* ───────────────────────── Tarjetas ───────────────────────── */
   tarjetas: [
+    ['Metodología ágil', 'Forma de organizar el desarrollo en ciclos cortos que se repiten: en cada uno se entrega software que funciona, el cliente opina y el equipo ajusta. Las decisiones se toman durante la marcha. Ej.: XP, Scrum.', 'agi1'],
     ['Manifiesto ágil: los 4 valores', 'Individuos e interacciones sobre procesos y herramientas · software que funciona sobre documentación exhaustiva · colaboración con el cliente sobre negociación del contrato · responder al cambio sobre seguir un plan.', 'agi1'],
     ['¿Cómo se lee cada valor del manifiesto?', 'Se valora lo de la izquierda <b>más que</b> lo de la derecha. Lo de la derecha sigue teniendo valor: no se elimina.', 'agi1'],
     ['Agile Project Management', 'Nombre formal del conjunto de metodologías ágiles: gestión de proyectos ágil, con decisiones tomadas durante la marcha.', 'agi1'],
     ['Filosofía ágil', 'Satisfacción del cliente, entrega rápida de software incremental, equipos pequeños y motivados, métodos informales, mínima ingeniería, sencillez y comunicación continua con el cliente.', 'agi1'],
-    ['Base de las metodologías ágiles (apunte)', 'La retroalimentación constante y la comunicación con los clientes: lanzar seguido, analizar comentarios y mejorar de forma periódica.', 'agi1'],
+    ['Base de las metodologías ágiles', 'La retroalimentación constante y la comunicación con los clientes: lanzar seguido, analizar comentarios y mejorar de forma periódica.', 'agi1', 'Base de las metodologías ágiles (apunte)'],
     ['Medida principal de avance', 'El software que funciona.', 'agi2'],
     ['Frecuencia de entrega (principios)', 'De dos semanas a un par de meses, de preferencia lo antes posible.', 'agi2'],
     ['Cambios de requerimientos (principios)', 'Son bienvenidos aun en una etapa avanzada del desarrollo.', 'agi2'],
     ['Desarrollo sostenible', 'Patrocinadores, desarrolladores y usuarios deben poder mantener un ritmo constante en forma indefinida.', 'agi2'],
-    ['Los «12 principios» del apunte PDF', 'No son los oficiales: es una paráfrasis libre que agrega ideas como soporte o coordinación. Para el examen vale la versión de la clase.', 'agi2'],
-    ['Pasos ágiles según el apunte', 'Análisis de requisitos → planificación → reunión del equipo → producción (sprints) → análisis, documentación y lanzamiento. Se repite en forma cíclica.', 'agi2'],
+    ['¿Vale para el examen la lista de «12 principios» del apunte PDF?', 'No: es una paráfrasis libre que agrega ideas como soporte o coordinación. Vale la versión oficial de la clase.', 'agi2', 'Los «12 principios» del apunte PDF'],
+    ['Ciclo ágil (5 pasos)', 'Análisis de requisitos → planificación → reunión del equipo → producción (sprints) → análisis, documentación y lanzamiento. Se repite en forma cíclica.', 'agi2', 'Pasos ágiles según el apunte'],
     ['XP: actividades y prácticas', 'Planeación (historias del usuario), diseño (diseño simple, tarjetas CRC), codificación (programación por parejas, refactorización), prueba (unitaria, integración continua, aceptación).', 'agi3'],
     ['Scrum: sprint y reunión diaria', 'Sprint de 30 días que termina con la demostración de la nueva funcionalidad. Reunión diaria de 15 minutos: qué hice, qué obstáculos tengo, qué haré.', 'agi3'],
     ['Backlog del producto vs. del sprint', 'Producto: todo lo que desea el cliente, priorizado. Sprint: solo las características asignadas a ese sprint.', 'agi3'],

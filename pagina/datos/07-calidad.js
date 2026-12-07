@@ -819,7 +819,7 @@ ${extra(`<p><b>Los nueve pasos de una auditoría de software:</b></p>
     ['Área de proceso', 'Bloque básico de CMMI con objetivos y actividades típicas. No es un proceso: un proceso puede cubrir varias áreas y viceversa.', 'cal3'],
     ['Niveles de CMMI', '1 Inicial · 2 Gestionado · 3 Definido · 4 Gestionado cuantitativamente · 5 Optimizado.', 'cal3'],
     ['CMMI nivel 2 vs. nivel 3', 'Nivel 2: cada proyecto se planifica y controla. Nivel 3: procesos documentados y estandarizados para toda la organización, que los proyectos adaptan.', 'cal3'],
-    ['Propósito de CMMI según el SEI', 'Evaluar y mejorar la madurez de los procesos. La madurez es la capacidad de administrar riesgos: cuanto más madura la organización, más probable que cumpla sus compromisos y entregue calidad.', 'cal3'],
+    ['Madurez de una organización', 'Su capacidad de administrar riesgos: cuanto más madura, más probable que cumpla lo que promete y entregue calidad. CMMI sirve para evaluarla y mejorarla.', 'cal3', 'Propósito de CMMI según el SEI'],
     ['Objetivo de las pruebas', 'Encontrar problemas y aportar evidencia del comportamiento del sistema. No demuestran que no haya errores.', 'cal4'],
     ['Niveles de prueba', 'Unitarias (función o clase) → integración (módulos combinados) → sistema (todo contra los requisitos) → aceptación (el cliente decide).', 'cal4'],
     ['Funcionales vs. no funcionales', 'Funcionales: el sistema hace lo especificado (ej.: iniciar sesión). No funcionales: rendimiento, seguridad, usabilidad, disponibilidad, escalabilidad.', 'cal4'],
@@ -828,7 +828,8 @@ ${extra(`<p><b>Los nueve pasos de una auditoría de software:</b></p>
     ['Auditoría', 'Evaluación sistemática, independiente y documentada para obtener evidencia de que se cumplen criterios, normas o procedimientos. Es actividad de QA.', 'cal5'],
     ['Auditoría de 1.ª, 2.ª y 3.ª parte', '1.ª: la organización sobre sí misma. 2.ª: una organización sobre otra relacionada (cliente → proveedor). 3.ª: organismo independiente, para certificar.', 'cal5'],
     ['Auditoría interna vs. externa', 'Interna: la hace la propia organización, para detectar problemas antes de una externa. Externa: auditor u organización independiente (ej.: certificación).', 'cal5'],
-    ['Etapas de la certificación', 'Preparación → implementación → auditoría interna → revisión y corrección → auditoría de certificación → decisión → seguimiento → recertificación.', 'cal5'],
+    ['Certificación', 'Proceso en que un organismo independiente evalúa si una organización (o un producto) cumple una norma y, si cumple, le da un certificado. Es una auditoría de 3.ª parte. Ej.: ISO 9001.', 'cal5'],
+    ['Etapas de la certificación','Preparación → implementación → auditoría interna → revisión y corrección → auditoría de certificación → decisión → seguimiento → recertificación.', 'cal5'],
     ['Etapa 1 vs. etapa 2 de la auditoría de certificación', 'Etapa 1: documentación, preparación y condiciones del sistema. Etapa 2: implementación y eficacia en la práctica.', 'cal5'],
     ['SAST y DAST', 'Análisis recomendados antes de una auditoría de software: SAST, estático sobre el código; DAST, dinámico.', 'cal5'],
     ['Severidad de hallazgos', 'En una auditoría de software los hallazgos se clasifican en crítico, alto, medio y bajo. Se corrige primero lo más grave.', 'cal5']

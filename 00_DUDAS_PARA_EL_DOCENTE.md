@@ -50,8 +50,8 @@ Al armar y verificar las preguntas de la página contra el material, aparecieron
 
 ## 6. Orientación a objetos
 
-- Abstracción: el resumen de cátedra la pone como 4.º pilar, pero ninguna fuente la define. Preguntale al docente si entra en el examen y con qué definición. En la página está solo en una caja «Fuera del material» y no hay preguntas sobre ella.
-- UML (diagramas de clases y de secuencia): no hay material sobre esto. Confirmá si se evalúa.
+- Abstracción: el resumen de cátedra la pone como 4.º pilar, pero ninguna fuente la define. Preguntale al docente si entra en el examen y con qué definición. En la página tiene una caja Definición en oo3, con un recuadro «Fuera del material» que aclara que las fuentes no la definen, una tarjeta y una pregunta (oo-40, marcada `fuera`).
+- UML: la cátedra confirmó que no entra (ver §8).
 - Polimorfismo: IBM lo describe de dos maneras, como usar la subclase donde se espera la superclase y como que las subclases redefinan métodos. Consultá cuál definición espera el docente, porque un ejemplo de redefinición también podría contestarse con «herencia».
 - Casos de uso: la tesis LEL los considera una técnica de análisis OO, pero dice que «poco tienen que ver» con ver el sistema como objetos (dan la razón al análisis estructurado). Conviene saber qué postura toma la cátedra.
 - La organización «por objetos» se cita como IEEE 830, pero el texto del material es una plantilla de ERS basada en la norma, no la norma original.
@@ -73,7 +73,7 @@ Al armar y verificar las preguntas de la página contra el material, aparecieron
 
 **Alcance**
 - La cátedra confirmó que **UML no entra**. Se sacaron de la página las preguntas y tarjetas que evaluaban UML (dfd-06, oo-10 y dos tarjetas).
-- **Unidad 5** (patrones de diseño, acoplamiento y cohesión, etc.): no hay material. ¿De dónde estudiarla?
+- **Unidad 5**: el material del campus (EHU, Pavón, MitoCode) cubre los patrones. Lo que no desarrolla (Memento, Prototipo, antipatrón, cohesión, testeabilidad) está en la §9.
 - **Gestión de calidad y auditoría** no figura en la planificación 2026. ¿Entra?
 - ¿Los **casos de uso** de la Unidad 2 se piden como texto (actor, flujo, escenarios) o solo como técnica de elicitación?
 

@@ -1,6 +1,6 @@
 # Formato de los datos
 
-Cada tema es un archivo `datos/NN-nombre.js` que llama a `TEMA({...})`. Lo carga `index.html` con un `<script>` clásico, después de `datos/_base.js`, que define `TEMA` y los ayudantes (`clave`, `ojo`, `ej`, `parcial`, `fuera`, `fig`, `figsvg`, `tabla`).
+Cada tema es un archivo `datos/NN-nombre.js` que llama a `TEMA({...})`. Lo carga `index.html` con un `<script>` clásico, después de `datos/_base.js`, que define `TEMA` y los ayudantes (`def`, `pensa`, `extra`, `clave`, `ojo`, `ej`, `parcial`, `fuera`, `fig`, `figsvg`, `tabla`).
 
 Para validar un archivo: `node herramientas/validar.js datos/01-tgs.js`. Sin argumentos valida todos.
 
@@ -55,13 +55,13 @@ Todas las preguntas del caso se responden con el escenario y lo visto en el tema
   t: 'Qué es un requerimiento',
   min: 6,                          // minutos de lectura estimados (4-9)
   pp: 'En pocas palabras: 1-2 frases.',
-  obj: ['Distinguir …', 'Explicar …'],              // 2-4 objetivos: "Al terminar vas a poder…" (verbo en infinitivo)
-  html: `<p>…</p>${clave('…')}<p>…</p>${ojo('…')}`,   // contenido
-  mem: ['Dato corto para memorizar', '…'],            // 2-5 ítems "Para memorizar"
+  obj: ['Distinguir …', 'Explicar …'],              // 2-3 objetivos cortos: "Al terminar vas a poder…" (verbo en infinitivo)
+  html: `${def('<p><b>X es</b> …</p>')}<p>…</p>${pensa('¿…?', '…')}${tabla([…], […])}${extra('<p>…</p>')}`,   // contenido
+  mem: ['Dato corto para memorizar', '…'],            // 3-5 líneas tipo fórmula "Para memorizar"
   src: 'Sommerville, cap. 5',                         // de dónde sale
   chk: [ PREGUNTA, PREGUNTA, PREGUNTA ] }             // 3 preguntas de control, ids 'ir1-c1'…'ir1-c3'
 ```
-Ayudantes para `html`: `pensa('Pregunta', 'Respuesta')` (**Pensalo antes de seguir**: una pregunta de recuperación activa con la respuesta oculta hasta que la abrís; 2-3 por lección, en medio del texto, después de explicar algo importante; que haga pensar —por qué, qué pasaría si, en qué se diferencia— y no que copie una frase), `clave(h)` o `clave(título, h)` (caja amarilla ◆), `ojo(h)` (caja roja ⚠, errores típicos), `ej(h)` (ejemplo), `parcial(h)` (cómo responderlo en un examen), `fuera(h)` (algo que no sale del material), `fig('archivo.png', 'texto alternativo', 'pie')`, `figsvg('<svg …>…</svg>', 'pie')`, `tabla(['Col','Col'], [['a','b'], …])`.
+Ayudantes para `html`: `def(h, título='Definición')` (caja de definición, va al principio de cada concepto), `extra(h, título='Para ampliar')` (desplegable con el detalle que no es central), `pensa('Pregunta', 'Respuesta')` (**Pensalo antes de seguir**: una pregunta de recuperación activa con la respuesta oculta hasta que la abrís; 2-3 por lección, en medio del texto, después de explicar algo importante; que haga pensar —por qué, qué pasaría si, en qué se diferencia— y no que copie una frase), `clave(h)` o `clave(título, h)` (caja amarilla ◆), `ojo(h)` (caja roja ⚠, errores típicos), `ej(h)` (ejemplo), `parcial(h)` (cómo responderlo en un examen), `fuera(h)` (algo que no sale del material), `fig('archivo.png', 'texto alternativo', 'pie')`, `figsvg('<svg …>…</svg>', 'pie')`, `tabla(['Col','Col'], [['a','b'], …])`.
 HTML permitido: `p, ul, ol, li, b, strong, em, code, pre, mark, h3, br, table` (mejor con `tabla()`), `abbr`. Nada de estilos en línea ni colores fijos: los SVG usan `currentColor` y las clases `s-linea`, `s-relleno`, `s-acento`, `s-texto`.
 
 ### Pregunta
@@ -96,6 +96,8 @@ Tipos:
 ### Tarjeta
 `['Término o pregunta corta', 'Definición o respuesta (máximo ~40 palabras)', 'idLeccion']`
 
+El progreso de cada tarjeta se guarda por su frente. Para **cambiarle el frente** sin perder el progreso, agregá el frente anterior como cuarto elemento: `['Función', 'Output dirigido…', 'tgs2', 'Función (Arnold y Osorio)']`.
+
 ## Estilo simple y directo (obligatorio en las lecciones)
 
 Las lecciones son para estudiar un final: tienen que decir **qué es cada cosa** de entrada y sin vueltas. La referencia es `datos/01-tgs.js`.
@@ -109,9 +111,6 @@ Las lecciones son para estudiar un final: tienen que decir **qué es cada cosa**
 7. **Orden de cada lección:** qué es → para qué sirve / por qué existe → partes o tipos → con qué se confunde → ejemplo. 2-3 `pensa()` por lección.
 8. **`obj`**: 2-3 objetivos cortos. **`mem`**: 3-5 líneas tipo fórmula («Retro negativa = corrige = estabiliza»).
 9. **Preguntas, tarjetas y desarrollo**: sin «Según A y B,» en el enunciado salvo que la pregunta sea justamente sobre una diferencia entre autores. Que se puedan responder con lo que dice la lección (incluido lo de «Para ampliar»).
-
-Ayudantes nuevos: `def(h, título='Definición')` (caja de definición, va al principio) y `extra(h, título='Para ampliar')` (desplegable con el detalle que no es central).
-
 ## Criterios de redacción
 - Español rioplatense con voseo en las consignas («Elegí», «Marcá», «Ordená»). Claro y directo.
 - Todo tiene que salir del material de la materia (carpetas `01_…` a `08_…` y `00_RESUMEN_GENERAL.md`). Si algo no sale de ahí, va con `fuera: true` o dentro de `fuera()`.
