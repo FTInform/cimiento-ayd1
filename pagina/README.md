@@ -61,8 +61,6 @@ datos/_base.js    TEMA() y ayudantes para escribir lecciones
 datos/01-tgs.js … 08-patrones.js  un archivo por tema
 datos/resumen.js  generado desde 00_RESUMEN_GENERAL.md
 img/              capturas de clase (modelos de proceso, XP, Scrum)
-vercel.json       encabezados y caché para Vercel
-.vercelignore     lo que no se sube (herramientas y documentación)
 fuentes/          tipografías locales (SIL OFL, ver fuentes/LICENCIAS.txt)
 herramientas/     validar.js (revisa los datos), resumen.py (genera resumen.js)
 DATOS.md          formato de los datos y criterios de redacción
@@ -86,4 +84,4 @@ python -I herramientas/resumen.py ../00_RESUMEN_GENERAL.md datos/resumen.js
 
 ## Publicar
 
-Es una carpeta estática, así que se sube tal cual. En Vercel hay que crear un proyecto desde el repo con **Root Directory = `pagina`**, sin comando de build y sin directorio de salida. También funciona en GitHub Pages o Netlify.
+Es una carpeta estática. La configuración de Vercel está en el `vercel.json` de la raíz del repo, que publica solo `pagina/` (Root Directory vacío en Vercel, sin build). También funciona en GitHub Pages o Netlify apuntando a esta carpeta.

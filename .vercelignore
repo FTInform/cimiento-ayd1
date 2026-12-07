@@ -1,0 +1,8 @@
+# Solo se publica pagina/ (ver vercel.json: outputDirectory). Además, no se suben
+# las herramientas ni los documentos de edición de la página.
+pagina/herramientas/
+pagina/DATOS.md
+pagina/README.md
+diseno/
+0*_*/
+00_*.md

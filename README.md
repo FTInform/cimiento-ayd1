@@ -14,4 +14,4 @@ Página de estudio para **Análisis y Diseño de Sistemas I** (Tecnicatura Super
 
 ## Publicar en Vercel
 
-Proyecto importado desde este repo con **Root Directory = `pagina`**, Framework Preset **Other**, sin comando de build ni directorio de salida.
+La configuración está en `vercel.json` (en la raíz): publica solo la carpeta `pagina/` (`outputDirectory`), sin build. En Vercel el proyecto se importa desde este repo **dejando Root Directory vacío** y Framework Preset en **Other**. Cada push a `main` vuelve a publicar.
