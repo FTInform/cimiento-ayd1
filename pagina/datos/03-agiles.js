@@ -4,76 +4,72 @@
 TEMA({
   id: 'agi', n: 3, t: 'Metodologías ágiles',
   c: 'Manifiesto ágil, 12 principios, XP, Scrum, Kanban, roles',
-  pp: 'Formas de desarrollar que priorizan entregar software que funciona seguido, colaborar con el cliente y adaptarse al cambio, con equipos chicos y motivados. Cubre el Manifiesto (4 valores y 12 principios), XP, Scrum y otras metodologías.',
+  pp: 'Las <b>metodologías ágiles</b> son formas de desarrollar software en ciclos cortos: se entrega seguido software que funciona, se trabaja junto al cliente y se aceptan los cambios. Su base es el Manifiesto ágil (4 valores y 12 principios), y las más conocidas son XP y Scrum.',
 
   lecciones: [
     /* ───────────────────────── Lección 1 ───────────────────────── */
     { id: 'agi1',
       t: 'Qué es lo ágil y el Manifiesto ágil',
       min: 6,
-      pp: 'Lo ágil es una forma de trabajar centrada en el cliente, la entrega frecuente y la adaptación al cambio. Su base es el Manifiesto ágil, que en 4 valores dice qué se prioriza por sobre qué.',
+      pp: 'Una <b>metodología ágil</b> es una forma de desarrollar software en ciclos cortos: se entrega seguido software que funciona, el cliente opina en cada entrega y las decisiones se toman sobre la marcha. El <b>Manifiesto ágil</b> es su base: 4 valores que dicen qué pesa más que qué.',
       obj: [
-        'Enunciar los cuatro valores del Manifiesto ágil con la fórmula «X más que Y».',
-        'Explicar por qué el manifiesto no elimina la documentación, los planes, los contratos ni las herramientas.',
-        'Identificar, en una situación concreta, qué valor del manifiesto se está dejando de lado.',
-        'Describir la filosofía ágil y por qué se la presenta como la respuesta flexible a la cascada.'
+        'Decir qué es una metodología ágil y en qué se diferencia de la cascada.',
+        'Enunciar los 4 valores del Manifiesto ágil con la fórmula «X más que Y».',
+        'Reconocer en un caso qué valor se está dejando de lado.'
       ],
       html: `
-<p>Las <b>metodologías ágiles</b> son un conjunto de estrategias que se aplican, sobre todo, al desarrollo de software. Lo que las define es la <b>agilidad</b> de los procesos: las decisiones se toman <em>durante la marcha</em>, mientras se produce, y no todas al principio. Por eso el apunte dice que su enfoque es «práctico y activo». Al conjunto se lo llama formalmente <b>Agile Project Management</b> (gestión de proyectos ágil).</p>
-<p>En el mapa de la materia, los ágiles aparecen como <b>la respuesta flexible a la cascada</b>: en lugar de planificar todo al inicio, cerrar los requisitos y documentar de más, se trabaja en ciclos cortos, con el cliente cerca y aceptando que lo que se necesita va a cambiar. Comparten con el espiral y los prototipos la idea de <b>iterar</b>.</p>
-
-<h3>El centro: el cliente y la retroalimentación</h3>
-<p>El apunte pone al <b>cliente</b> como punto de foco: es el indicador de la rentabilidad y la base de la producción. Responder a lo que pide el mercado obliga a adaptarse con flexibilidad. De ahí sale la idea central:</p>
-${clave('La base de las metodologías ágiles es la <b>retroalimentación constante</b> y la <b>comunicación con los clientes</b>: se lanzan versiones con frecuencia, se analizan los comentarios y se aplican mejoras de forma periódica (mejora continua).')}
-${pensa('¿Por qué lanzar versiones seguido ayuda a adaptarse, en lugar de entregar todo junto al final?', 'Porque cada versión trae comentarios del cliente mientras todavía se puede corregir el rumbo. Si todo se entrega al final, un malentendido sobre lo que se pedía aparece recién cuando el sistema ya está terminado.')}
-
-<h3>La filosofía ágil (clase)</h3>
-<p>La clase resume la filosofía ágil en un puñado de énfasis:</p>
+${def('<p><b>Las metodologías ágiles son</b> formas de organizar el desarrollo de software en <b>ciclos cortos que se repiten</b>. En cada ciclo se entrega software que funciona, el cliente lo ve y opina, y el equipo ajusta. Las decisiones se toman <b>durante la marcha</b>, no todas al principio.</p>')}
+${ej('Cocinar para invitados probando la salsa mientras la hacés: ajustás la sal sobre la marcha. Lo contrario sería seguir la receta a ciegas y probar recién al servir, cuando ya no hay arreglo.')}
+<h3>Por qué existe: la respuesta a la cascada</h3>
+<p>Los ágiles aparecen como <b>la respuesta flexible a la rigidez de la cascada</b>. En lugar de planificar todo al inicio y cerrar los requisitos, trabajan en ciclos cortos, con el cliente cerca y aceptando que lo que se necesita va a cambiar. Comparten con el espiral y los prototipos la idea de <b>iterar</b>.</p>
+${tabla(['', 'Cascada', 'Ágil'], [
+  ['Cuándo se decide', 'Casi todo al principio', 'Durante la marcha'],
+  ['Requisitos', 'Se cierran al inicio', 'Cambian, y el cambio se acepta'],
+  ['Entregas', 'Una, al final', 'Frecuentes, en ciclos cortos'],
+  ['El cliente', 'Participa al principio y al final', 'Participa todo el tiempo'],
+  ['Ejemplo', 'Dibujar todos los planos de la casa y después construir', 'Construir una habitación, mostrarla y seguir']
+])}
+${clave('La base de lo ágil es la <b>retroalimentación constante</b> y la <b>comunicación con el cliente</b>: se lanzan versiones seguido, se analizan sus comentarios y se mejora de forma periódica (mejora continua).')}
+${pensa('¿Por qué lanzar versiones seguido ayuda a adaptarse, en lugar de entregar todo junto al final?', 'Porque cada versión trae comentarios del cliente mientras todavía se puede corregir el rumbo. Si todo se entrega al final, un malentendido aparece recién cuando el sistema ya está terminado.')}
+<h3>La filosofía ágil</h3>
+<p>Lo ágil pone el énfasis en:</p>
 <ul>
-<li>la <b>satisfacción del cliente</b> y la <b>entrega rápida de software incremental</b>;</li>
+<li>la <b>satisfacción del cliente</b> y la <b>entrega rápida de software incremental</b> (de a partes que se van sumando);</li>
 <li><b>equipos pequeños y muy motivados</b>;</li>
 <li><b>métodos informales</b> y productos del trabajo con <b>mínima ingeniería de software</b>;</li>
-<li><b>sencillez</b> general en el desarrollo;</li>
+<li><b>sencillez</b> en todo el desarrollo;</li>
 <li><b>comunicación activa y continua</b> entre desarrolladores y clientes.</li>
 </ul>
-<p>Un matiz importante: los lineamientos ágiles <b>enfatizan la entrega por sobre el análisis y el diseño</b>, pero esas actividades <b>no se desalientan</b>. Se analiza y se diseña, solo que no se frena la entrega esperando tenerlo todo cerrado.</p>
-${pensa('¿En qué se diferencia «enfatizar la entrega por sobre el análisis» de «no hacer análisis»?', 'En lo primero se sigue analizando y diseñando, pero sin postergar la entrega hasta tenerlo todo cerrado. Lo segundo sería saltearse actividades que la clase aclara que no se desalientan.')}
-
+${ojo('Lo ágil <b>enfatiza la entrega por sobre el análisis y el diseño</b>, pero esas actividades <b>no se desalientan</b>: se analiza y se diseña, solo que no se frena la entrega esperando tenerlo todo cerrado.')}
+<p>Un proceso ágil, además, tiene estas <b>características</b>: flexibilidad, adaptación a los cambios, fluidez, colaboración, respeto mutuo, enfoque común, resolución de problemas y competencias. Ninguna habla de rigidez ni de jerarquía.</p>
 <h3>El Manifiesto ágil: 4 valores</h3>
-<p>El Manifiesto ágil resume la postura en cuatro comparaciones. En cada una se valora <b>más</b> lo de la izquierda que lo de la derecha:</p>
-${tabla(['Se valora más…', '…que'], [
-  ['<b>Individuos e interacciones</b>', 'procesos y herramientas'],
-  ['<b>Software que funciona</b>', 'documentación exhaustiva'],
-  ['<b>Colaboración con el cliente</b>', 'negociación del contrato'],
-  ['<b>Responder al cambio</b>', 'seguir un plan']
+${def('<p><b>El Manifiesto ágil es</b> la declaración que da origen a lo ágil. Tiene <b>4 valores</b>, y cada uno compara dos cosas: se valora <b>más</b> la de la izquierda que la de la derecha.</p>')}
+${tabla(['Se valora más…', '…que', 'Ejemplo'], [
+  ['<b>Individuos e interacciones</b>', 'procesos y herramientas', 'Preguntarle al compañero de al lado en vez de abrirle un ticket'],
+  ['<b>Software que funciona</b>', 'documentación exhaustiva', 'Mostrar una pantalla andando antes que un manual de 200 páginas'],
+  ['<b>Colaboración con el cliente</b>', 'negociación del contrato', 'Invitar al cliente a las revisiones en vez de remitirlo a las cláusulas'],
+  ['<b>Responder al cambio</b>', 'seguir un plan', 'Ajustar el plan cuando aparece una norma nueva']
 ])}
-<p>Leelo como una balanza y no como una prohibición: si hay que elegir, pesan más las personas, el software andando, el trabajo conjunto con el cliente y la capacidad de cambiar.</p>
-${ojo('El manifiesto <b>no</b> dice que la documentación, los planes, los contratos o las herramientas no sirvan. Dice que se valoran <b>menos</b> que lo otro. En un examen, «elimina la documentación» o «no hay plan» es incorrecto.')}
-${parcial('Si te piden los valores del manifiesto, escribí los cuatro pares completos y con la fórmula «X <b>más que</b> Y». Si te dan una situación, buscá qué se está poniendo por encima de qué: ¿la herramienta por encima de las personas?, ¿los papeles por encima del software?, ¿el contrato por encima del cliente?, ¿el plan por encima del cambio? Ese par es el valor en juego.')}
-${ej('Un equipo pasa dos meses escribiendo especificaciones de cientos de páginas y el cliente todavía no vio nada funcionando. Un enfoque ágil le diría que priorice <b>software que funciona</b> sobre <b>documentación exhaustiva</b>: entregar algo andando, recibir comentarios y seguir.')}
+${ojo('Es una balanza, no una prohibición. El manifiesto <b>no</b> dice que la documentación, los planes, los contratos o las herramientas no sirvan: dice que valen <b>menos</b> que lo otro. En un examen, «elimina la documentación» o «no hay plan» es incorrecto.')}
 ${pensa('A mitad del proyecto el cliente cambia de idea y el equipo tiene un plan escrito. Según el manifiesto, ¿tiran el plan a la basura?', 'No. El plan sigue teniendo valor, pero entre seguirlo al pie de la letra y responder al cambio, pesa más responder al cambio: el plan se ajusta a lo nuevo.')}
-
-<h3>Características del proceso ágil</h3>
-<p>La clase muestra (en un esquema de la diapositiva 4) ocho características que debería tener un proceso ágil:</p>
-<ul>
-<li><b>flexibilidad</b> y <b>adaptación a los cambios</b>;</li>
-<li><b>fluidez</b>;</li>
-<li><b>colaboración</b>, <b>respeto mutuo</b> y <b>enfoque común</b>;</li>
-<li><b>resolución de problemas</b> y <b>competencias</b>.</li>
-</ul>
-<p>Fijate que ninguna habla de rigidez, jerarquía o control estricto: todas apuntan a un equipo que se adapta y colabora.</p>
+${parcial('Si te piden los valores, escribí los cuatro pares completos con la fórmula «X <b>más que</b> Y». Si te dan un caso, buscá qué se está poniendo por encima de qué: ¿la herramienta por encima de las personas?, ¿los papeles por encima del software?, ¿el contrato por encima del cliente?, ¿el plan por encima del cambio? Ese par es el valor en juego.')}
+${pensa('Un equipo dice: «Somos ágiles, así que no analizamos ni diseñamos: programamos directo». ¿Qué le contestarías?', 'Que confunde «enfatizar la entrega» con «no hacer análisis». Lo ágil sigue analizando y diseñando; lo que no hace es frenar la entrega hasta tener todo cerrado.')}
+${extra(`<p><b>Otros datos del apunte:</b> al conjunto de metodologías ágiles se lo llama formalmente <b>Agile Project Management</b> (gestión de proyectos ágil). El apunte describe su enfoque como «práctico y activo», porque las decisiones se toman y se aplican mientras se produce. También pone al <b>cliente</b> como punto de foco: es el indicador de la rentabilidad y la base de la producción, y responder a lo que pide el mercado obliga a adaptarse con flexibilidad.</p>
+<p><b>De dónde sale cada cosa:</b> los cuatro valores, la filosofía ágil y las ocho características del proceso ágil (un esquema de la diapositiva 4) son de la clase. La retroalimentación constante como base es del apunte PDF. Que los ágiles son la respuesta a la cascada sale del resumen de la materia.</p>
+<p><b>Un ejemplo más:</b> un equipo pasa dos meses escribiendo especificaciones de cientos de páginas y el cliente todavía no vio nada funcionando. El manifiesto le diría que priorice <b>software que funciona</b> sobre <b>documentación exhaustiva</b>: entregar algo andando, recibir comentarios y seguir.</p>`)}
 ${fuera('El Manifiesto ágil se publicó en 2001, firmado por un grupo de desarrolladores de software. El material de la materia no da la fecha ni los autores.')}
 `,
       mem: [
-        '4 valores: <b>individuos</b> · <b>software que funciona</b> · <b>cliente</b> · <b>cambio</b>.',
-        'Se valora lo de la izquierda <b>más que</b> lo de la derecha: no es «en vez de».',
-        'Base ágil: retroalimentación constante y comunicación con el cliente.',
-        'La entrega pesa más que el análisis y el diseño, pero estos no se desalientan.'
+        'Ágil = ciclos cortos + entregas frecuentes + cliente cerca + decisiones sobre la marcha.',
+        'Ágil = respuesta flexible a la rigidez de la cascada. Base: retroalimentación constante con el cliente.',
+        '4 valores: <b>individuos</b> · <b>software que funciona</b> · <b>colaboración con el cliente</b> · <b>responder al cambio</b>.',
+        '«X <b>más que</b> Y»: lo de la derecha vale, pero menos. No es «en vez de».',
+        'Entrega > análisis y diseño, pero estos no se desalientan.'
       ],
       src: 'Clase Terreni (diap. 2-4) · Apunte de metodologías ágiles (PDF) · Resumen general de la materia',
       chk: [
         { id: 'agi1-c1', t: 's',
-          q: 'Según el Manifiesto ágil, ¿qué se valora más que la <b>negociación del contrato</b>?',
+          q: 'En el Manifiesto ágil, ¿qué se valora más que la <b>negociación del contrato</b>?',
           o: ['La colaboración con el cliente', 'La respuesta ante el cambio', 'El software que funciona', 'Los individuos y sus interacciones'],
           w: 'El tercer valor del manifiesto dice: colaboración con el cliente, y no tanto la negociación del contrato.',
           n: [null, 'Responder al cambio se compara con seguir un plan.', 'El software que funciona se compara con la documentación exhaustiva.', 'Los individuos e interacciones se comparan con procesos y herramientas.'],
@@ -85,7 +81,7 @@ ${fuera('El Manifiesto ágil se publicó en 2001, firmado por un grupo de desarr
           n: [null, 'El manifiesto no elimina los procesos: los pone en segundo plano.', 'Es al revés: las personas y sus interacciones pesan más.'],
           src: 'Clase Terreni, diap. 2' },
         { id: 'agi1-c3', t: 'm',
-          q: 'Marcá todas las que la clase presenta como <b>características del proceso ágil</b>.',
+          q: 'Marcá todas las que son <b>características del proceso ágil</b>.',
           o: ['Flexibilidad', 'Fluidez', 'Respeto mutuo', 'Enfoque común', 'Rigidez de etapas', 'Jerarquía estricta'],
           c: [0, 1, 2, 3],
           w: 'Las características del proceso ágil son flexibilidad, adaptación a los cambios, fluidez, colaboración, respeto mutuo, enfoque común, resolución de problemas y competencias.',
@@ -97,66 +93,64 @@ ${fuera('El Manifiesto ágil se publicó en 2001, firmado por un grupo de desarr
     { id: 'agi2',
       t: 'Los 12 principios y el ciclo ágil',
       min: 7,
-      pp: 'Los 12 principios bajan los valores del manifiesto a reglas de trabajo: entregar seguido, aceptar cambios, trabajar con el negocio, ritmo sostenible, simplicidad y reflexión. Ojo: la lista del apunte PDF no es la oficial.',
+      pp: 'Los <b>12 principios ágiles</b> son reglas de trabajo que bajan los 4 valores a la práctica: entregar seguido, aceptar cambios, trabajar a diario con el negocio, ritmo sostenible, simplicidad y reflexión. Ojo: la lista de «12 principios» del apunte PDF no es la oficial; vale la de la clase.',
       obj: [
-        'Reconocer los 12 principios oficiales (versión de la clase) y distinguirlos de la lista no oficial del apunte.',
-        'Relacionar un síntoma de un proyecto con el principio ágil que se está incumpliendo.',
-        'Ordenar los pasos cíclicos que propone el apunte para aplicar una metodología ágil.',
-        'Explicar por qué una misma característica de lo ágil aparece como ventaja y como desventaja.'
+        'Reconocer los 12 principios oficiales y distinguirlos de la lista del apunte.',
+        'Relacionar un síntoma de un proyecto con el principio que se incumple.',
+        'Ordenar los pasos del ciclo ágil y explicar sus ventajas y desventajas.'
       ],
       html: `
-<p>Los cuatro valores dicen <em>qué</em> se prioriza. Los <b>12 principios de agilidad</b> dicen <em>cómo</em> se nota eso en el trabajo diario. La versión que vale para la materia es la de la <b>clase</b> (diapositivas 5 a 7), que coincide con la oficial del Manifiesto ágil.</p>
-
-<h3>Los 12 principios (versión oficial, de la clase)</h3>
-${tabla(['N°', 'Principio', 'Para acordarte'], [
-  ['1', 'La prioridad más alta es satisfacer al cliente con la entrega <b>pronta y continua</b> de software valioso.', 'Cliente + entregas'],
-  ['2', 'Son bienvenidos los <b>requerimientos cambiantes</b>, aun en una etapa avanzada del desarrollo. El cambio se aprovecha para la ventaja competitiva del cliente.', 'Cambio bienvenido'],
-  ['3', 'Entregar <b>con frecuencia</b> software que funcione, de <b>dos semanas a un par de meses</b>, cuanto antes mejor.', 'Entrega frecuente'],
-  ['4', 'Las personas de negocios y los desarrolladores trabajan <b>juntos, a diario</b>, durante todo el proyecto.', 'Negocio + equipo'],
-  ['5', 'Desarrollar con <b>individuos motivados</b>: darles el ambiente y el apoyo que necesitan, y confiar en ellos.', 'Motivación y confianza'],
-  ['6', 'El método más eficiente y eficaz para transmitir información en el equipo es la <b>conversación cara a cara</b>.', 'Cara a cara'],
-  ['7', 'La <b>medida principal de avance</b> es el <b>software que funciona</b>.', 'Avance = software'],
-  ['8', 'Desarrollo <b>sostenible</b>: patrocinadores, desarrolladores y usuarios mantienen un ritmo constante en forma indefinida.', 'Ritmo sostenible'],
-  ['9', 'La atención continua a la <b>excelencia técnica</b> y al buen diseño mejora la agilidad.', 'Excelencia técnica'],
-  ['10', 'Es esencial la <b>simplicidad</b>.', 'Simplicidad'],
-  ['11', 'Las mejores arquitecturas, requerimientos y diseños surgen de <b>equipos con organización propia</b>.', 'Autoorganización'],
-  ['12', 'El equipo <b>reflexiona</b> a intervalos regulares sobre cómo ser más eficaz y ajusta su comportamiento.', 'Reflexión y ajuste']
+${def('<p><b>Los 12 principios ágiles son</b> reglas concretas de trabajo que salen de los 4 valores. Los valores dicen <em>qué</em> se prioriza; los principios, <em>cómo</em> se nota eso en el día a día.</p>')}
+${ej('El valor «software que funciona más que documentación exhaustiva» se vuelve un principio concreto: «la medida principal de avance es el software que funciona». Un jefe que informa el avance en horas trabajadas lo está incumpliendo.')}
+<h3>Los 12 principios (versión oficial)</h3>
+${tabla(['N°', 'Principio', 'Síntoma si se incumple'], [
+  ['1', '<b>Cliente y entregas:</b> la prioridad es satisfacer al cliente con la entrega <b>pronta y continua</b> de software valioso.', 'El cliente espera un año sin ver nada.'],
+  ['2', '<b>Cambio bienvenido:</b> se aceptan los <b>requerimientos cambiantes</b>, aun en una etapa avanzada. El cambio se aprovecha para la ventaja competitiva del cliente.', '«No se puede cambiar, ya diseñamos.»'],
+  ['3', '<b>Entrega frecuente:</b> entregar software que funcione de <b>dos semanas a un par de meses</b>, cuanto antes mejor.', 'Una sola entrega, al final del proyecto.'],
+  ['4', '<b>Negocio + equipo:</b> la gente de negocios y los desarrolladores trabajan <b>juntos, a diario</b>, durante todo el proyecto.', 'El gerente del cliente aparece una vez por trimestre.'],
+  ['5', '<b>Motivación y confianza:</b> trabajar con <b>individuos motivados</b>, darles el ambiente y el apoyo que necesitan, y confiar en ellos.', 'Se desconfía del equipo y se lo deja sin lo que necesita.'],
+  ['6', '<b>Cara a cara:</b> la <b>conversación cara a cara</b> es el método más eficiente y eficaz para pasarse información en el equipo.', 'Todo circula por correos y documentos, con malentendidos.'],
+  ['7', '<b>Avance = software:</b> la <b>medida principal de avance</b> es el <b>software que funciona</b>.', 'El avance se informa en horas o en páginas.'],
+  ['8', '<b>Ritmo sostenible (desarrollo sostenible):</b> patrocinadores, desarrolladores y usuarios mantienen un ritmo constante <b>en forma indefinida</b>.', 'Gente agotada por meses de horas extra.'],
+  ['9', '<b>Excelencia técnica:</b> la atención continua a la excelencia técnica y al buen diseño mejora la agilidad.', 'Código desprolijo: cada cambio cuesta más.'],
+  ['10', '<b>Simplicidad:</b> es esencial.', 'Funciones «por las dudas» que nadie pidió.'],
+  ['11', '<b>Autoorganización:</b> las mejores arquitecturas, requerimientos y diseños surgen de <b>equipos con organización propia</b>.', 'El gerente dicta cada tarea y cada decisión de diseño.'],
+  ['12', '<b>Reflexión y ajuste:</b> el equipo <b>reflexiona</b> a intervalos regulares sobre cómo ser más eficaz y ajusta su conducta.', 'Los mismos problemas, ciclo tras ciclo.']
 ])}
-<p>Una forma de agruparlos para estudiar: <b>cliente y entrega</b> (1, 2, 3, 7), <b>personas y comunicación</b> (4, 5, 6, 11), <b>calidad y ritmo</b> (8, 9, 10) y <b>mejora continua</b> (12).</p>
-${clave('Dos principios que se preguntan mucho: la <b>medida principal de avance es el software que funciona</b> (no las horas, ni los documentos, ni el plan cumplido) y la <b>conversación cara a cara</b> es la forma más eficaz de comunicarse en el equipo.')}
+<p>Para estudiarlos, agrupalos: <b>cliente y entrega</b> (1, 2, 3, 7), <b>personas y comunicación</b> (4, 5, 6, 11), <b>calidad y ritmo</b> (8, 9, 10) y <b>mejora continua</b> (12).</p>
+${clave('Los dos que más se preguntan. Uno: la <b>medida principal de avance es el software que funciona</b>, no las horas, los documentos ni el plan cumplido. Dos: la <b>conversación cara a cara</b> es la forma más eficaz de comunicarse en el equipo.')}
 ${pensa('¿Por qué medir el avance con horas trabajadas o páginas escritas puede engañar?', 'Porque un equipo puede trabajar muchas horas y escribir mucho sin que exista nada que el cliente pueda usar. El principio 7 mide lo que de verdad cuenta: software que funciona.')}
-${ej('Un equipo trabaja 60 horas por semana durante meses para llegar a una fecha y la gente termina agotada. Eso choca con el principio 8: el ritmo tiene que poder sostenerse <b>en forma indefinida</b>.')}
-${parcial('En los casos prácticos, identificá el síntoma y buscá el principio que lo nombra: gente agotada → ritmo sostenible; malentendidos por mails y documentos → cara a cara; el negocio que aparece una vez por trimestre → trabajar juntos a diario; «no se puede cambiar, ya diseñamos» → cambios bienvenidos aun tarde; avance medido en horas o en páginas → la medida es el software que funciona.')}
-${ojo('El apunte PDF trae una lista titulada «Los 12 principios del Manifiesto Ágil» que <b>no es la oficial</b>: es una paráfrasis libre (cliente como objetivo, flexibilidad, producción de prototipos, integración del equipo, motivación, comunicación, funcionalidad como indicador, <b>soporte</b>, excelencia, sencillez, <b>coordinación</b>, aprendizaje). Algunas ideas se parecen a las oficiales, pero otras, como el soporte posventa o la coordinación de tareas, no están en el manifiesto. Para el examen, usá la versión de la clase.', 'Ojo: dos listas de «12 principios»')}
-${pensa('En un parcial te piden «un principio del Manifiesto ágil» y escribís «establecer medios de soporte y mantenimiento después de comercializar». ¿Está bien?', 'No. Ese ítem sale de la lista del apunte PDF, que es una paráfrasis libre; no está entre los 12 principios oficiales que da la clase. Un principio válido sería, por ejemplo, «es esencial la simplicidad».')}
-
+${parcial('En un caso, identificá el síntoma y buscá el principio que lo nombra: gente agotada → ritmo sostenible; malentendidos por correos y documentos → cara a cara; el negocio aparece poco → trabajar juntos a diario; «ya no se puede cambiar» → cambio bienvenido aun tarde; avance medido en horas o páginas → software que funciona.')}
+${ojo('El apunte PDF trae una lista titulada «Los 12 principios del Manifiesto Ágil» que <b>no es la oficial</b>. Algunos de sus ítems, como el <b>soporte</b> posventa o la <b>coordinación</b> de tareas, no están en el manifiesto. Para el examen, usá la tabla de arriba, que es la de la clase.', 'Ojo: dos listas de «12 principios»')}
+${pensa('En un parcial te piden «un principio del Manifiesto ágil» y escribís «establecer medios de soporte y mantenimiento después de comercializar». ¿Está bien?', 'No. Ese ítem sale de la lista del apunte PDF, que no es la oficial. Un principio válido sería, por ejemplo, «es esencial la simplicidad».')}
 <h3>Cómo se aplica: un ciclo que se repite</h3>
-<p>El apunte aclara que las metodologías ágiles <b>no tienen un esquema obligatorio</b> (justamente para ser flexibles), pero propone estos pasos, que se implementan de forma <b>periódica y cíclica</b>:</p>
+${def('<p><b>El ciclo ágil es</b> una serie de cinco pasos que se aplican de forma <b>periódica y cíclica</b>: al terminar, se vuelve a empezar con los resultados y los cambios nuevos. No es un esquema obligatorio (justamente, para ser flexible), pero es la guía habitual.</p>')}
 <ol>
-<li><b>Análisis de los requisitos</b>: demandas del mercado, objetivos y opiniones de los potenciales clientes.</li>
-<li><b>Planificación de las actividades</b>: reparto de responsabilidades y plazos de entrega de cada componente.</li>
+<li><b>Análisis de los requisitos</b>: qué pide el mercado, los objetivos y las opiniones de los posibles clientes.</li>
+<li><b>Planificación de las actividades</b>: quién hace qué y los plazos de entrega de cada componente.</li>
 <li><b>Reunión del equipo</b>: cada miembro propone cambios y se unifican los objetivos en una sola misión.</li>
-<li><b>Producción</b>: se desarrollan los sprints; se pueden hacer modificaciones sobre la marcha.</li>
+<li><b>Producción</b>: se desarrollan los <b>sprints</b> (ciclos cortos de trabajo; los vas a ver en Scrum). Se puede modificar sobre la marcha.</li>
 <li><b>Análisis, documentación y lanzamiento</b>: se documenta lo hecho, se lanza y se estudian los comentarios de los clientes.</li>
 </ol>
-<p>Al terminar el ciclo, se vuelve a empezar con los resultados y los nuevos cambios.</p>
-${ojo('El apunte usa «prototipos o sprints» como si fueran sinónimos. Es impreciso: un sprint es un ciclo de trabajo (en el diagrama de Scrum, de 30 días) que termina con funcionalidad nueva; un prototipo es una versión preliminar para validar con el cliente.')}
-
-<h3>Ventajas y desventajas (apunte)</h3>
+${ojo('El apunte usa «prototipos o sprints» como si fueran lo mismo, y es impreciso. Un <b>sprint</b> es un ciclo de trabajo (en el diagrama de Scrum, de 30 días) que termina con funcionalidad nueva. Un <b>prototipo</b> es una versión preliminar para validar con el cliente.')}
+<h3>Ventajas y desventajas</h3>
 ${tabla(['Ventajas', 'Desventajas'], [
   ['Propicia la innovación y la renovación constante', 'Hay que aplicarlas de forma periódica y cíclica para obtener resultados'],
   ['Mayor nivel competitivo', 'Exigen analizar constantemente el escenario del mercado'],
-  ['Permite aplicar cambios y adaptarse al mercado', 'Al propiciar cambios, hay cierto riesgo en la producción y en la secuencia de actividades'],
-  ['Agiliza la producción y, según el apunte, garantiza la calidad de productos y servicios', '']
+  ['Permite aplicar cambios y adaptarse al mercado', 'Al aceptar cambios, hay cierto riesgo en la producción y en el orden de las actividades'],
+  ['Agiliza la producción y, según el apunte, garantiza la calidad', '']
 ])}
-${pensa('El apunte celebra que lo ágil permite aplicar cambios y, a la vez, anota como desventaja el riesgo en la secuencia de actividades. ¿Se contradice?', 'No: son dos caras de la misma característica. Aceptar cambios permite adaptarse al mercado, pero cada cambio puede alterar el orden de trabajo que estaba previsto.')}
+${pensa('Lo ágil permite aplicar cambios y, a la vez, tiene como desventaja el riesgo en el orden de las actividades. ¿Es una contradicción?', 'No: son dos caras de la misma característica. Aceptar cambios permite adaptarse al mercado, pero cada cambio puede alterar el orden de trabajo que estaba previsto.')}
+${extra(`<p><b>La lista no oficial del apunte PDF</b> («Los 12 principios del Manifiesto Ágil») es una paráfrasis libre: cliente como objetivo, flexibilidad, producción de prototipos, integración del equipo, motivación, comunicación, funcionalidad como indicador de progreso, <b>soporte</b> (establecer medios de soporte y mantenimiento después de comercializar), excelencia, sencillez, <b>coordinación</b> (de las tareas interdependientes de la empresa) y aprendizaje.</p>
+<p>Algunos ítems se parecen a los oficiales: «sencillez» ↔ simplicidad; «funcionalidad como indicador» ↔ el avance es el software que funciona; «aprendizaje» ↔ reflexión periódica. Otros no están en el manifiesto: soporte y coordinación. Y el PDF habla de «comunicación» en general, sin decir que la cara a cara es la más eficaz.</p>
+<p><b>Fuentes:</b> los 12 principios oficiales están en la clase (diapositivas 5 a 7). El ciclo de cinco pasos y las ventajas y desventajas son del apunte PDF.</p>`)}
 `,
       mem: [
-        'Avance = <b>software que funciona</b>.',
-        'Entregas de <b>2 semanas a un par de meses</b>; cambios bienvenidos <b>aun tarde</b>.',
-        'Comunicación más eficaz: <b>cara a cara</b>. Negocio y desarrolladores, <b>a diario</b>.',
-        'Ritmo <b>sostenible</b> e indefinido · simplicidad · equipos autoorganizados · reflexión periódica.',
-        'Los «12 principios» del PDF <b>no</b> son los oficiales.'
+        'Valores = qué se prioriza · principios = cómo se nota en el día a día.',
+        'Avance = <b>software que funciona</b>. Comunicación más eficaz = <b>cara a cara</b>.',
+        'Entregas de <b>2 semanas a un par de meses</b> · cambios bienvenidos <b>aun tarde</b> · negocio y equipo <b>a diario</b>.',
+        'Ritmo (desarrollo) <b>sostenible</b> · excelencia técnica · simplicidad · equipos autoorganizados · reflexión periódica.',
+        'Los «12 principios» del PDF <b>no</b> son los oficiales (soporte y coordinación no están).'
       ],
       src: 'Clase Terreni (diap. 5-7, 12 principios oficiales) · Apunte de metodologías ágiles (PDF)',
       chk: [
@@ -173,9 +167,9 @@ ${pensa('El apunte celebra que lo ágil permite aplicar cambios y, a la vez, ano
           n: [null, 'La redacción y varios ítems son distintos a los de la clase.', 'No es solo el orden: hay principios que no existen en la versión oficial.'],
           src: 'Apunte de metodologías ágiles (PDF) · Clase Terreni, diap. 5-7' },
         { id: 'agi2-c3', t: 's',
-          q: 'Según el apunte, ¿cómo se implementan en el tiempo las metodologías ágiles?',
+          q: '¿Cómo se implementan en el tiempo las metodologías ágiles?',
           o: ['De forma periódica y cíclica', 'Una sola vez, al inicio del proyecto', 'Solo al final, como una auditoría', 'En etapas lineales que no se repiten'],
-          w: 'El apunte dice que están diseñadas para implementarse de manera periódica y cíclica: al terminar un ciclo, se repite el proceso con nuevos cambios.',
+          w: 'Están pensadas para implementarse de manera periódica y cíclica: al terminar un ciclo, se repite el proceso con nuevos cambios.',
           n: [null, 'No se aplican una vez: el ciclo se repite.', 'Se aplican durante todo el trabajo, no solo al cierre.', 'Las etapas lineales sin vuelta atrás son propias de la cascada.'],
           src: 'Apunte de metodologías ágiles (PDF)' }
       ] },
@@ -183,70 +177,67 @@ ${pensa('El apunte celebra que lo ágil permite aplicar cambios y, a la vez, ano
     /* ───────────────────────── Lección 3 ───────────────────────── */
     { id: 'agi3',
       t: 'XP, Scrum, otras metodologías y roles',
-      min: 7,
-      pp: 'XP organiza el trabajo en planeación, diseño, codificación y prueba, con prácticas como la programación por parejas. Scrum trabaja en sprints con backlogs y una reunión diaria. Además están Kanban, Lean, Agile Inception y Design Sprint, y roles como el Product Owner y el Scrum Master.',
+      min: 8,
+      pp: '<b>XP</b> (Programación extrema) es una metodología ágil que repite un ciclo de planeación, diseño, codificación y prueba. <b>Scrum</b> es una metodología ágil que trabaja en sprints de 30 días, con dos listas de pendientes (backlogs) y una reunión diaria de 15 minutos.',
       obj: [
-        'Ubicar las prácticas de XP en sus cuatro actividades: planeación, diseño, codificación y prueba.',
-        'Explicar el recorrido de un sprint de Scrum: backlogs, ciclo diario, reunión de 15 minutos y demostración final.',
-        'Distinguir Kanban, Lean, Agile Inception y Design Sprint por su idea central y aplicarlas a una situación.',
-        'Diferenciar las responsabilidades del Product Owner, el Scrum Master, el Agile Coach y el Project Manager.'
+        'Ubicar las prácticas de XP en sus cuatro actividades.',
+        'Explicar un sprint de Scrum: backlogs, reunión diaria y demostración final.',
+        'Distinguir Kanban, Lean, Agile Inception y Design Sprint, y los cuatro roles ágiles.'
       ],
       html: `
-<p>«Ágil» es el paraguas; debajo hay metodologías concretas con sus propias prácticas. La clase muestra dos con diagramas (tomados de Pressman): <b>XP</b> y <b>Scrum</b>. El apunte agrega otras y describe los roles más comunes.</p>
-
+<p>«Ágil» es el paraguas; debajo hay metodologías concretas, cada una con sus prácticas. Las dos principales son <b>XP</b> y <b>Scrum</b>.</p>
 <h3>XP (Programación extrema)</h3>
-<p>El apunte la describe como una metodología orientada a construir <b>relaciones duraderas entre el cliente y el equipo</b>, donde prevalece el trabajo en equipo. El diagrama muestra un ciclo de cuatro actividades, cada una con sus prácticas:</p>
-${fig('xp-ciclo.png', 'Diagrama circular con cuatro actividades conectadas en ciclo y las prácticas de cada una, que termina en un lanzamiento', 'Ciclo de XP (Pressman, en la clase de Terreni).')}
-${tabla(['Actividad', 'Prácticas que muestra el diagrama'], [
-  ['<b>Planeación</b>', 'Historias del usuario, valores, criterios de pruebas de aceptación, plan de iteración.'],
-  ['<b>Diseño</b>', 'Diseño simple, <b>tarjetas CRC</b>, soluciones en punta (prototipos).'],
-  ['<b>Codificación</b>', '<b>Programación por parejas</b> y rediseño (refactorización), que vuelve sobre el propio código.'],
-  ['<b>Prueba</b>', '<b>Prueba unitaria</b>, <b>integración continua</b> y pruebas de aceptación.'],
-  ['Lanzamiento', 'Un <b>incremento de software</b> y la velocidad calculada del proyecto.']
+${def('<p><b>XP (Programación extrema) es</b> una metodología ágil que repite un ciclo de cuatro actividades: <b>planeación, diseño, codificación y prueba</b>. Cada vuelta termina con un <b>incremento de software</b> (una parte nueva que funciona). Busca <b>relaciones duraderas entre el cliente y el equipo</b>, con mucho trabajo en equipo.</p>')}
+${fig('xp-ciclo.png', 'Diagrama circular con cuatro actividades conectadas en ciclo y las prácticas de cada una, que termina en un lanzamiento', 'Ciclo de XP (diagrama de Pressman visto en clase).')}
+${tabla(['Actividad', 'Prácticas', 'Ejemplo: app de reservas de un club'], [
+  ['<b>Planeación</b>', '<b>Historias del usuario</b>, valores, criterios de pruebas de aceptación, plan de iteración.', 'El club cuenta qué necesita: «quiero reservar cancha desde el celular».'],
+  ['<b>Diseño</b>', 'Diseño simple, <b>tarjetas CRC</b>, soluciones en punta (prototipos).', 'Se elige la solución más simple y se prueba rápido una idea dudosa.'],
+  ['<b>Codificación</b>', '<b>Programación por parejas</b> y rediseño (refactorización).', 'Dos programadores trabajan juntos en la misma computadora.'],
+  ['<b>Prueba</b>', '<b>Prueba unitaria</b>, <b>integración continua</b> y pruebas de aceptación.', 'Cada parte se prueba apenas se escribe, y el club verifica que la reserva funcione.'],
+  ['Lanzamiento', 'Un <b>incremento de software</b> y la velocidad calculada del proyecto.', 'Sale la versión con reservas y arranca la vuelta siguiente.']
 ])}
-<p>Un detalle del dibujo: «prueba unitaria» e «integración continua» cuelgan de la flecha que va de la codificación a la prueba. El resumen de la materia las ubica en la prueba, y así las tomamos acá.</p>
+${fuera('Qué quieren decir estos términos (el material solo los nombra): una <b>historia del usuario</b> cuenta en una frase algo que el usuario necesita; una <b>tarjeta CRC</b> («Clase-Responsabilidad-Colaborador») describe una clase, lo que hace y con qué otras clases trabaja; la <b>refactorización</b> mejora el código sin cambiar lo que hace; la <b>prueba unitaria</b> prueba cada parte por separado; la <b>integración continua</b> junta seguido el código nuevo con el resto.')}
 ${pensa('Un equipo que dice usar XP arranca a programar sin historias del usuario ni criterios de aceptación. ¿Qué actividad se está salteando y qué problema le puede traer?', 'Se saltea la planeación. Sin historias del usuario no queda claro qué quiere el cliente, y sin criterios de aceptación no hay forma acordada de comprobar que lo entregado está bien.')}
-${fuera('CRC significa «Clase-Responsabilidad-Colaborador»: cada tarjeta describe una clase, lo que hace y con qué otras clases trabaja. El material solo nombra las tarjetas.')}
-
 <h3>Scrum</h3>
-<p>El apunte destaca que Scrum se caracteriza por la <b>división de responsabilidades</b> y por los <b>sprints</b>, proyectos breves que van armando el producto final. El diagrama usa la traducción de Pressman: <b>retraso</b> = <em>backlog</em>.</p>
-${fig('scrum-ciclo-sprint.png', 'Diagrama de un ciclo de trabajo con dos listas de pendientes, un ciclo largo, un ciclo interno diario y una reunión breve del equipo', 'Ciclo de un sprint en Scrum (Pressman, en la clase de Terreni).')}
-<ul>
-<li><b>Backlog (retraso) del producto</b>: las características del producto que desea el cliente, <b>con prioridad</b>.</li>
-<li><b>Backlog (retraso) del sprint</b>: las características <b>asignadas a ese sprint</b>; el diagrama muestra que el equipo después las amplía («aspectos con retraso ampliados por el equipo»).</li>
-<li><b>Sprint</b>: un ciclo de <b>30 días</b>. Dentro, un ciclo de <b>24 horas</b>.</li>
-<li><b>Reunión diaria de 15 minutos</b>, con tres preguntas: ¿qué hiciste desde la última reunión?, ¿tenés algún obstáculo?, ¿qué vas a hacer antes de la próxima?</li>
-<li><b>Al final del sprint se demuestra la nueva funcionalidad.</b></li>
-</ul>
-${ojo('No confundas los dos backlogs: el <b>del producto</b> tiene <em>todo</em> lo que quiere el cliente, priorizado; el <b>del sprint</b> tiene solo lo que se compromete para <em>este</em> sprint. Y no confundas el sprint (30 días) con el ciclo diario (24 horas) ni con la reunión (15 minutos).')}
-${pensa('¿Qué pasaría si un equipo cargara todo el backlog del producto como backlog de un solo sprint?', 'El sprint dejaría de ser un ciclo acotado: no podría cerrarse en 30 días con funcionalidad nueva para demostrar, y se perdería la prioridad que decide qué se hace primero.')}
-
-<h3>Otras metodologías (apunte)</h3>
-${tabla(['Metodología', 'Idea central'], [
-  ['<b>Kanban</b>', 'Divide el proyecto en etapas y usa un <b>tablero con tarjetas</b> que muestran cada tarea y su importancia.'],
-  ['<b>Lean</b>', 'Identifica los procesos que <b>no aportan</b> a los objetivos para enfocarse en los que sí, ahorrando recursos.'],
-  ['<b>Agile Inception</b>', 'Todos los integrantes proponen objetivos para unificarlos en una <b>visión y misión compartidas</b>.'],
-  ['<b>Design Sprint</b>', 'Diseña un <b>prototipo</b> del producto para mostrarlo y obtener retroalimentación.']
+${def('<p><b>Scrum es</b> una metodología ágil que divide el trabajo en <b>sprints</b>: ciclos cortos (en el diagrama, de <b>30 días</b>) que terminan mostrándole al cliente una funcionalidad nueva. Se caracteriza por los sprints y por la <b>división de responsabilidades</b>.</p><p>Un <b>backlog</b> es una lista de pendientes (el diagrama lo traduce como «retraso»).</p>')}
+${fig('scrum-ciclo-sprint.png', 'Diagrama de un ciclo de trabajo con dos listas de pendientes, un ciclo largo, un ciclo interno diario y una reunión breve del equipo', 'Ciclo de un sprint en Scrum (diagrama de Pressman visto en clase).')}
+${tabla(['Elemento', 'Qué es', 'Ejemplo: app de reservas de un club'], [
+  ['<b>Backlog del producto</b>', '<b>Todo</b> lo que quiere el cliente, <b>con prioridad</b>.', 'Reservas, pagos, ranking, avisos… ordenados por importancia.'],
+  ['<b>Backlog del sprint</b>', 'Solo lo <b>asignado a este sprint</b>. Después el equipo lo amplía (lo detalla).', 'Este mes: reservar y cancelar una cancha.'],
+  ['<b>Sprint</b>', 'Ciclo de <b>30 días</b>. Adentro hay un ciclo diario de <b>24 horas</b>.', 'El mes de trabajo sobre las reservas.'],
+  ['<b>Reunión diaria</b>', '<b>15 minutos</b> y tres preguntas: ¿qué hiciste desde la última reunión?, ¿tenés algún obstáculo?, ¿qué vas a hacer antes de la próxima?', 'Cada mañana, cada integrante responde las tres preguntas.'],
+  ['<b>Demostración</b>', 'Al <b>final del sprint</b> se muestra la nueva funcionalidad.', 'Se le muestra al club la reserva andando.']
 ])}
-${clave('Asociaciones rápidas: <b>programación por parejas</b> e <b>integración continua</b> → XP · <b>sprint</b> y <b>reunión diaria</b> → Scrum · <b>tablero</b> → Kanban · <b>eliminar lo que no aporta</b> → Lean.')}
-${parcial('Cuando te muestren uno de los dos diagramas, mirá las pistas: si hay <b>historias del usuario, tarjetas CRC o programación por parejas</b>, es XP; si hay <b>backlogs, un ciclo de 30 días y una reunión diaria</b>, es Scrum. En las preguntas de roles, no mezcles al Product Owner (el producto) con el Scrum Master (el esquema y los sprints).')}
-
-<h3>Roles (apunte)</h3>
-${tabla(['Rol', 'De qué se ocupa'], [
-  ['<b>Product Owner</b>', 'Del correcto desarrollo de un producto específico.'],
-  ['<b>Scrum Master</b>', 'De garantizar que se cumpla el esquema planificado de actividades y objetivos; gestiona la calidad de los procedimientos y se enfoca en los sprints.'],
-  ['<b>Agile Coach</b>', 'De la capacitación y organización del capital humano y de que el equipo tenga buenos medios de trabajo.'],
-  ['<b>Project Manager</b>', 'De gestionar el proyecto en ejecución, conociendo cada proceso para responder a lo que se presente.']
+${ojo('No confundas los dos backlogs: el <b>del producto</b> tiene <em>todo</em>, priorizado; el <b>del sprint</b>, solo lo de <em>este</em> sprint. Y no confundas los tiempos: sprint = 30 días · ciclo diario = 24 horas · reunión = 15 minutos.')}
+${pensa('¿Qué pasaría si un equipo cargara todo el backlog del producto como backlog de un solo sprint?', 'El sprint dejaría de ser un ciclo acotado: no podría cerrarse en 30 días con funcionalidad nueva para demostrar, y se perdería la prioridad que decide qué se hace primero.')}
+<h3>Otras metodologías ágiles</h3>
+${tabla(['Metodología', 'Qué es', 'Ejemplo'], [
+  ['<b>Kanban</b>', 'Divide el proyecto en etapas y usa un <b>tablero con tarjetas</b> que muestran cada tarea y su importancia.', 'Columnas «pendiente», «en curso» y «terminada»; las tarjetas se van moviendo.'],
+  ['<b>Lean</b>', 'Identifica los procesos que <b>no aportan</b> a los objetivos para enfocarse en los que sí y ahorrar recursos.', 'Sacar aprobaciones que no cambian nada del resultado.'],
+  ['<b>Agile Inception</b>', 'Todos los integrantes proponen objetivos para unificarlos en una <b>visión y misión compartidas</b>.', 'Una reunión inicial donde el equipo acuerda hacia dónde va.'],
+  ['<b>Design Sprint</b>', 'Diseña un <b>prototipo</b> del producto para mostrarlo y obtener retroalimentación.', 'En pocos días se arma una maqueta y se la muestra a usuarios.']
+])}
+${clave('Asociaciones rápidas: <b>programación por parejas</b> e <b>integración continua</b> → XP · <b>sprint</b> y <b>reunión diaria</b> → Scrum · <b>tablero</b> → Kanban · <b>sacar lo que no aporta</b> → Lean · <b>visión compartida</b> → Agile Inception · <b>prototipo para feedback</b> → Design Sprint.')}
+<h3>Roles</h3>
+${tabla(['Rol', 'De qué se ocupa', 'Ejemplo'], [
+  ['<b>Product Owner</b>', 'Del correcto desarrollo de un <b>producto</b> específico.', 'Define con el cliente qué funcionalidades del producto van primero.'],
+  ['<b>Scrum Master</b>', 'De que se cumpla el <b>esquema planificado</b> de actividades y objetivos. Cuida la calidad de los procedimientos y se enfoca en los <b>sprints</b>.', 'Nota que la reunión diaria se alarga y la vuelve a los 15 minutos.'],
+  ['<b>Agile Coach</b>', 'De <b>capacitar y organizar</b> al equipo (el capital humano), y de que tenga buenos medios de trabajo.', 'Enseña prácticas ágiles a un equipo que recién empieza.'],
+  ['<b>Project Manager</b>', 'De <b>gestionar el proyecto</b> en ejecución, conociendo cada proceso para responder a lo que surja.', 'Reacomoda recursos cuando aparece un imprevisto.']
 ])}
 ${pensa('El cliente quiere discutir qué funcionalidades del producto deberían hacerse primero. ¿Le corresponde más al Product Owner o al Scrum Master? ¿Por qué?', 'Al Product Owner, que se ocupa del correcto desarrollo del producto. El Scrum Master vela por que se cumpla el esquema planificado de actividades y por los sprints, no por el contenido del producto.')}
+${parcial('Si te muestran un diagrama, buscá las pistas: <b>historias del usuario, tarjetas CRC o programación por parejas</b> → XP; <b>backlogs, un ciclo de 30 días y una reunión diaria</b> → Scrum. En roles, no mezcles al Product Owner (el producto) con el Scrum Master (el esquema y los sprints).')}
+${extra(`<p><b>De dónde sale cada cosa:</b> los diagramas de XP y Scrum son de <b>Pressman</b> (<em>Ingeniería del software</em>) y se vieron en la clase (diapositivas 8 y 9); la clase no tiene texto propio sobre ellos. Las otras metodologías, los roles y la descripción de XP y Scrum en palabras salen del apunte PDF, que llama a los sprints «proyectos breves» que van armando el producto final.</p>
+<p><b>Traducción:</b> en el diagrama de Scrum, <em>backlog</em> aparece como «retraso» («retraso del producto», «retraso del sprint»), y la ampliación del backlog del sprint figura como «aspectos con retraso ampliados por el equipo».</p>
+<p><b>Un detalle del dibujo de XP:</b> «prueba unitaria» e «integración continua» cuelgan de la flecha que va de la codificación a la prueba. El resumen de la materia las ubica en la prueba, y así las tomamos acá.</p>`)}
 ${fuera('En la guía oficial de Scrum, el equipo se forma con Product Owner, Scrum Master y desarrolladores. Agile Coach y Project Manager no son roles de Scrum: el apunte los presenta como roles de las metodologías ágiles en general.')}
 `,
       mem: [
-        'XP: planeación → diseño → codificación → prueba. Parejas, CRC, prueba unitaria, integración continua.',
-        'Scrum: sprint de <b>30 días</b>, reunión diaria de <b>15 min</b> con 3 preguntas, demo al final.',
-        'Backlog del producto (todo, priorizado) ≠ backlog del sprint (lo de este sprint).',
-        'Kanban = tablero · Lean = eliminar lo que no aporta · Agile Inception = visión compartida · Design Sprint = prototipo para feedback.',
-        'Product Owner = producto · Scrum Master = que se cumpla el esquema y los sprints.'
+        'XP: planeación → diseño → codificación → prueba → incremento. Parejas, CRC, prueba unitaria, integración continua.',
+        'Scrum: sprint de <b>30 días</b> · ciclo de 24 h · reunión diaria de <b>15 min</b> (3 preguntas) · demo al final.',
+        'Backlog del producto = todo, priorizado · backlog del sprint = solo lo de este sprint.',
+        'Kanban = tablero · Lean = sacar lo que no aporta · Agile Inception = visión compartida · Design Sprint = prototipo para feedback.',
+        'Product Owner = producto · Scrum Master = esquema y sprints · Agile Coach = capacitar · Project Manager = gestionar el proyecto.'
       ],
       src: 'Clase Terreni (diap. 8-9, diagramas de Pressman) · Apunte de metodologías ágiles (PDF)',
       chk: [
@@ -257,7 +248,7 @@ ${fuera('En la guía oficial de Scrum, el equipo se forma con Product Owner, Scr
           n: [null, 'Scrum se organiza en sprints, backlogs y reunión diaria.', 'Kanban se basa en un tablero con tarjetas por etapa.', 'Lean se centra en eliminar lo que no aporta valor.'],
           src: 'Pressman, diagrama de XP (clase Terreni, diap. 8)' },
         { id: 'agi3-c2', t: 's',
-          q: 'Según el diagrama de la clase, ¿cuánto dura la reunión diaria de Scrum?',
+          q: '¿Cuánto dura la reunión diaria de Scrum?',
           o: ['15 minutos', '30 minutos', '1 hora', '24 horas'],
           w: 'El diagrama indica una reunión diaria de 15 minutos en la que cada miembro responde tres preguntas básicas.',
           n: [null, 'El diagrama dice 15 minutos, no 30.', 'Es una reunión breve, no de una hora.', '24 horas es el ciclo diario, no lo que dura la reunión.'],
@@ -315,7 +306,7 @@ ${fuera('En la guía oficial de Scrum, el equipo se forma con Product Owner, Scr
       n: [null, 'No se discute cuánto se documenta ni si el software funciona.', 'El caso es interno del equipo; el cliente no participa.', 'No hay ningún cambio ni plan en juego.'],
       src: 'Clase Terreni, diap. 2' },
     { id: 'agi-07', l: 'agi1', dif: 1, t: 'm',
-      q: 'Marcá todas las que la clase menciona como parte de la <b>filosofía ágil</b>.',
+      q: 'Marcá todas las que forman parte de la <b>filosofía ágil</b>.',
       o: ['Equipos pequeños y muy motivados', 'Métodos informales', 'Entrega rápida de software incremental', 'Comunicación continua entre desarrolladores y clientes', 'Análisis y diseño completos antes de entregar', 'Equipos grandes con roles muy formales'],
       c: [0, 1, 2, 3],
       w: 'La filosofía ágil pone el énfasis en la satisfacción del cliente, la entrega rápida de software incremental, equipos pequeños y motivados, métodos informales, mínima ingeniería, sencillez y comunicación continua con el cliente.',
@@ -324,7 +315,7 @@ ${fuera('En la guía oficial de Scrum, el equipo se forma con Product Owner, Scr
     { id: 'agi-08', l: 'agi1', dif: 2, t: 'vf',
       q: 'La filosofía ágil enfatiza la entrega por sobre el análisis y el diseño.',
       o: ['Verdadero: prioriza entregar, pero igual se analiza y se diseña', 'Falso: la filosofía ágil prohíbe hacer análisis y diseño formales', 'Falso: exige terminar el análisis y el diseño antes de entregar'],
-      w: 'La clase dice que los lineamientos ágiles enfatizan la entrega sobre el análisis y el diseño, aunque estas actividades no se desalientan.',
+      w: 'Los lineamientos ágiles enfatizan la entrega sobre el análisis y el diseño, aunque estas actividades no se desalientan.',
       n: [null, 'No se prohíben: se siguen haciendo, sin frenar la entrega.', 'Eso describe un enfoque secuencial como la cascada, no el ágil.'],
       src: 'Clase Terreni, diap. 3' },
     { id: 'agi-09', l: 'agi1', dif: 2, t: 's',
@@ -334,9 +325,9 @@ ${fuera('En la guía oficial de Scrum, el equipo se forma con Product Owner, Scr
       n: [null, 'El objetivo no es cumplir el contrato antes: la colaboración con el cliente pesa más que la negociación del contrato.', 'Los requisitos se siguen analizando; de hecho, es el primer paso del ciclo ágil del apunte.', 'Documentar menos no es el motivo: el valor de lanzar seguido está en los comentarios que vuelven.'],
       src: 'Apunte de metodologías ágiles (PDF)' },
     { id: 'agi-10', l: 'agi1', dif: 2, t: 's',
-      q: '¿Qué relación tienen las metodologías ágiles con el modelo en cascada, según el mapa de la materia?',
+      q: '¿Qué relación tienen las metodologías ágiles con el modelo en cascada?',
       o: ['Son una respuesta flexible a la rigidez de la cascada', 'Son una variante de la cascada que agrega más documentación', 'Son el nombre moderno del modelo en cascada de Royce', 'Son la etapa de pruebas que sigue a la cascada'],
-      w: 'El mapa de la materia presenta a los ágiles como la respuesta flexible a la cascada: ciclos cortos y adaptación al cambio en lugar de etapas rígidas.',
+      w: 'Los ágiles son la respuesta flexible a la cascada: ciclos cortos y adaptación al cambio en lugar de etapas rígidas.',
       n: [null, 'Lo ágil valora menos la documentación, no más.', 'La cascada de Royce es un modelo secuencial; lo ágil es iterativo.', 'Lo ágil es una forma de organizar todo el desarrollo, no una etapa.'],
       src: 'Resumen general de la materia · Índice del material (conexiones entre temas)' },
 
@@ -385,15 +376,15 @@ ${fuera('En la guía oficial de Scrum, el equipo se forma con Product Owner, Scr
       n: [null, null, null, null, 'Es el «soporte» de la lista del apunte, no un principio oficial.', 'Es la «coordinación» de la lista del apunte, no un principio oficial.'],
       src: 'Clase Terreni, diap. 5-7 · Apunte de metodologías ágiles (PDF)' },
     { id: 'agi-18', l: 'agi2', dif: 1, t: 'ord',
-      q: 'Ordená los pasos que propone el apunte para implementar una metodología ágil, del primero al último.',
+      q: 'Ordená los pasos del ciclo para aplicar una metodología ágil, del primero al último.',
       o: ['Análisis de los requisitos del proyecto', 'Planificación de las actividades', 'Reunión del equipo', 'Producción (desarrollo de sprints)', 'Análisis, documentación y lanzamiento'],
-      w: 'El apunte propone: análisis de requisitos, planificación, reunión del equipo, producción y, por último, análisis, documentación y lanzamiento. Después el ciclo se repite.',
+      w: 'El ciclo va así: análisis de requisitos, planificación, reunión del equipo, producción y, por último, análisis, documentación y lanzamiento. Después se repite.',
       src: 'Apunte de metodologías ágiles (PDF)' },
     { id: 'agi-19', l: 'agi2', dif: 2, t: 's',
-      q: 'Desde que su equipo adoptó una metodología ágil, un gerente nota que los cambios frecuentes de prioridad a veces desordenan el orden previsto de las tareas. ¿Cómo se interpreta esto según el apunte?',
-      o: ['Es una desventaja que el apunte reconoce: aceptar cambios trae riesgo en la secuencia', 'Es señal de que no aplican la metodología de forma periódica y cíclica, como pide el apunte', 'Es un problema que desaparece si se documenta todo el plan antes de empezar a trabajar', 'Es un resto de la cascada que el equipo arrastra de su forma de trabajo anterior'],
-      w: 'El apunte lista como desventaja que, al propiciar cambios, se mantiene cierto riesgo productivo y en la secuencia de las actividades. Es la contracara de poder adaptarse.',
-      n: [null, 'Aplicarla en ciclos es otra desventaja del apunte (exige constancia), pero no explica que los cambios desordenen las tareas.', 'Documentar todo antes de empezar va contra lo ágil y no impide que lleguen cambios.', 'En la cascada las etapas siguen un orden fijo; el desorden descripto viene de aceptar cambios, que es propio de lo ágil.'],
+      q: 'Desde que su equipo adoptó una metodología ágil, un gerente nota que los cambios frecuentes de prioridad a veces desordenan el orden previsto de las tareas. ¿Cómo se interpreta esto?',
+      o: ['Es una desventaja conocida de lo ágil: aceptar cambios trae riesgo en la secuencia', 'Es señal de que no aplican la metodología de forma periódica y cíclica, como corresponde', 'Es un problema que desaparece si se documenta todo el plan antes de empezar a trabajar', 'Es un resto de la cascada que el equipo arrastra de su forma de trabajo anterior'],
+      w: 'Una desventaja de lo ágil es que, al propiciar cambios, se mantiene cierto riesgo en la producción y en la secuencia de las actividades. Es la contracara de poder adaptarse.',
+      n: [null, 'Aplicarla en ciclos es otra desventaja (exige constancia), pero no explica que los cambios desordenen las tareas.', 'Documentar todo antes de empezar va contra lo ágil y no impide que lleguen cambios.', 'En la cascada las etapas siguen un orden fijo; el desorden descripto viene de aceptar cambios, que es propio de lo ágil.'],
       src: 'Apunte de metodologías ágiles (PDF)' },
     { id: 'agi-20', l: 'agi2', dif: 2, t: 's',
       q: 'Un principio ágil dice que las mejores arquitecturas, requerimientos y diseños surgen de <b>equipos con organización propia</b>. ¿Qué implica en la práctica?',
@@ -431,14 +422,14 @@ ${fuera('En la guía oficial de Scrum, el equipo se forma con Product Owner, Scr
       w: 'Cada práctica identifica a su metodología: parejas en XP, daily en Scrum, tablero en Kanban, eliminación de lo que no aporta en Lean y prototipo para feedback en Design Sprint.',
       src: 'Apunte de metodologías ágiles (PDF) · Clase Terreni, diap. 8-9' },
     { id: 'agi-24', l: 'agi3', dif: 1, t: 'par',
-      q: 'Uní cada rol con su responsabilidad según el apunte.',
+      q: 'Uní cada rol ágil con su responsabilidad.',
       o: [
         ['Product Owner', 'El correcto desarrollo de un producto específico'],
         ['Scrum Master', 'Que se cumpla el esquema planificado y los sprints'],
         ['Agile Coach', 'La capacitación y organización del capital humano'],
         ['Project Manager', 'La gestión del proyecto en ejecución']
       ],
-      w: 'El apunte describe así los cuatro roles principales de las metodologías ágiles.',
+      w: 'Son los cuatro roles principales de las metodologías ágiles, cada uno con su responsabilidad.',
       src: 'Apunte de metodologías ágiles (PDF)' },
     { id: 'agi-25', l: 'agi3', dif: 1, t: 'ord',
       q: 'Ordená las actividades del ciclo de XP, desde el inicio hasta el lanzamiento.',
@@ -477,9 +468,9 @@ ${fuera('En la guía oficial de Scrum, el equipo se forma con Product Owner, Scr
       src: 'Pressman, diagrama de XP (clase Terreni, diap. 8)' },
     { id: 'agi-31', l: 'agi3', dif: 2, t: 'vf',
       q: 'El Scrum Master es el rol que se encarga del correcto desarrollo de un producto específico.',
-      o: ['Falso: ese es el Product Owner, no el Scrum Master', 'Verdadero: es su única responsabilidad según el apunte', 'Falso: eso le corresponde al Agile Coach del equipo'],
-      w: 'Según el apunte, el Product Owner se encarga del producto; el Scrum Master garantiza que se cumpla el esquema planificado y se enfoca en los sprints.',
-      n: [null, 'El apunte le asigna al Scrum Master el cumplimiento del esquema, no el producto.', 'El Agile Coach se ocupa de capacitar y organizar al equipo.'],
+      o: ['Falso: ese es el Product Owner, no el Scrum Master', 'Verdadero: es la principal responsabilidad de ese rol', 'Falso: eso le corresponde al Agile Coach del equipo'],
+      w: 'El Product Owner se encarga del producto; el Scrum Master garantiza que se cumpla el esquema planificado y se enfoca en los sprints.',
+      n: [null, 'Al Scrum Master le toca el cumplimiento del esquema, no el producto.', 'El Agile Coach se ocupa de capacitar y organizar al equipo.'],
       src: 'Apunte de metodologías ágiles (PDF)' },
     { id: 'agi-32', l: 'agi3', dif: 2, t: 'comp',
       q: 'En Scrum, si el equipo quiere mostrarle al cliente la funcionalidad nueva que terminó, el momento previsto es el cierre del ___.',
@@ -488,7 +479,7 @@ ${fuera('En la guía oficial de Scrum, el equipo se forma con Product Owner, Scr
       n: [null, 'El ciclo de 24 horas es el trabajo diario, que se sincroniza en la reunión de 15 minutos; no es para demostrar al cliente.', 'Esperar al final del proyecto es lo contrario de lo ágil: cada sprint termina con una demostración.'],
       src: 'Pressman, diagrama de Scrum (clase Terreni, diap. 9)' },
     { id: 'agi-33', l: 'agi3', dif: 1, t: 'm',
-      q: 'Según el diagrama de Pressman visto en clase, marcá todas las prácticas que forman parte del ciclo de <b>XP</b>.',
+      q: 'Marcá todas las prácticas que forman parte del ciclo de <b>XP</b>.',
       o: ['Programación por parejas', 'Tarjetas CRC', 'Prueba unitaria', 'Historias del usuario', 'Reunión diaria de 15 minutos', 'Tablero de tarjetas por etapa'],
       c: [0, 1, 2, 3],
       w: 'El ciclo de XP incluye historias del usuario (planeación), tarjetas CRC (diseño), programación por parejas (codificación) y prueba unitaria (prueba).',
@@ -524,7 +515,7 @@ ${fuera('En la guía oficial de Scrum, el equipo se forma con Product Owner, Scr
     { id: 'agi-38', l: 'agi1', dif: 2, t: 'vf',
       q: 'En un proyecto ágil, las decisiones importantes se toman todas al principio para no cambiar el rumbo durante la producción.',
       o: ['Falso: las decisiones se toman y aplican durante la marcha', 'Verdadero: decidir al inicio es lo que permite entregar rápido', 'Verdadero: el manifiesto pide seguir el plan inicial sin cambios'],
-      w: 'El apunte dice que en lo ágil las decisiones se toman y se aplican durante la marcha, mientras se produce; por eso su enfoque es práctico y activo.',
+      w: 'En lo ágil las decisiones se toman y se aplican durante la marcha, mientras se produce; por eso su enfoque es práctico y activo.',
       n: [null, 'Decidir todo al inicio y no moverse es lo que lo ágil busca evitar.', 'El manifiesto valora más responder al cambio que seguir un plan.'],
       src: 'Apunte de metodologías ágiles (PDF)' },
 
@@ -572,15 +563,15 @@ ${fuera('En la guía oficial de Scrum, el equipo se forma con Product Owner, Scr
       n: [null, 'Kanban organiza las tareas en un tablero por etapas; no se centra en eliminar pasos.', 'Agile Inception busca unificar objetivos en una visión compartida.', 'Design Sprint arma un prototipo para obtener retroalimentación.'],
       src: 'Apunte de metodologías ágiles (PDF)' },
     { id: 'agi-45', l: 'agi3', dif: 3, t: 'caso',
-      q: 'Antes de invertir en desarrollar toda una app, un equipo diseña en pocos días una versión preliminar del producto, se la muestra a posibles usuarios y usa sus opiniones para decidir cómo seguir. Según las definiciones del apunte, ¿qué metodología describe mejor lo que hace?',
+      q: 'Antes de invertir en desarrollar toda una app, un equipo diseña en pocos días una versión preliminar del producto, se la muestra a posibles usuarios y usa sus opiniones para decidir cómo seguir. ¿Qué metodología describe mejor lo que hace?',
       o: ['Design Sprint', 'Agile Inception', 'Kanban', 'Lean'],
       w: 'Design Sprint consiste en diseñar un prototipo del producto para mostrarlo y obtener la retroalimentación necesaria para continuar el proyecto.',
       n: [null, 'Agile Inception unifica los objetivos del equipo; no gira en torno a mostrar un prototipo.', 'Kanban sigue tareas en un tablero por etapas.', 'En el apunte, Lean consiste en identificar y dejar de lado los procesos que no aportan a los objetivos para ahorrar recursos; no habla de mostrar versiones preliminares para recibir opiniones (eso sería el «Lean Startup», que no figura en el material).'],
       src: 'Apunte de metodologías ágiles (PDF)' },
     { id: 'agi-46', l: 'agi3', dif: 2, t: 'caso',
-      q: 'Una empresa que empieza a trabajar con metodologías ágiles busca a alguien que capacite al equipo, lo ayude a organizarse y se asegure de que tenga buenos medios de trabajo. Según el apunte, ¿qué rol está buscando?',
+      q: 'Una empresa que empieza a trabajar con metodologías ágiles busca a alguien que capacite al equipo, lo ayude a organizarse y se asegure de que tenga buenos medios de trabajo. ¿Qué rol está buscando?',
       o: ['Agile Coach', 'Scrum Master', 'Product Owner', 'Project Manager'],
-      w: 'El apunte dice que el Agile Coach se ocupa de la capacitación y la organización del capital humano, y de que el equipo disponga de buenos medios de trabajo.',
+      w: 'El Agile Coach se ocupa de la capacitación y la organización del capital humano, y de que el equipo disponga de buenos medios de trabajo.',
       n: [null, 'El Scrum Master garantiza que se cumpla el esquema planificado y se enfoca en los sprints.', 'El Product Owner se encarga del correcto desarrollo del producto.', 'El Project Manager gestiona el proyecto en ejecución.'],
       src: 'Apunte de metodologías ágiles (PDF)' },
     { id: 'agi-47', l: 'agi3', dif: 2, t: 'vf',
@@ -645,8 +636,8 @@ ${fuera('En la guía oficial de Scrum, el equipo se forma con Product Owner, Scr
       k: ['Describe las cuatro actividades de XP con al menos una práctica de cada una', 'Describe el sprint de Scrum con sus dos backlogs, la reunión diaria y la demostración final', 'Señala lo que comparten: ciclos que se repiten y terminan en software funcionando', 'Da pistas para distinguirlas (p. ej., parejas → XP; backlogs y reunión diaria → Scrum)'],
       src: 'Pressman, diagramas de XP y Scrum (clase Terreni, diap. 8-9) · Apunte de metodologías ágiles (PDF)' },
     { id: 'agi-d6', l: 'agi3',
-      q: 'Explicá de qué se ocupa cada uno de los cuatro roles que describe el apunte y justificá a cuál le corresponde cada situación: (a) el cliente quiere cambiar qué funcionalidades del producto se hacen primero; (b) el esquema de actividades del sprint no se está cumpliendo; (c) el equipo necesita capacitarse en prácticas ágiles.',
-      a: '<p>Según el apunte, el <b>Product Owner</b> se encarga del correcto desarrollo de un producto específico; el <b>Scrum Master</b> garantiza que se cumpla el esquema planificado de actividades y objetivos, gestiona la calidad de los procedimientos y se enfoca en los sprints; el <b>Agile Coach</b> se ocupa de la capacitación y organización del capital humano y de que el equipo tenga buenos medios de trabajo; y el <b>Project Manager</b> gestiona el proyecto en ejecución, conociendo cada proceso para responder a lo que se presente.</p><p>(a) Le corresponde al Product Owner, porque decidir qué se hace primero es una cuestión del producto. (b) Le corresponde al Scrum Master, que vela por el esquema planificado y por los sprints. (c) Le corresponde al Agile Coach, porque se trata de capacitar al equipo.</p>',
+      q: 'Explicá de qué se ocupa cada uno de los cuatro roles ágiles y justificá a cuál le corresponde cada situación: (a) el cliente quiere cambiar qué funcionalidades del producto se hacen primero; (b) el esquema de actividades del sprint no se está cumpliendo; (c) el equipo necesita capacitarse en prácticas ágiles.',
+      a: '<p>El <b>Product Owner</b> se encarga del correcto desarrollo de un producto específico; el <b>Scrum Master</b> garantiza que se cumpla el esquema planificado de actividades y objetivos, gestiona la calidad de los procedimientos y se enfoca en los sprints; el <b>Agile Coach</b> se ocupa de la capacitación y organización del capital humano y de que el equipo tenga buenos medios de trabajo; y el <b>Project Manager</b> gestiona el proyecto en ejecución, conociendo cada proceso para responder a lo que se presente.</p><p>(a) Le corresponde al Product Owner, porque decidir qué se hace primero es una cuestión del producto. (b) Le corresponde al Scrum Master, que vela por el esquema planificado y por los sprints. (c) Le corresponde al Agile Coach, porque se trata de capacitar al equipo.</p>',
       k: ['Define al Product Owner como responsable del correcto desarrollo del producto', 'Define al Scrum Master como garante del esquema planificado y de los sprints', 'Define al Agile Coach (capacitación y organización) y al Project Manager (gestión del proyecto en ejecución)', 'Asigna (a) al Product Owner, (b) al Scrum Master y (c) al Agile Coach, y justifica cada caso'],
       src: 'Apunte de metodologías ágiles (PDF)' }
   ],

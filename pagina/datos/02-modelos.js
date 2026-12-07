@@ -1,7 +1,7 @@
 TEMA({
   id: 'mod', n: 2, t: 'Modelos de proceso',
   c: 'Cascada, prototipos, espiral, transformación formal, reutilización',
-  pp: 'Los modelos de proceso (o paradigmas de desarrollo) son formas de organizar las etapas del desarrollo de software. Cada uno maneja distinto el riesgo y el cambio, y no hay uno que sirva para todo.',
+  pp: 'Un <b>modelo de proceso</b> (o paradigma de desarrollo) es una forma de organizar las etapas del desarrollo de software: en qué orden se hacen y si se repiten. El material presenta cinco (cascada, prototipos, espiral, transformación formal y reutilización) y ninguno sirve para todo: cada uno maneja distinto el riesgo y el cambio.',
 
   lecciones: [
 
@@ -9,26 +9,54 @@ TEMA({
     { id: 'mod1',
       t: 'Qué es un modelo de proceso y el modelo en cascada',
       min: 6,
-      pp: 'Un modelo de proceso ordena las etapas del desarrollo (análisis, diseño, codificación, pruebas, mantenimiento). El más clásico es la cascada: etapas en secuencia, con la posibilidad de volver a la anterior.',
-      obj: ['Explicar qué es un modelo de proceso y por qué no hay uno que sirva para todos los proyectos.', 'Describir el modelo en cascada: su secuencia de etapas, su origen (Royce, 1970) y la posibilidad de volver a la etapa anterior.', 'Identificar los límites de la cascada y reconocer el tipo de proyecto en el que conviene usarla.'],
+      pp: 'Un <b>modelo de proceso</b> es una forma de organizar las etapas del desarrollo de software: análisis, diseño, codificación, pruebas y mantenimiento. La <b>cascada</b> es el modelo clásico: hace esas etapas una detrás de otra y permite volver a la anterior.',
+      obj: ['Decir qué es un modelo de proceso y por qué no hay uno que sirva para todo.', 'Describir la cascada: etapas en fila, con vuelta a la anterior.', 'Reconocer sus límites y en qué proyecto conviene.'],
       html: `
-<p>Para construir software hay que pasar por varias <b>etapas</b>: entender qué se necesita, diseñar, programar, probar y mantener. Un <b>modelo de proceso</b> (también llamado <b>paradigma de desarrollo</b> o <b>modelo de ciclo de vida</b>) es una forma de <b>organizar esas etapas</b>: en qué orden se hacen, si se repiten, cuándo se consulta al cliente.</p>
-<p>Uno de los sitios de clase (sitio A) presenta los modelos según <b>cómo administran el riesgo</b> durante el proyecto. La tesis LEL agrega que estos modelos se crearon para <b>guiar y agilizar</b> el desarrollo, y que usar uno apropiado ayuda mucho a <b>controlar</b> el proyecto.</p>
-${clave('No hay un modelo correcto para todos los propósitos. Cada modelo maneja de forma distinta <b>el riesgo y el cambio</b>, y se elige según el proyecto.')}
+${def('<p><b>Un modelo de proceso es</b> una forma de organizar las etapas del desarrollo de software: en qué orden se hacen, si se repiten y cuándo se consulta al cliente. También se lo llama <b>paradigma de desarrollo</b> o <b>modelo de ciclo de vida</b>.</p>')}
+<p>Las etapas son casi siempre las mismas: entender qué se necesita (<b>análisis de requerimientos</b>), <b>diseñar</b>, programar (<b>codificación</b>), <b>probar</b> y <b>mantener</b>. Lo que cambia de un modelo a otro es cómo se ordenan.</p>
+${ej('Hacer una casa. Podés dibujar todos los planos y después construir todo de una vez. O podés construir una habitación, mostrársela al dueño y seguir según lo que te diga. Las tareas son las mismas, pero el orden y las repeticiones cambian. Eso es elegir un modelo de proceso.')}
+<p>Usar un modelo sirve para <b>guiar</b> el desarrollo y <b>controlar</b> el proyecto: todos saben qué viene después.</p>
+${clave('No hay un modelo correcto para todo. Cada modelo maneja de forma distinta <b>el riesgo</b> (lo que puede salir mal) y <b>el cambio</b> (requisitos que se modifican). Por eso se elige según el proyecto.')}
 ${pensa('Si cada modelo maneja distinto el riesgo y el cambio, ¿qué dos preguntas te harías sobre un proyecto antes de elegir uno?', '¿Qué tan claros y estables son los requisitos? ¿Qué tan alto es el riesgo si algo sale mal? Con esas dos respuestas ya podés descartar varios modelos.')}
-<h3>Qué modelos aparecen en el material</h3>
+<p>En este tema vas a ver cinco modelos:</p>
+<ul>
+<li><b>Cascada:</b> etapas en fila, una detrás de otra.</li>
+<li><b>Prototipos:</b> una versión rápida que el cliente ve y corrige.</li>
+<li><b>Espiral:</b> vueltas que se repiten, guiadas por el análisis de riesgo.</li>
+<li><b>Transformación formal:</b> una especificación matemática que se transforma en programa.</li>
+<li><b>Orientado a la reutilización:</b> aprovechar piezas de software que ya existen.</li>
+</ul>
+<h3>El modelo en cascada</h3>
+${def('<p><b>La cascada es</b> el modelo clásico: las etapas se hacen <b>en secuencia</b>, una detrás de otra, y cada una usa lo que produjo la anterior. Se puede <b>volver a la etapa anterior</b>, pero eso es rehacer trabajo.</p>')}
+<p>También se la llama <b>lineal secuencial</b> o <b>ciclo de vida clásico</b>. La versión original la presentó <b>Royce en 1970</b>.</p>
+${ej('Un trámite con varias ventanillas: pasás por la 1, después por la 2, después por la 3. Si en la 3 te dicen que falta un papel, volvés a la 2. Se puede volver, pero perdés tiempo y repetís pasos.')}
+${fig('modelo-a1-cascada.png', 'Diagrama del modelo cascada: seis etapas en escalera con flechas punteadas de retorno', 'Modelo en cascada. Las flechas punteadas indican que se puede volver a etapas anteriores.')}
+<p>Las etapas generales, en orden: <b>requerimientos → diseño → codificación → pruebas → mantenimiento</b>. Cada fuente les pone nombres un poco distintos (están en «Para ampliar»), pero el orden es el mismo.</p>
+${pensa('Si la cascada permite volver a la etapa anterior, ¿por qué igual se la critica por rígida?', 'Porque volver atrás no está en el plan: es rehacer trabajo de etapas que se daban por terminadas. Cada cambio obliga a repetir etapas (sucesivas iteraciones) hasta llegar a una solución que sirva.')}
+<h3>Sus límites y cuándo conviene</h3>
+<ul>
+<li>Es <b>poco flexible</b>: cada cambio obliga a volver y repetir etapas.</li>
+<li>En la práctica, las etapas <b>no van en secuencia estricta</b>: es poco práctico terminar del todo una antes de empezar la siguiente.</li>
+<li><b>Integra todo el código de una sola vez</b>, al final, en lugar de ir juntando partes ya probadas.</li>
+</ul>
+${tabla(['Situación del proyecto', '¿Conviene la cascada?', 'Ejemplo'], [
+  ['Requisitos <b>claros y estables</b>', '<b>Sí</b>: se avanza etapa por etapa', 'Calcular las multas de una biblioteca con un reglamento fijo'],
+  ['El cliente <b>no sabe bien qué quiere</b>', 'No: habría que volver atrás una y otra vez', 'La web de un gimnasio que el dueño va definiendo sobre la marcha'],
+  ['Requisitos que <b>van a cambiar</b> o riesgo alto', 'No: es poco flexible', 'El sistema de una distribuidora de energía que una nueva regulación va a modificar']
+])}
+${pensa('¿Qué pasaría si usaras la cascada con un cliente que cambia de idea todas las semanas?', 'Cada cambio obligaría a volver a etapas ya cerradas (requisitos, diseño) y a rehacer todo lo que dependía de ellas. El proyecto se llenaría de iteraciones no previstas: la debilidad típica de la cascada.')}
+${ojo('«Lineal» <b>no</b> quiere decir que nunca se pueda volver atrás: la cascada permite volver a la etapa anterior. Lo que la hace rígida es que volver cuesta caro.')}
+<p>Las <b>metodologías ágiles</b> (tema 3) aparecen justamente como respuesta a la rigidez de la cascada.</p>
+${extra(`<p><b>De dónde sale este tema.</b> El material son capturas de dos sitios web, que llamamos <b>sitio A</b> y <b>sitio B</b>, y el cap. 2 de una tesis (la <b>tesis LEL</b>):</p>
 ${tabla(['Fuente', 'Modelos que presenta'], [
-  ['Sitio A («Paradigmas de desarrollo de Software»)', 'Cascada, espiral, prototipos (3)'],
+  ['Sitio A («Paradigmas de desarrollo de Software»)', 'Cascada, espiral, prototipos (3). Los presenta según cómo administran el riesgo.'],
   ['Sitio B («5 paradigmas para desarrollo de software»)', 'Cascada, construcción de prototipo, espiral, transformación formal, orientado a la reutilización (5)'],
   ['Tesis LEL, cap. 2', 'Cascada, espiral de Boehm, prototipado evolutivo (3)']
 ])}
 <p>La lista más completa para estudiar es la del sitio B (cinco modelos).</p>
-<h3>El modelo en cascada</h3>
-<p>Es el modelo <b>clásico</b>: el sitio B lo llama también <b>lineal secuencial</b> y la tesis LEL, <b>ciclo de vida clásico</b>. La versión original la presentó <b>Royce en 1970</b>; después se conocieron refinamientos de <b>Boehm (1981)</b> y <b>Sommerville (1985)</b>, entre otros.</p>
-<p>La idea es que el producto avanza por una <b>secuencia de fases ordenadas en forma lineal</b>: cada etapa toma lo que produjo la anterior. Pero no es una calle sin retorno: la tesis LEL aclara que el modelo <b>permite iteraciones al estado anterior</b>, y el diagrama del sitio A lo muestra con flechas punteadas que vuelven hacia arriba.</p>
-${fig('modelo-a1-cascada.png', 'Diagrama del modelo cascada: seis etapas en escalera con flechas punteadas de retorno', 'Modelo cascada según el sitio A (Fig. 4.1). Las flechas punteadas indican que se puede volver a etapas anteriores.')}
-${pensa('Si la cascada permite volver a la etapa anterior, ¿por qué igual se la critica por rígida?', 'Porque volver atrás no está en el plan: es rehacer trabajo de etapas que se daban por terminadas. Por eso el material dice que su poca flexibilidad obliga a hacer sucesivas iteraciones para llegar a una solución satisfactoria.')}
-<p>Los nombres y la cantidad de etapas <b>cambian según la fuente</b>:</p>
+<p><b>Nombres de la cascada:</b> el sitio B la llama <em>modelo clásico</em> o <em>lineal secuencial</em>; la tesis LEL, <em>ciclo de vida clásico</em>.</p>
+<p><b>Autores:</b> después de Royce (1970) se conocieron refinamientos de <b>Boehm (1981)</b> y <b>Sommerville (1985)</b>, entre otros. Son mejoras, no la versión original.</p>
+<p><b>Etapas según cada fuente</b> (si te piden ordenarlas, fijate de qué fuente sale la lista):</p>
 ${tabla(['Sitio A (diagrama)', 'Sitio B (diagrama)', 'Tesis LEL'], [
   ['Ingeniería y análisis del sistema', 'Requerimientos del sistema', 'Análisis de requerimientos del sistema'],
   ['Análisis de requisitos', 'Requerimientos del software', 'Análisis de requerimientos del software'],
@@ -37,33 +65,25 @@ ${tabla(['Sitio A (diagrama)', 'Sitio B (diagrama)', 'Tesis LEL'], [
   ['Pruebas', 'Test y pruebas previas a la operación', '—'],
   ['Mantenimiento', 'Operación y mantenimiento', 'Explotación (u operación) y mantenimiento']
 ])}
-<h3>Sus límites</h3>
-<ul>
-<li>El sitio A dice que es <b>poco flexible</b>, y que eso obliga a hacer <b>sucesivas iteraciones</b> del proceso para llegar a una solución satisfactoria.</li>
-<li>El sitio B reconoce que, en la realidad, las etapas <b>no se ejecutan en secuencia estricta</b>: es poco práctico terminar del todo una etapa antes de empezar la siguiente.</li>
-<li>Al describir el espiral, el sitio B le critica a la cascada que pide <b>integrar una base de código grande toda a la vez</b>.</li>
-</ul>
-<p>El resumen de cátedra la recomienda cuando los <b>requisitos son claros y estables</b>: si ya se sabe qué hay que hacer, avanzar etapa por etapa funciona bien.</p>
-${pensa('¿Qué pasaría si usaras la cascada con un cliente que cambia de idea todas las semanas?', 'Cada cambio obligaría a volver a etapas ya cerradas (requisitos, diseño) y a rehacer todo lo que dependía de ellas. El proyecto se llenaría de iteraciones no previstas, que es justo la debilidad que el material le marca a la cascada.')}
-${ojo('<ul><li>«Lineal» no quiere decir que nunca se pueda volver atrás: la cascada permite volver a la etapa anterior.</li><li>No memorices una sola lista de etapas como si fuera la única: si te piden ordenarlas, fijate de qué fuente sale.</li><li>Royce (1970) es el autor original; Boehm (1981) y Sommerville (1985) son refinamientos.</li></ul>')}
-${ej('Un sistema que liquida un impuesto con reglas fijadas por ley: los requisitos se conocen desde el principio y casi no cambian. Ahí la cascada es razonable.')}
-<p>Las <b>metodologías ágiles</b> (tema 3) aparecen justamente como respuesta a la rigidez de la cascada.</p>`,
-      mem: ['Cascada = clásico = lineal secuencial = ciclo de vida clásico.', 'Cascada: Royce, 1970 (refinada por Boehm 1981 y Sommerville 1985).', 'Permite volver a la etapa anterior, pero es poco flexible.', 'Conviene con requisitos claros y estables.', 'No hay un modelo correcto para todo.'],
+<p><b>Quién marca cada límite:</b> la poca flexibilidad y las sucesivas iteraciones las dice el sitio A; que las etapas no van en secuencia estricta, el sitio B; lo de integrar todo el código de una vez lo dice el sitio B al describir el espiral. Que la cascada conviene con requisitos claros y estables sale del resumen de cátedra.</p>
+<p>La tesis LEL agrega que estos modelos se crearon para <b>guiar y agilizar</b> el desarrollo, y que usar uno apropiado ayuda mucho a controlar el proyecto.</p>`)}
+`,
+      mem: ['Modelo de proceso = forma de organizar las etapas del desarrollo.', 'No hay modelo correcto para todo: cada uno maneja distinto el riesgo y el cambio.', 'Cascada = clásico = lineal secuencial = ciclo de vida clásico (Royce, 1970).', 'Cascada: etapas en fila; se puede volver a la anterior, pero es poco flexible.', 'Cascada conviene con requisitos claros y estables.'],
       src: 'Capturas de clase (sitios A y B); Tesis LEL, cap. 2 (pág. 14-15); Resumen de cátedra',
       chk: [
         { id: 'mod1-c1', t: 's', q: '¿Qué otro nombre le da el material al modelo en cascada?',
           o: ['Lineal secuencial', 'Prototipado evolutivo', 'Ciclo dirigido por riesgo', 'Desarrollo por reutilización'],
-          w: 'El sitio B lo llama modelo clásico o lineal secuencial, y la tesis LEL, ciclo de vida clásico.',
-          n: [null, 'Es la variante de prototipos que describe la tesis LEL.', 'Describe al espiral, que pone el riesgo en el centro.', 'Es el modelo orientado a la reutilización del sitio B.'],
+          w: 'A la cascada también se la llama modelo clásico, lineal secuencial o ciclo de vida clásico.',
+          n: [null, 'Es una variante del modelo de prototipos.', 'Describe al espiral, que pone el riesgo en el centro.', 'Es otro modelo: el orientado a la reutilización.'],
           src: 'Capturas de clase, sitio B' },
         { id: 'mod1-c2', t: 'vf', q: 'En el modelo en cascada nunca se puede volver a una etapa anterior.',
-          o: ['Falso: según la tesis LEL, se puede volver a la etapa anterior', 'Verdadero: cada etapa se cierra antes de empezar la siguiente', 'Verdadero: por eso el sitio A lo llama lineal secuencial'],
-          w: 'Las fases son lineales pero se permite volver a la anterior; el diagrama del sitio A lo marca con flechas de retorno.',
-          n: [null, 'El sitio B admite que en la práctica no se ejecutan en secuencia estricta.', 'El nombre «lineal secuencial» lo usa el sitio B, y no impide volver atrás.'],
+          o: ['Falso: el modelo permite volver a la etapa anterior', 'Verdadero: cada etapa se cierra antes de empezar la siguiente', 'Verdadero: por eso se lo llama lineal secuencial'],
+          w: 'Las fases van en línea, pero se permite volver a la anterior; el diagrama lo marca con flechas punteadas de retorno.',
+          n: [null, 'Se puede volver a la etapa anterior; y en la práctica las etapas ni siquiera van en secuencia estricta.','«Lineal secuencial» describe el orden de las fases; no impide volver atrás.'],
           src: 'Tesis LEL, cap. 2 (pág. 14); Capturas de clase, sitio A' },
         { id: 'mod1-c3', t: 's', q: '¿Quién presentó la versión original del modelo en cascada y en qué año?',
           o: ['Royce, en 1970', 'Boehm, en 1988', 'Sommerville, en 1985', 'Boehm, en 1981'],
-          w: 'La tesis LEL atribuye la versión original a Royce (1970); Boehm (1981) y Sommerville (1985) hicieron refinamientos.',
+          w: 'La versión original es de Royce (1970); Boehm (1981) y Sommerville (1985) hicieron refinamientos posteriores.',
           n: [null, 'En 1988 Boehm propuso el modelo espiral.', 'Sommerville hizo un refinamiento, no la versión original.', 'Es un refinamiento posterior, no el original.'],
           src: 'Tesis LEL, cap. 2 (pág. 14)' }
       ] },
@@ -72,50 +92,68 @@ ${ej('Un sistema que liquida un impuesto con reglas fijadas por ley: los requisi
     { id: 'mod2',
       t: 'Modelos iterativos: prototipos y espiral',
       min: 8,
-      pp: 'Prototipos: se arma rápido una versión para que el cliente la vea y se refinan los requisitos con su retroalimentación. Espiral (Boehm, 1988): ciclos que se repiten y en cada vuelta el análisis de riesgo guía las decisiones.',
-      obj: ['Explicar cómo funciona el modelo de prototipos y en qué situaciones aparece su necesidad.', 'Describir el modelo espiral: sus cuatro cuadrantes, el rol del análisis de riesgo y lo que representan sus dimensiones.', 'Comparar prototipos y espiral según qué guía cada iteración y cuándo conviene cada uno.'],
+      pp: 'Un <b>modelo iterativo</b> es el que repite el ciclo de desarrollo varias veces y corrige sobre la marcha. En <b>prototipos</b> se arma rápido una versión para que el cliente la vea y opine; en el <b>espiral</b> (Boehm, 1988) cada vuelta se planifica con el análisis de riesgo.',
+      obj: ['Explicar qué es un prototipo y cuándo conviene.', 'Describir el espiral: sus cuatro cuadrantes, el análisis de riesgo y sus dimensiones.', 'Comparar prototipos y espiral según qué guía cada vuelta.'],
       html: `
-<p>La cascada funciona bien cuando los requisitos están claros desde el principio. Cuando no es así, conviene un modelo que <b>repita el ciclo</b> y deje corregir sobre la marcha. El material presenta dos: <b>prototipos</b> y <b>espiral</b>.</p>
+${def('<p><b>Un modelo iterativo es</b> el que repite el ciclo (analizar, diseñar, construir, probar) varias veces, en lugar de hacerlo una sola vez como la cascada. En cada vuelta se corrige lo que hizo falta.</p>')}
+<p>La cascada funciona bien cuando los requisitos están claros desde el principio. Cuando no, conviene iterar. Acá vas a ver dos modelos iterativos: <b>prototipos</b> y <b>espiral</b>.</p>
 <h3>Modelo de prototipos</h3>
-<p>Según el sitio A, primero se definen los <b>objetivos globales</b> del sistema y después se <b>refinan con el cliente</b> los requisitos específicos. Se construye un <b>prototipo rápido</b> y se itera sobre él según la <b>retroalimentación</b> del cliente.</p>
-<p>El sitio B (que lo llama <b>construcción de prototipo</b>) describe cuándo aparece la necesidad:</p>
+${def('<p><b>Un prototipo es</b> una versión rápida y simplificada del sistema, hecha para que el cliente la vea y opine.</p><p><b>El modelo de prototipos</b> parte de los objetivos generales, arma ese prototipo y lo va corrigiendo con los comentarios del cliente (la <b>retroalimentación</b>) hasta que los requisitos quedan claros.</p>')}
+${ej('Una modista te hace probar el vestido hilvanado antes de coserlo. Ves cómo queda, decís «acá más corto, acá más suelto», y recién después lo termina. El vestido hilvanado es el prototipo.')}
+<p>Conviene en dos situaciones:</p>
 <ul>
-<li>El cliente define <b>objetivos generales</b>, pero no los requisitos detallados de <b>entrada, proceso o salida</b>.</li>
-<li>El responsable del desarrollo <b>duda</b> de la eficacia de un algoritmo, de la capacidad de adaptación de un sistema operativo o de la forma que debería tomar la <b>interacción hombre-máquina</b>.</li>
+<li>El cliente tiene <b>objetivos generales</b>, pero no sabe los detalles: qué datos entran, qué se hace con ellos y qué sale (<b>entrada, proceso y salida</b>).</li>
+<li>El equipo tiene una <b>duda técnica</b>: si un algoritmo va a ser eficaz, si el sistema operativo se adapta o cómo tiene que ser el trato entre el usuario y la pantalla (la <b>interacción hombre-máquina</b>).</li>
 </ul>
-${fig('modelo-b2-construccion-de-prototipo.png', 'Ciclo del modelo de construcción de prototipo con cinco etapas unidas por flechas en círculo', 'Ciclo del modelo de construcción de prototipo (sitio B).')}
-<p>El ciclo del sitio B es: <b>comunicación → plan rápido → modelado / diseño rápido → construcción del prototipo → desarrollo, entrega y retroalimentación</b>, y de ahí vuelve a la comunicación.</p>
-${clave('Prototipos = <b>el cliente no sabe bien qué quiere</b> (o hay dudas técnicas). Ayuda a reducir el riesgo de cambios en las etapas avanzadas. Su riesgo: que el cliente <b>no quiera involucrarse</b>.')}
+${fig('modelo-b2-construccion-de-prototipo.png', 'Ciclo del modelo de construcción de prototipo con cinco etapas unidas por flechas en círculo', 'Ciclo del modelo de construcción de prototipo.')}
+<p>El ciclo es: <b>comunicación → plan rápido → modelado o diseño rápido → construcción del prototipo → desarrollo, entrega y retroalimentación</b>, y de ahí vuelve a la comunicación con el cliente.</p>
+${clave('Prototipos = <b>el cliente no sabe bien qué quiere</b> (o hay dudas técnicas). Reduce el riesgo de cambios en las etapas avanzadas. Su riesgo propio: que el cliente <b>no quiera involucrarse</b>, porque sin sus comentarios el prototipo no avanza.')}
 ${pensa('¿Por qué un prototipo reduce el riesgo de cambios en las etapas avanzadas?', 'Porque el cliente ve algo concreto al principio y corrige ahí lo que no le sirve. Los malentendidos aparecen cuando cambiar todavía es barato, y no cuando el sistema ya está construido.')}
-<p>La tesis LEL describe el <b>prototipado evolutivo</b>: una versión temprana, con funcionalidad reducida, que se va ampliando con <b>refinamientos sucesivos</b> de las especificaciones hasta llegar al <b>sistema final</b>. También sirve cuando el ingeniero duda de la <b>viabilidad</b> de la solución. Con prototipos, las etapas de la cascada quedan así: análisis de requerimientos del sistema → análisis de requerimientos del software → diseño, desarrollo e implementación del prototipo → prueba del prototipo → refinamiento iterativo → refinamiento de las especificaciones → diseño e implementación del sistema final → operación y mantenimiento.</p>
+<p><b>Prototipado evolutivo:</b> es una variante en la que el prototipo no se tira. Arranca con poca funcionalidad y <b>crece con refinamientos sucesivos</b> hasta convertirse en el <b>sistema final</b>. También sirve cuando se duda de si la solución es viable.</p>
 <h3>Modelo espiral</h3>
-<p>Lo propuso <b>Boehm en 1988</b> para <b>superar las limitaciones de la cascada</b>. A diferencia de ella, el espiral planifica cada ciclo en función de un <b>objetivo específico</b> y del <b>análisis de riesgo</b> de las alternativas disponibles para alcanzarlo (sitio A).</p>
-${fig('modelo-a2-espiral.png', 'Diagrama de cuatro cuadrantes con una espiral que crece desde el centro', 'Modelo espiral según el sitio A (Fig. 4.2).')}
-<p>Cada vuelta recorre <b>cuatro cuadrantes</b>: <b>determinar objetivos → análisis del riesgo → desarrollar y probar → planificación</b>. En los dos diagramas los cuadrantes aparecen en ese orden siguiendo las agujas del reloj desde arriba a la izquierda (los diagramas no tienen flechas: el orden lo da el resumen de cátedra). La tesis LEL detalla el comienzo de cada ciclo: se identifican los <b>objetivos, las alternativas y las restricciones</b>, y se evalúan las alternativas respecto de los objetivos.</p>
-<p>¿Por qué pasar varias veces por análisis, diseño, implementación y pruebas? El sitio B da tres razones:</p>
+${def('<p><b>El espiral es</b> un modelo que repite el desarrollo en vueltas. En cada vuelta se fija un <b>objetivo</b>, se analiza el <b>riesgo</b> de las alternativas para lograrlo y recién después se desarrolla. Lo propuso <b>Boehm en 1988</b> para superar los límites de la cascada.</p>')}
+<p><b>Analizar el riesgo</b> es preguntarse, antes de elegir un camino, qué puede salir mal con cada alternativa y cuánto costaría.</p>
+${ej('Un viaje largo por tramos. Antes de cada tramo decidís a dónde ir, pensás qué puede fallar con cada opción (un paro de micros, la lluvia), elegís, viajás y planificás el tramo siguiente.')}
+${fig('modelo-a2-espiral.png', 'Diagrama de cuatro cuadrantes con una espiral que crece desde el centro', 'Modelo espiral.')}
+<p>Cada vuelta recorre <b>cuatro cuadrantes</b>, en este orden (en el diagrama, siguiendo las agujas del reloj desde arriba a la izquierda):</p>
+${tabla(['Cuadrante', 'Qué se hace'], [
+  ['1. <b>Determinar objetivos</b>', 'Se fijan los objetivos, las alternativas y las restricciones.'],
+  ['2. <b>Análisis del riesgo</b>', 'Se evalúa qué puede salir mal con cada alternativa.'],
+  ['3. <b>Desarrollar y probar</b>', 'Se construye y se prueba lo elegido.'],
+  ['4. <b>Planificación</b>', 'Se planifica la vuelta siguiente.']
+])}
+<p>¿Por qué pasar varias veces por análisis, diseño, implementación y pruebas? Por tres razones:</p>
 <ol>
 <li>Para <b>eliminar riesgos</b>.</li>
-<li>Para construir una <b>versión parcial</b> que se le pueda mostrar al cliente y obtener <b>retroalimentación</b>.</li>
-<li>Para <b>no integrar toda una base de código grande de una sola vez</b>, como pide la cascada.</li>
+<li>Para tener una <b>versión parcial</b> que mostrarle al cliente y recibir su <b>retroalimentación</b>.</li>
+<li>Para <b>no integrar todo el código de una sola vez</b>, como hace la cascada.</li>
 </ol>
-<p>Según el sitio A, esto le da al proceso una gran capacidad de responder a <b>cambios en los requisitos en cualquier etapa</b>, y como el riesgo tiene un rol central en las decisiones, permite mantener acotados los <b>costos y la duración</b> del proyecto.</p>
-${pensa('¿En qué se diferencia una vuelta del espiral de «volver a la etapa anterior» en la cascada?', 'En la cascada, volver atrás es una corrección que no estaba prevista. En el espiral, repetir el ciclo es el plan: cada vuelta se planifica con un objetivo y con el análisis de riesgo de las alternativas antes de desarrollar.')}
-${tabla(['Dimensión del espiral (tesis LEL)', 'Qué representa'], [
-  ['Radial (qué tan lejos del centro)', 'Costos acumulados'],
-  ['Angular (cuánto gira)', 'Progreso realizado en cada etapa'],
-  ['Ciclos internos', 'Análisis y prototipado'],
-  ['Ciclos externos', 'El modelo clásico (cascada)']
+<p>Así el espiral puede responder a <b>cambios en los requisitos en cualquier etapa</b>. Y como el riesgo manda en las decisiones, mantiene acotados los <b>costos y la duración</b>.</p>
+${pensa('¿En qué se diferencia una vuelta del espiral de «volver a la etapa anterior» en la cascada?', 'En la cascada, volver atrás es una corrección que no estaba prevista. En el espiral, repetir es el plan: cada vuelta se planifica con un objetivo y con el análisis de riesgo de las alternativas antes de desarrollar.')}
+<p>El dibujo del espiral también se lee por sus <b>dimensiones</b>:</p>
+${tabla(['Dimensión', 'Qué representa'], [
+  ['<b>Radial</b> (qué tan lejos del centro)', 'Los <b>costos acumulados</b>'],
+  ['<b>Angular</b> (cuánto gira)', 'El <b>progreso</b> de cada etapa'],
+  ['<b>Ciclos internos</b>', 'Análisis y prototipado'],
+  ['<b>Ciclos externos</b>', 'El modelo clásico (cascada)']
 ])}
-${ojo('<ul><li>Radial = <b>costo</b>; angular = <b>progreso</b>. Es fácil darlos vuelta.</li><li>Internos = análisis y prototipado; externos = modelo clásico.</li><li>No alcanza con decir que el espiral «repite la cascada»: lo que lo distingue, según el sitio A, es que cada vuelta se planifica con el <b>análisis de riesgo</b> de las alternativas.</li></ul>')}
-<p>La tesis LEL cierra con una observación: todos estos ciclos de vida (cascada, espiral y prototipado evolutivo) incluyen una <b>fase de análisis de los requerimientos del sistema</b>.</p>
+${ojo('Radial = <b>costo</b>; angular = <b>progreso</b>: es fácil darlos vuelta. Y no alcanza con decir que el espiral «repite la cascada»: lo que lo distingue es que cada vuelta se planifica con el <b>análisis de riesgo</b>.')}
+<p>Algo en común: la cascada, el espiral y el prototipado evolutivo incluyen todos una <b>fase de análisis de los requerimientos del sistema</b>.</p>
+<h3>Prototipos vs. espiral</h3>
 ${tabla(['', 'Prototipos', 'Espiral'], [
-  ['Qué lo guía', 'La retroalimentación del cliente', 'El análisis de riesgo'],
-  ['Cuándo conviene', 'El cliente no tiene claro qué necesita, o hay dudas técnicas', 'Riesgo alto o requisitos que cambian'],
-  ['Riesgo o límite que marca el material', 'Que el cliente no quiera involucrarse', '—']
+  ['Qué guía cada vuelta', 'Los comentarios del cliente', 'El análisis de riesgo'],
+  ['Cuándo conviene', 'El cliente no sabe bien qué quiere, o hay dudas técnicas', 'Riesgo alto o requisitos que van a cambiar'],
+  ['Riesgo o límite', 'Que el cliente no quiera involucrarse', 'El material no le marca uno'],
+  ['Ejemplo', 'Un club que quiere una app para los socios y no sabe qué pantallas necesita', 'El sistema de una distribuidora de energía que una nueva regulación va a modificar']
 ])}
-${pensa('Dá un ejemplo de proyecto en el que elegirías espiral y no prototipos.', 'Uno en el que el cliente sabe bien qué quiere, pero el proyecto es grande, un error sería caro y se sabe que los requisitos van a cambiar (por ejemplo, por una norma nueva). Ahí lo que hay que administrar es el riesgo, no descubrir los requisitos.')}
-${fuera('Suele decirse que el espiral es más complejo de gestionar que la cascada; eso no aparece en las capturas ni en la tesis.')}`,
-      mem: ['Prototipos = el cliente no sabe qué quiere (o hay dudas técnicas).', 'Ciclo de prototipo: comunicación → plan rápido → diseño rápido → construcción → entrega y retroalimentación.', 'Espiral = Boehm 1988 = el riesgo manda.', 'Cuadrantes: objetivos → riesgo → desarrollar y probar → planificación.', 'Radial = costo acumulado; angular = progreso.'],
+${pensa('Dá un ejemplo de proyecto en el que elegirías espiral y no prototipos.', 'Uno en el que el cliente sabe bien qué quiere, pero el proyecto es grande y un error sería caro. Además, se sabe que los requisitos van a cambiar (por ejemplo, por una norma nueva). Ahí hay que administrar el riesgo, no descubrir los requisitos.')}
+${fuera('Suele decirse que el espiral es más complejo de gestionar que la cascada; eso no aparece en el material.')}
+${extra(`<p><b>Nombres:</b> el sitio B llama a este modelo <em>construcción de prototipo</em>, y el ciclo de cinco pasos de arriba es el suyo. La tesis LEL describe la variante <em>prototipado evolutivo</em>.</p>
+<p><b>Etapas del prototipado evolutivo</b> (tesis LEL): análisis de requerimientos del sistema → análisis de requerimientos del software → diseño, desarrollo e implementación del prototipo → prueba del prototipo → refinamiento iterativo → refinamiento de las especificaciones → diseño e implementación del sistema final → operación y mantenimiento.</p>
+<p><b>Quién dice qué sobre el espiral:</b> que cada ciclo se planifica según un objetivo y el análisis de riesgo, que responde a cambios en cualquier etapa y que acota costos y duración lo dice el sitio A. Las tres razones para repetir el ciclo son del sitio B. El año 1988, las dimensiones (radial, angular, ciclos internos y externos) y el detalle de cómo empieza cada ciclo (objetivos, alternativas y restricciones) son de la tesis LEL, igual que la observación de que todos los ciclos de vida incluyen una fase de análisis de requerimientos.</p>
+<p><b>Orden de los cuadrantes:</b> los diagramas no tienen flechas; el orden lo da el resumen de cátedra. En los dos diagramas los cuadrantes aparecen en ese orden siguiendo las agujas del reloj.</p>`)}
+`,
+      mem: ['Iterativo = repetir el ciclo y corregir sobre la marcha.', 'Prototipos = el cliente no sabe qué quiere (o hay dudas técnicas). Riesgo: que no se involucre.', 'Ciclo de prototipo: comunicación → plan rápido → diseño rápido → construcción → entrega y retroalimentación.', 'Espiral = Boehm 1988 = el riesgo manda. Objetivos → riesgo → desarrollar y probar → planificación.', 'Radial = costo acumulado · angular = progreso · internos = análisis y prototipado · externos = clásico.'],
       src: 'Capturas de clase (sitios A y B); Tesis LEL, cap. 2 (pág. 14-15); Resumen de cátedra',
       chk: [
         { id: 'mod2-c1', t: 's', q: '¿Qué tiene un rol central en las decisiones del modelo espiral?',
@@ -138,41 +176,50 @@ ${fuera('Suele decirse que el espiral es más complejo de gestionar que la casca
     { id: 'mod3',
       t: 'Transformación formal, reutilización y cómo elegir un modelo',
       min: 6,
-      pp: 'La transformación formal parte de una especificación matemática y la transforma paso a paso en programa. El modelo orientado a la reutilización define roles que identifican elementos reutilizables. El modelo se elige según el proyecto.',
-      obj: ['Explicar la idea central de la transformación formal y del modelo orientado a la reutilización.', 'Identificar las partes principales de los diagramas de esos dos modelos (transformaciones, registro formal, repositorio).', 'Elegir un modelo de proceso a partir de los rasgos de un proyecto y justificar la elección.'],
+      pp: 'La <b>transformación formal</b> es un modelo que describe el sistema con una especificación matemática y la transforma, paso a paso, en el programa; el modelo <b>orientado a la reutilización</b> organiza el desarrollo alrededor de las piezas de software que se pueden volver a usar. Para elegir entre todos los modelos, se mira qué rasgo tiene el proyecto.',
+      obj: ['Explicar la idea central de la transformación formal y de la reutilización.', 'Reconocer las partes de sus diagramas: transformaciones, registro formal, repositorio.', 'Elegir un modelo a partir de los rasgos de un proyecto y justificarlo.'],
       html: `
-<p>Los dos últimos modelos aparecen <b>solo en el sitio B</b> y con poca explicación, así que conviene quedarse con la idea central y con lo que muestra cada diagrama.</p>
 <h3>Transformación formal</h3>
-<p>Se basa en una <b>especificación formal</b> del sistema escrita con <b>notación matemática</b>, y en una <b>serie de transformaciones</b> de esa especificación hasta obtener el programa.</p>
-${fig('modelo-b4-transformacion-formal.png', 'Diagrama de transformación formal: requisitos, especificación formal, transformaciones numeradas, prueba y sistema entregado', 'Modelo de transformación formal (sitio B). El diagrama original está en inglés.')}
-<p>Leyendo el diagrama:</p>
+${def('<p><b>La transformación formal es</b> un modelo que parte de una <b>especificación formal</b> del sistema y le aplica una serie de <b>transformaciones</b> hasta obtener el programa.</p><p>Una <b>especificación formal</b> es una descripción de lo que tiene que hacer el sistema escrita con <b>notación matemática</b>: precisa, sin lugar a dobles lecturas.</p>')}
+${ej('El software que maneja las barreras de un paso a nivel. Ahí un error no se tolera: se escribe con precisión matemática qué tiene que hacer (bajar las barreras antes de que pase el tren) y el programa se deriva de esa especificación paso a paso, dejando registro de cada paso.')}
+${fig('modelo-b4-transformacion-formal.png', 'Diagrama de transformación formal: requisitos, especificación formal, transformaciones numeradas, prueba y sistema entregado', 'Modelo de transformación formal. El diagrama original está en inglés.')}
+<p>El diagrama se lee así:</p>
 <ol>
 <li>Se parte de los <b>requisitos del sistema</b>, que a veces son informales o incompletos.</li>
-<li>Se escribe la <b>especificación formal</b>, que se compara con los requisitos y se actualiza si hace falta.</li>
+<li>Se escribe la <b>especificación formal</b>; se compara con los requisitos y se corrige si hace falta.</li>
 <li>Se aplican <b>transformaciones</b> sucesivas (1, 2… N).</li>
-<li>El resultado pasa por <b>pruebas (test)</b> y se obtiene el <b>sistema entregado</b>.</li>
+<li>El resultado se <b>prueba</b> (test) y se obtiene el <b>sistema entregado</b>.</li>
 </ol>
-<p>Arriba, un <b>registro formal de desarrollo</b> (<em>formal development record</em>) guarda la secuencia de transformaciones junto con su justificación.</p>
-${pensa('¿Por qué la transformación formal no sirve para un cliente que todavía no sabe qué quiere?', 'Porque arranca de una especificación formal escrita en notación matemática, y para escribirla hay que saber qué tiene que hacer el sistema. El diagrama admite requisitos de partida informales o incompletos, pero no inexistentes: si el cliente no sabe qué quiere, no hay nada que especificar ni que transformar. Ahí conviene un prototipo.')}
+<p>Arriba hay un <b>registro formal de desarrollo</b> (<em>formal development record</em>): guarda la secuencia de transformaciones <b>y su justificación</b>, es decir, por qué se hizo cada una.</p>
+${pensa('¿Por qué la transformación formal no sirve para un cliente que todavía no sabe qué quiere?', 'Porque arranca de una especificación matemática, y para escribirla hay que saber qué tiene que hacer el sistema. Los requisitos de partida pueden ser informales o incompletos, pero no inexistentes. Si el cliente no sabe qué quiere, no hay nada que especificar: ahí conviene un prototipo.')}
 <h3>Orientado a la reutilización</h3>
-<p>Este modelo define los <b>roles</b> que participan en identificar qué elementos del software son <b>reutilizables</b>. Cada rol define los elementos reutilizables <b>en función de las actividades</b> que realiza en el proceso.</p>
-${fig('modelo-b5-orientado-a-reutilizacion.png', 'Diagrama del modelo orientado a la reutilización con un repositorio central y métodos de reuso a los costados', 'Modelo orientado a la reutilización (sitio B).')}
-<p>En el diagrama, en el centro hay un <b>repositorio</b> (base de datos con un <b>catálogo</b>, métodos para acceder a él y para administrarlo). A un lado están los <b>métodos para reuso</b> de lo que ya existe y al otro los <b>métodos para nuevo reuso</b>, cada uno conectado al repositorio mediante herramientas, métodos y tecnologías. Abajo aparecen las <b>medidas de reuso</b>, en forma de preguntas de los usuarios de la metodología: ¿componentes existentes?, ¿arquitectura similar?, ¿funcionalidad compatible?, ¿existe el reuso?</p>
+${def('<p><b>El modelo orientado a la reutilización es</b> el que organiza el desarrollo alrededor de lo <b>reutilizable</b>: define qué <b>roles</b> participan en identificar qué partes del software se pueden volver a usar. Cada rol define esas partes según las <b>actividades</b> que hace en el proceso.</p>')}
+${ej('Un estudio que ya hizo varios sistemas de inscripción para colegios tiene el registro de alumnos y el cobro de cuotas probados. Para el colegio siguiente no empieza de cero: toma esas piezas de su repositorio y construye solo lo nuevo.')}
+${fig('modelo-b5-orientado-a-reutilizacion.png', 'Diagrama del modelo orientado a la reutilización con un repositorio central y métodos de reuso a los costados', 'Modelo orientado a la reutilización.')}
+<p>Lo que muestra el diagrama:</p>
+<ul>
+<li><b>En el centro, un repositorio:</b> una base de datos con un <b>catálogo</b> de lo reutilizable y los métodos para acceder a él y administrarlo.</li>
+<li><b>A los costados:</b> los <b>métodos para reuso</b> de lo que ya existe y los <b>métodos para nuevo reuso</b>, cada uno conectado al repositorio con herramientas, métodos y tecnologías.</li>
+<li><b>Abajo, las medidas de reuso:</b> preguntas de quienes usan la metodología: ¿hay componentes existentes?, ¿hay una arquitectura similar?, ¿la funcionalidad es compatible?, ¿existe el reuso?</li>
+</ul>
 ${pensa('¿Para qué sirve hacerse esas «medidas de reuso» antes de empezar un sistema nuevo?', 'Para ver si hay algo que aprovechar: si ya existen componentes, una arquitectura parecida o funcionalidad compatible, se toma del repositorio en lugar de construir todo de cero.')}
 ${fuera('En el diagrama se habla de «ventajas existentes» y «nuevas ventajas»: muy probablemente es una mala traducción del inglés <em>assets</em> (activos, piezas reutilizables).')}
 <h3>Cómo elegir un modelo</h3>
-<p>Como no hay un modelo correcto para todo, lo que se evalúa es saber <b>leer el proyecto</b> y elegir:</p>
-${tabla(['Si el proyecto…', 'Conviene', 'Por qué'], [
-  ['Tiene requisitos claros y estables', 'Cascada', 'Se puede avanzar etapa por etapa'],
-  ['Tiene un cliente que no sabe bien qué quiere, o dudas técnicas', 'Prototipos', 'El prototipo ayuda a descubrir los requisitos'],
-  ['Tiene riesgo alto o requisitos que cambian', 'Espiral', 'Cada vuelta analiza el riesgo y admite cambios'],
-  ['Necesita precisión formal (especificación matemática)', 'Transformación formal', 'El programa sale de transformar la especificación'],
-  ['Tiene componentes existentes aprovechables', 'Orientado a la reutilización', 'Se apoya en un repositorio de elementos reutilizables']
+<p>Como no hay un modelo correcto para todo, lo que se evalúa es saber <b>leer el proyecto</b>: encontrar el rasgo que decide y elegir el modelo que lo resuelve.</p>
+${tabla(['Si el proyecto…', 'Conviene', 'Por qué', 'Ejemplo'], [
+  ['Tiene requisitos claros y estables', '<b>Cascada</b>', 'Se puede avanzar etapa por etapa', 'Las multas de una biblioteca con un reglamento fijo'],
+  ['Tiene un cliente que no sabe bien qué quiere, o dudas técnicas', '<b>Prototipos</b>', 'El prototipo ayuda a descubrir los requisitos', 'Un club que quiere una app para los socios y no sabe qué pantallas necesita'],
+  ['Tiene riesgo alto o requisitos que van a cambiar', '<b>Espiral</b>', 'Cada vuelta analiza el riesgo y admite cambios', 'Una distribuidora de energía con una regulación nueva en camino'],
+  ['Necesita precisión formal', '<b>Transformación formal</b>', 'El programa sale de transformar la especificación', 'Las barreras de un paso a nivel'],
+  ['Tiene piezas existentes para aprovechar', '<b>Orientado a la reutilización</b>', 'Se apoya en un repositorio de lo reutilizable', 'Otro sistema de inscripción para colegios']
 ])}
-${parcial('Nombrá el rasgo del caso que decide («el cliente no sabe qué quiere», «el riesgo es alto»), después el modelo, y cerrá con el porqué. Ejemplo: «Como los requisitos cambian y el riesgo es alto, conviene el espiral, porque en cada ciclo analiza el riesgo de las alternativas antes de desarrollar».')}
-${pensa('Un proyecto tiene riesgo alto y, además, el cliente no sabe bien qué quiere. ¿Cómo argumentarías la elección?', 'Nombrando los dos rasgos y mostrando qué modelo cubre ambos: el espiral analiza el riesgo en cada vuelta y, según la tesis LEL, sus ciclos internos son de análisis y prototipado, así que también deja mostrarle versiones parciales al cliente. Lo que se evalúa es la justificación desde los rasgos del caso.')}
-${ojo('<ul><li>Transformación formal y reutilización están solo en el sitio B: el material no dice mucho más que su idea central.</li><li>Espiral y prototipos son <b>iterativos</b>, como los ágiles; la cascada es la que se critica por rígida.</li></ul>')}`,
-      mem: ['Transformación formal = especificación matemática → transformaciones → programa.', 'Registro formal de desarrollo: secuencia de transformaciones y su justificación.', 'Reutilización = roles que identifican elementos reutilizables + repositorio con catálogo.', 'Se elige el modelo según el proyecto.'],
+${parcial('Nombrá el rasgo del caso que decide («el cliente no sabe qué quiere», «el riesgo es alto»), después el modelo, y cerrá con el porqué. Ejemplo: «Como los requisitos cambian y el riesgo es alto, conviene el espiral, porque en cada vuelta analiza el riesgo de las alternativas antes de desarrollar».')}
+${pensa('Un proyecto tiene riesgo alto y, además, el cliente no sabe bien qué quiere. ¿Cómo argumentarías la elección?', 'Nombrando los dos rasgos y mostrando qué modelo cubre ambos: el espiral analiza el riesgo en cada vuelta y sus ciclos internos son de análisis y prototipado, así que también deja mostrarle versiones parciales al cliente. Lo que se evalúa es la justificación desde los rasgos del caso.')}
+${ojo('Prototipos y espiral son <b>iterativos</b>, como los ágiles. Los ágiles aparecen como respuesta a la rigidez de la <b>cascada</b>, no de los modelos iterativos.')}
+${extra(`<p><b>De qué fuente salen:</b> transformación formal y reutilización aparecen <b>solo en el sitio B</b>, que presenta los cinco modelos, y con poca explicación. El sitio A presenta solo tres: cascada, espiral y prototipos. Por eso del material no sale mucho más que la idea central de estos dos.</p>
+<p>La nota del registro formal de desarrollo dice, en inglés: <em>sequence of transformations plus rationale for them</em> (la secuencia de transformaciones más su justificación).</p>`)}
+`,
+      mem: ['Transformación formal = especificación matemática → transformaciones → prueba → programa.', 'Registro formal de desarrollo = secuencia de transformaciones + su justificación.', 'Reutilización = roles que identifican lo reutilizable + repositorio con catálogo.', 'Claros y estables → cascada · no sabe qué quiere → prototipos · riesgo y cambio → espiral · precisión → formal · piezas existentes → reutilización.'],
       src: 'Capturas de clase, sitio B; Resumen de cátedra',
       chk: [
         { id: 'mod3-c1', t: 's', q: '¿En qué se basa el modelo de transformación formal?',
@@ -202,7 +249,7 @@ ${ojo('<ul><li>Transformación formal y reutilización están solo en el sitio B
       src: 'Capturas de clase, sitio A; Resumen de cátedra' },
     { id: 'mod-02', l: 'mod1', t: 'vf', dif: 2, q: 'Hay un modelo de proceso que es el correcto para todos los proyectos.',
       o: ['Falso: no hay uno correcto para todo; se elige según el proyecto', 'Verdadero: el espiral, porque supera los límites de la cascada', 'Verdadero: la cascada, porque es el modelo clásico y probado'],
-      w: 'La tesis LEL dice que no hay un modelo correcto para todos los propósitos, aunque usar uno apropiado ayuda a controlar el proyecto. Cada modelo maneja distinto el riesgo y el cambio.',
+      w: 'No hay un modelo correcto para todos los propósitos, aunque usar uno apropiado ayuda a controlar el proyecto. Cada modelo maneja distinto el riesgo y el cambio.',
       n: [null, 'El espiral se propuso para superar a la cascada, pero no se presenta como universal.', 'Que sea el clásico no lo hace adecuado para todo; el material marca que es poco flexible.'],
       src: 'Tesis LEL, cap. 2 (pág. 14)' },
     { id: 'mod-03', l: 'mod1', t: 'caso', dif: 2, q: 'Un equipo trabaja en cascada y, ya en la codificación, descubre que un requisito estaba mal entendido. ¿Qué debilidad del modelo queda en evidencia?',
@@ -228,19 +275,19 @@ ${ojo('<ul><li>Transformación formal y reutilización están solo en el sitio B
       alt: 'Captura de un sitio web: texto introductorio y un diagrama de seis etapas encadenadas en escalera, con flechas punteadas en la parte inferior',
       q: 'En el diagrama de esta captura, ¿qué indican las flechas punteadas que vuelven desde las etapas de abajo?',
       o: ['Que se puede volver a etapas anteriores', 'Que cada etapa repite un análisis de riesgo', 'Que el prototipo se le entrega al cliente', 'Que todas las etapas corren en paralelo'],
-      w: 'Es el modelo cascada (Fig. 4.1): las flechas de retorno muestran que se puede iterar hacia etapas anteriores, como dice la tesis LEL.',
+      w: 'Es el modelo en cascada: las flechas de retorno muestran que se puede volver a etapas anteriores.',
       n: [null, 'El análisis de riesgo en cada vuelta es propio del espiral.', 'La entrega del prototipo es parte del modelo de prototipos.', 'Las etapas están encadenadas una tras otra, no en paralelo.'],
       src: 'Capturas de clase, sitio A; Tesis LEL, cap. 2 (pág. 14)' },
     { id: 'mod-08', l: 'mod1', t: 'img', dif: 1, img: 'modelo-b1-cascada.png',
       alt: 'Captura de un sitio con fondo negro: texto introductorio y un diagrama colorido de etapas que bajan en escalones',
-      q: 'Según el texto de esta captura, ¿qué otro nombre recibe el modelo que muestra? ¿Y en qué tipo de proyecto conviene, según el resumen de cátedra?',
+      q: 'Según el texto de esta captura, ¿qué otro nombre recibe el modelo que muestra? ¿Y en qué tipo de proyecto conviene?',
       o: ['Lineal secuencial; requisitos claros y estables', 'Lineal secuencial; requisitos que van a cambiar', 'Prototipado evolutivo; requisitos claros y estables', 'Ciclo iterativo; proyectos de riesgo alto'],
-      w: 'Es el modelo clásico (cascada), que el sitio B llama también lineal secuencial. El resumen de cátedra lo recomienda cuando los requisitos son claros y estables.',
-      n: [null, 'El nombre es correcto, pero con requisitos cambiantes la cascada es poco flexible: ahí conviene el espiral.', 'Prototipado evolutivo es la variante de prototipos de la tesis LEL, no otro nombre de la cascada.', 'El texto no le da ese nombre, y para riesgo alto el material recomienda el espiral.'],
+      w: 'Es el modelo clásico (cascada), también llamado lineal secuencial. Conviene cuando los requisitos son claros y estables.',
+      n: [null, 'El nombre es correcto, pero con requisitos cambiantes la cascada es poco flexible: ahí conviene el espiral.', 'El prototipado evolutivo es una variante de prototipos, no otro nombre de la cascada.', 'El texto no le da ese nombre, y para riesgo alto conviene el espiral.'],
       src: 'Capturas de clase, sitio B; Resumen de cátedra' },
     { id: 'mod-09', l: 'mod2', t: 's', dif: 1, q: '¿Qué tienen en común la cascada, el espiral y el prototipado evolutivo?',
       o: ['Todos incluyen una fase de análisis de requerimientos', 'Todos fueron propuestos por Boehm entre 1981 y 1988', 'Todos se basan en el análisis de riesgo de alternativas', 'Todos parten de un prototipo de funcionalidad reducida'],
-      w: 'La tesis LEL señala que todos los ciclos de vida que describe incluyen una fase para el análisis de los requerimientos del sistema.',
+      w: 'La cascada, el espiral y el prototipado evolutivo incluyen todos una fase de análisis de los requerimientos del sistema.',
       n: [null, 'La cascada original es de Royce (1970); Boehm la refinó y propuso el espiral.', 'El análisis de riesgo es el rasgo propio del espiral.', 'Partir de un prototipo es propio del prototipado evolutivo.'],
       src: 'Tesis LEL, cap. 2 (pág. 15)' },
     { id: 'mod-33', l: 'mod1', t: 'caso', dif: 3, q: 'Un equipo elige la cascada para la app de una rotisería. El dueño avisa: «Todavía no sé bien cómo quiero que funcione, lo vamos viendo». ¿Qué es lo más probable que pase?',
@@ -248,15 +295,15 @@ ${ojo('<ul><li>Transformación formal y reutilización están solo en el sitio B
       w: 'La cascada necesita requisitos claros al empezar. Si el cliente los va descubriendo, cada cambio obliga a volver a etapas cerradas: es la poca flexibilidad que le marca el material. Ahí convenía un prototipo.',
       n: [null, 'Planificar al inicio sirve si los requisitos se conocen; acá no, y los cambios encarecen.', 'Mostrar versiones parciales es propio de prototipos o espiral, no de la cascada.', 'Volver atrás es posible, pero cada vuelta obliga a rehacer etapas: por eso el material la llama poco flexible.'],
       src: 'Capturas de clase, sitio A; Resumen de cátedra' },
-    { id: 'mod-41', l: 'mod1', t: 's', dif: 2, q: '¿Por qué el material insiste en que no hay un modelo de proceso correcto para todo?',
+    { id: 'mod-41', l: 'mod1', t: 's', dif: 2, q: '¿Por qué no hay un modelo de proceso correcto para todo?',
       o: ['Porque cada modelo maneja distinto el riesgo y el cambio', 'Porque todavía no se probó cuál de ellos es el mejor', 'Porque depende del tamaño del equipo de desarrollo', 'Porque el modelo lo elige siempre el cliente del sistema'],
       w: 'Cada modelo organiza las etapas de otra forma y administra distinto el riesgo y el cambio; como los proyectos difieren en eso, el modelo se elige según el proyecto.',
       n: [null, 'El material no plantea que falte probarlo: dice que la elección depende del proyecto.', 'El material no relaciona la elección con el tamaño del equipo, sino con el riesgo y el cambio.', 'El material no dice quién elige; dice que se elige según el proyecto.'],
       src: 'Tesis LEL, cap. 2 (pág. 14); Resumen de cátedra' },
-    { id: 'mod-43', l: 'mod1', t: 'm', dif: 2, q: 'Marcá todas las debilidades de la cascada que surgen del material, ya sea dichas directamente o al explicar por qué el espiral pasa varias veces por las etapas.',
+    { id: 'mod-43', l: 'mod1', t: 'm', dif: 2, q: 'Marcá todas las debilidades del modelo en cascada.',
       o: ['Es poco flexible y obliga a sucesivas iteraciones', 'En la práctica sus etapas no van en secuencia estricta', 'Pide integrar una base de código grande toda a la vez', 'Depende de que el cliente quiera involucrarse', 'Exige especificar el sistema en notación matemática'],
       c: [0, 1, 2],
-      w: 'Las tres salen de los sitios de clase: poca flexibilidad (sitio A, dicha directamente), secuencia no estricta en la práctica (sitio B) e integración de todo el código de una vez, que el sitio B menciona como algo que el espiral evita al pasar varias veces por las etapas.',
+      w: 'Las tres son límites de la cascada: es poco flexible, en la práctica sus etapas no van en secuencia estricta e integra todo el código de una vez (algo que el espiral evita al pasar varias veces por las etapas).',
       n: [null, null, null, 'Es el riesgo del modelo de prototipos.', 'Es la base de la transformación formal.'],
       src: 'Capturas de clase (sitios A y B)' },
 
@@ -268,13 +315,13 @@ ${ojo('<ul><li>Transformación formal y reutilización están solo en el sitio B
       src: 'Capturas de clase, sitio A' },
     { id: 'mod-11', l: 'mod2', t: 's', dif: 1, q: 'En el modelo espiral, ¿qué representa la dimensión radial (cuánto se aleja la curva del centro)?',
       o: ['Los costos acumulados', 'El progreso de cada etapa', 'Los riesgos ya eliminados', 'La cantidad de prototipos'],
-      w: 'Según la tesis LEL, la dimensión radial son los costos acumulados; la angular, el progreso realizado.',
-      n: [null, 'Eso lo representa la dimensión angular.', 'La tesis no asocia ninguna dimensión a los riesgos eliminados.', 'No es una dimensión del espiral.'],
+      w: 'La dimensión radial son los costos acumulados; la angular, el progreso realizado.',
+      n: [null, 'Eso lo representa la dimensión angular.', 'Ninguna dimensión del espiral representa los riesgos eliminados.', 'No es una dimensión del espiral.'],
       src: 'Tesis LEL, cap. 2 (pág. 14)' },
     { id: 'mod-12', l: 'mod2', t: 'vf', dif: 1, q: 'En el modelo espiral, los ciclos internos corresponden al modelo clásico y los externos, al análisis y prototipado.',
       o: ['Falso: es al revés; los internos son análisis y prototipado', 'Verdadero: se empieza por la cascada y se termina prototipando', 'Falso: todos los ciclos son iguales y repiten la cascada'],
-      w: 'Según la tesis LEL, los ciclos internos denotan análisis y prototipado, y los externos, el modelo clásico.',
-      n: [null, 'Invierte lo que dice la tesis.', 'La tesis distingue ciclos internos y externos con contenidos distintos.'],
+      w: 'Los ciclos internos representan análisis y prototipado, y los externos, el modelo clásico.',
+      n: [null, 'Invierte los dos tipos de ciclo.', 'Los ciclos internos y los externos tienen contenidos distintos.'],
       src: 'Tesis LEL, cap. 2 (pág. 14)' },
     { id: 'mod-13', l: 'mod2', t: 'caso', dif: 3, q: 'Una empresa de logística sabe bien qué sistema necesita, pero el proyecto es grande y un error sería muy costoso. Además, se sabe que los requisitos van a cambiar a mitad del proyecto por nuevas normas. ¿Qué modelo conviene?',
       o: ['Espiral', 'Cascada', 'Prototipos', 'Transformación formal'],
@@ -309,7 +356,7 @@ ${ojo('<ul><li>Transformación formal y reutilización están solo en el sitio B
     { id: 'mod-19', l: 'mod2', t: 's', dif: 2, q: 'En el prototipado evolutivo, ¿qué pasa con el prototipo?',
       o: ['Crece por refinamientos hasta llegar al sistema final', 'Se construye una sola vez y ya no se modifica', 'Se transforma en programa con notación matemática', 'Se guarda en el repositorio para otros proyectos'],
       w: 'Es una versión temprana con funcionalidad reducida que se va ampliando por refinamientos sucesivos de las especificaciones hasta ser el sistema final.',
-      n: [null, 'La tesis incluye un refinamiento iterativo del prototipo: evoluciona, no queda fijo.', 'Eso describe la transformación formal.', 'Eso describe el modelo orientado a la reutilización.'],
+      n: [null, 'El prototipo pasa por refinamientos sucesivos: evoluciona, no queda fijo.', 'Eso describe la transformación formal.', 'Eso describe el modelo orientado a la reutilización.'],
       src: 'Tesis LEL, cap. 2 (pág. 15)' },
     { id: 'mod-20', l: 'mod2', t: 'img', dif: 1, img: 'modelo-a2-espiral.png',
       alt: 'Captura de un sitio web: un diagrama dividido en cuatro cuadrantes rotulados, con una línea curva que se abre desde el centro',
@@ -337,7 +384,7 @@ ${ojo('<ul><li>Transformación formal y reutilización están solo en el sitio B
       q: 'Según el texto de esta captura, ¿en qué situación aparece la necesidad del modelo que muestra?',
       o: ['El cliente da objetivos generales, pero no los requisitos detallados', 'Los requisitos están claros desde el inicio y no van a cambiar', 'Ya existen componentes probados que se pueden aprovechar', 'Se exige derivar el programa de una especificación matemática'],
       w: 'Es la construcción de prototipo: el cliente define objetivos generales pero no los requisitos detallados de entrada, proceso o salida (o el desarrollador tiene dudas técnicas).',
-      n: [null, 'Esa situación favorece a la cascada, según el resumen de cátedra.', 'Eso apunta al modelo orientado a la reutilización.', 'Eso describe la transformación formal.'],
+      n: [null, 'Esa situación favorece a la cascada.', 'Eso apunta al modelo orientado a la reutilización.', 'Eso describe la transformación formal.'],
       src: 'Capturas de clase, sitio B' },
     { id: 'mod-34', l: 'mod2', t: 'vf', dif: 3, q: 'Para un proyecto de riesgo alto cuyos requisitos van a cambiar, la cascada alcanza, porque permite volver a la etapa anterior.',
       o: ['Falso: volver atrás no reemplaza analizar el riesgo en cada ciclo', 'Verdadero: volver a la etapa anterior absorbe cualquier cambio', 'Falso: la cascada no permite volver a la etapa anterior'],
@@ -366,7 +413,7 @@ ${ojo('<ul><li>Transformación formal y reutilización están solo en el sitio B
       src: 'Capturas de clase (sitios A y B); Resumen de cátedra' },
     { id: 'mod-40', l: 'mod2', t: 'vf', dif: 2, q: 'El espiral no tiene nada que ver con la cascada: reemplaza por completo las etapas clásicas.',
       o: ['Falso: repite análisis, diseño, implementación y pruebas en cada vuelta', 'Verdadero: el espiral solo tiene análisis de riesgo, sin etapas clásicas', 'Falso: el espiral es la misma cascada, solo que con otro nombre'],
-      w: 'El espiral pasa varias veces por las etapas clásicas; según la tesis LEL, sus ciclos externos corresponden al modelo clásico. Lo nuevo es que cada vuelta se planifica con el análisis de riesgo.',
+      w: 'El espiral pasa varias veces por las etapas clásicas: sus ciclos externos corresponden al modelo clásico. Lo nuevo es que cada vuelta se planifica con el análisis de riesgo.',
       n: [null, 'Cada vuelta también tiene el cuadrante de desarrollar y probar.', 'No es la misma: Boehm lo propuso para superar la cascada, y cada vuelta se planifica con el análisis de riesgo.'],
       src: 'Capturas de clase, sitio B; Tesis LEL, cap. 2 (pág. 14)' },
 
@@ -375,7 +422,7 @@ ${ojo('<ul><li>Transformación formal y reutilización están solo en el sitio B
       o: [['Cascada', 'Etapas en secuencia lineal'], ['Prototipos', 'Versión rápida refinada con el cliente'], ['Espiral', 'Ciclos guiados por el análisis de riesgo'], ['Transformación formal', 'Especificación matemática que se transforma en programa'], ['Orientado a la reutilización', 'Roles que identifican elementos reutilizables']],
       w: 'Cada modelo organiza las etapas con un eje distinto: la secuencia, el cliente, el riesgo, la especificación formal o lo reutilizable.',
       src: 'Capturas de clase (sitios A y B)' },
-    { id: 'mod-24', l: 'mod3', t: 's', dif: 1, q: 'En el diagrama de la transformación formal (sitio B), ¿qué guarda el «registro formal de desarrollo» (formal development record), según la nota que lo acompaña?',
+    { id: 'mod-24', l: 'mod3', t: 's', dif: 1, q: 'En el diagrama de la transformación formal, ¿qué guarda el «registro formal de desarrollo» (<em>formal development record</em>)?',
       o: ['La secuencia de transformaciones y su justificación', 'El catálogo de componentes guardados en el repositorio', 'La opinión del cliente sobre cada prototipo entregado', 'El costo acumulado en cada vuelta del proyecto'],
       w: 'El registro conserva la secuencia de transformaciones aplicadas junto con su justificación («sequence of transformations plus rationale for them»).',
       n: [null, 'El catálogo es parte del modelo orientado a la reutilización.', 'La retroalimentación del cliente es central en prototipos.', 'El costo acumulado es la dimensión radial del espiral.'],
@@ -396,7 +443,7 @@ ${ojo('<ul><li>Transformación formal y reutilización están solo en el sitio B
       src: 'Capturas de clase, sitio B' },
     { id: 'mod-27', l: 'mod3', t: 'vf', dif: 1, q: 'En el modelo orientado a la reutilización, cada rol define los elementos reutilizables según las actividades que realiza.',
       o: ['Verdadero: cada rol aporta según su actividad en el proceso', 'Falso: un único administrador define todos los elementos', 'Falso: los define el cliente cuando revisa el prototipo'],
-      w: 'El material dice que cada rol que participa en la reutilización define los elementos reutilizables en función de sus actividades.',
+      w: 'Cada rol que participa en la reutilización define los elementos reutilizables en función de sus actividades.',
       n: [null, 'El material habla de varios roles, no de uno solo.', 'La revisión del prototipo por el cliente es del modelo de prototipos.'],
       src: 'Capturas de clase, sitio B' },
     { id: 'mod-28', l: 'mod3', t: 'caso', dif: 3, q: 'Una empresa ya desarrolló varios sistemas de turnos para clínicas y tiene módulos probados (agenda, pacientes, facturación). Le piden otro sistema parecido. ¿Qué modelo aprovecha mejor esta situación?',
@@ -435,11 +482,11 @@ ${ojo('<ul><li>Transformación formal y reutilización están solo en el sitio B
   tarjetas: [
     ['Modelo de proceso', 'Forma de organizar las etapas del desarrollo de software (análisis, diseño, codificación, pruebas, mantenimiento). Cada uno maneja distinto el riesgo y el cambio; no hay uno correcto para todo.', 'mod1'],
     ['Modelo en cascada', 'Modelo clásico o lineal secuencial: etapas en secuencia que permiten volver a la anterior. Original de Royce (1970). Poco flexible; conviene con requisitos claros y estables.', 'mod1'],
-    ['Límites de la cascada', 'Es poco flexible y obliga a iterar (sitio A); en la práctica las etapas no se ejecutan en secuencia estricta (sitio B); pide integrar todo el código de una vez (sitio B, al describir el espiral).', 'mod1'],
+    ['Límites de la cascada', 'Es poco flexible y obliga a iterar; en la práctica las etapas no se ejecutan en secuencia estricta; integra todo el código de una sola vez, al final.', 'mod1'],
     ['Modelo de prototipos', 'Se definen objetivos generales, se arma un prototipo rápido y se refinan los requisitos con la retroalimentación del cliente. Conviene cuando el cliente no sabe qué quiere o hay dudas técnicas.', 'mod2'],
     ['Ciclo de construcción de prototipo (sitio B)', 'Comunicación → plan rápido → modelado / diseño rápido → construcción del prototipo → desarrollo, entrega y retroalimentación → vuelve a comunicación.', 'mod2'],
-    ['Riesgo del modelo de prototipos', 'Que el cliente no quiera involucrarse en el proceso (sitio A).', 'mod2'],
-    ['Prototipado evolutivo', 'Versión temprana con funcionalidad reducida que crece por refinamientos sucesivos de las especificaciones hasta llegar al sistema final (tesis LEL).', 'mod2'],
+    ['Riesgo del modelo de prototipos', 'Que el cliente no quiera involucrarse: sin sus comentarios, el prototipo no avanza.', 'mod2'],
+    ['Prototipado evolutivo', 'Versión temprana con funcionalidad reducida que crece por refinamientos sucesivos de las especificaciones hasta llegar al sistema final.', 'mod2'],
     ['Modelo espiral', 'Propuesto por Boehm en 1988 para superar la cascada. Ciclos que se repiten; cada uno se planifica según un objetivo y el análisis de riesgo de las alternativas.', 'mod2'],
     ['Cuadrantes del espiral', 'Determinar objetivos → análisis del riesgo → desarrollar y probar → planificación.', 'mod2'],
     ['Dimensiones del espiral', 'Radial = costos acumulados. Angular = progreso. Ciclos internos = análisis y prototipado; externos = modelo clásico.', 'mod2'],
@@ -450,12 +497,12 @@ ${ojo('<ul><li>Transformación formal y reutilización están solo en el sitio B
   desarrollo: [
     { id: 'mod-d1', l: 'mod1',
       q: 'Explicá por qué se dice que no hay un modelo de proceso correcto para todos los proyectos. Dá un ejemplo de proyecto en el que la cascada conviene y otro en el que no, y justificá cada uno.',
-      a: '<p>Un modelo de proceso es una forma de organizar las etapas del desarrollo (análisis, diseño, codificación, pruebas, mantenimiento). Cada modelo maneja de forma distinta <b>el riesgo y el cambio</b>, y los proyectos difieren justamente en eso; por eso la tesis LEL dice que no hay un modelo correcto para todos los propósitos, aunque elegir uno apropiado ayuda a controlar el proyecto.</p><p>La cascada conviene, por ejemplo, en un sistema que liquida una tasa con reglas fijadas por ordenanza: los requisitos son claros y estables, así que se puede avanzar etapa por etapa. No conviene en una app para un comercio cuyo dueño «no sabe bien qué quiere»: como la cascada es poco flexible, cada cambio obligaría a volver a etapas ya hechas. Ahí es mejor un prototipo, que ayuda a descubrir los requisitos con la retroalimentación del cliente.</p>',
+      a: '<p>Un modelo de proceso es una forma de organizar las etapas del desarrollo (análisis, diseño, codificación, pruebas, mantenimiento). Cada modelo maneja de forma distinta <b>el riesgo y el cambio</b>, y los proyectos difieren justamente en eso; por eso no hay un modelo correcto para todos los propósitos, aunque elegir uno apropiado ayuda a controlar el proyecto.</p><p>La cascada conviene, por ejemplo, en un sistema que liquida una tasa con reglas fijadas por ordenanza: los requisitos son claros y estables, así que se puede avanzar etapa por etapa. No conviene en una app para un comercio cuyo dueño «no sabe bien qué quiere»: como la cascada es poco flexible, cada cambio obligaría a volver a etapas ya hechas. Ahí es mejor un prototipo, que ayuda a descubrir los requisitos con la retroalimentación del cliente.</p>',
       k: ['Define modelo de proceso como forma de organizar las etapas del desarrollo', 'Dice que cada modelo maneja distinto el riesgo y el cambio', 'Da un ejemplo con requisitos claros y estables para la cascada', 'Da un ejemplo con requisitos inciertos o cambiantes donde la cascada no conviene', 'Justifica con la poca flexibilidad de la cascada y propone una alternativa'],
       src: 'Tesis LEL, cap. 2 (pág. 14); Capturas de clase, sitio A; Resumen de cátedra' },
     { id: 'mod-d2', l: 'mod1',
       q: 'Un compañero dice: «La cascada es lineal, así que nunca se puede volver atrás». Discutí la afirmación con lo que dice el material y explicá por qué, aun así, se la considera un modelo rígido.',
-      a: '<p>La afirmación es incorrecta. La cascada (modelo clásico o lineal secuencial, original de Royce, 1970) ordena las fases en forma lineal, pero la tesis LEL aclara que <b>permite iterar al estado anterior</b>, y el diagrama del sitio A lo muestra con flechas de retorno. Además, el sitio B reconoce que en la práctica las etapas no se ejecutan en secuencia estricta, porque es poco práctico terminar del todo una antes de empezar la siguiente.</p><p>Aun así se la considera rígida: volver atrás no está planificado, sino que es una corrección que obliga a rehacer trabajo de etapas que se daban por cerradas. Por eso el sitio A dice que es poco flexible y que obliga a sucesivas iteraciones para llegar a una solución satisfactoria. Y el sitio B le critica que integra toda la base de código de una sola vez. Las metodologías ágiles aparecen como respuesta a esa rigidez.</p>',
+      a: '<p>La afirmación es incorrecta. La cascada (modelo clásico o lineal secuencial, original de Royce, 1970) ordena las fases en forma lineal, pero <b>permite volver a la etapa anterior</b>, y el diagrama lo muestra con flechas de retorno. Además, en la práctica las etapas no se ejecutan en secuencia estricta, porque es poco práctico terminar del todo una antes de empezar la siguiente.</p><p>Aun así se la considera rígida: volver atrás no está planificado, sino que es una corrección que obliga a rehacer trabajo de etapas que se daban por cerradas. Por eso es poco flexible y obliga a sucesivas iteraciones para llegar a una solución satisfactoria. Además, integra toda la base de código de una sola vez. Las metodologías ágiles aparecen como respuesta a esa rigidez.</p>',
       k: ['Dice que la afirmación es falsa: la cascada permite volver a la etapa anterior', 'Menciona que en la práctica las etapas no van en secuencia estricta', 'Explica que volver atrás implica rehacer trabajo no previsto', 'Nombra la poca flexibilidad y las sucesivas iteraciones como debilidad', 'Relaciona la rigidez con la aparición de los ágiles o con la integración de todo el código de una vez'],
       src: 'Tesis LEL, cap. 2 (pág. 14); Capturas de clase (sitios A y B); Resumen de cátedra' },
     { id: 'mod-d3', l: 'mod2',
@@ -465,7 +512,7 @@ ${ojo('<ul><li>Transformación formal y reutilización están solo en el sitio B
       src: 'Capturas de clase (sitios A y B); Tesis LEL, cap. 2 (pág. 14); Resumen de cátedra' },
     { id: 'mod-d4', l: 'mod2',
       q: 'Explicá por qué el modelo espiral pasa varias veces por análisis, diseño, implementación y pruebas, y en qué se diferencia esa repetición de volver a la etapa anterior en la cascada.',
-      a: '<p>El material da tres razones para repetir el ciclo en el espiral: <b>eliminar riesgos</b>, construir una <b>versión parcial</b> que se le pueda mostrar al cliente para obtener retroalimentación, y <b>no integrar toda una base de código grande de una sola vez</b>, como pide la cascada.</p><p>La diferencia con la cascada es que en el espiral la repetición es el plan. Cada vuelta empieza identificando objetivos, alternativas y restricciones, analiza el riesgo de esas alternativas y recién después desarrolla y prueba; al final se planifica la vuelta siguiente. En la cascada, en cambio, volver atrás es una corrección no prevista que obliga a rehacer trabajo. Por eso el sitio A dice que el espiral responde a cambios en los requisitos en cualquier etapa y, como el riesgo es central en las decisiones, mantiene acotados los costos y la duración.</p>',
+      a: '<p>El material da tres razones para repetir el ciclo en el espiral: <b>eliminar riesgos</b>, construir una <b>versión parcial</b> que se le pueda mostrar al cliente para obtener retroalimentación, y <b>no integrar toda una base de código grande de una sola vez</b>, como pide la cascada.</p><p>La diferencia con la cascada es que en el espiral la repetición es el plan. Cada vuelta empieza identificando objetivos, alternativas y restricciones, analiza el riesgo de esas alternativas y recién después desarrolla y prueba; al final se planifica la vuelta siguiente. En la cascada, en cambio, volver atrás es una corrección no prevista que obliga a rehacer trabajo. Por eso el espiral responde a cambios en los requisitos en cualquier etapa y, como el riesgo es central en las decisiones, mantiene acotados los costos y la duración.</p>',
       k: ['Nombra eliminar riesgos', 'Nombra mostrar una versión parcial al cliente para obtener retroalimentación', 'Nombra evitar integrar todo el código de una vez', 'Explica que cada vuelta se planifica con el análisis de riesgo', 'Contrasta con la cascada: allí volver atrás es una corrección no prevista'],
       src: 'Capturas de clase (sitios A y B); Tesis LEL, cap. 2 (pág. 14)' },
     { id: 'mod-d5', l: 'mod3',

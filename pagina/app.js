@@ -352,8 +352,8 @@ function vLeccion(id) {
 <article class="hoja lec">
 <span class="tag t${t.n}">${dot(t)}Tema ${t.n} · Lección ${l.i + 1} de ${t.lecciones.length}</span>
 <h1>${l.t}</h1><p class="meta">${l.min} min de lectura · Fuente: ${l.src}</p>
-${l.obj && l.obj.length ? `<div class="obj"><b class="t">Al terminar vas a poder</b><ul>${l.obj.map(o => `<li>${o}</li>`).join('')}</ul></div>` : ''}
 ${clave('En pocas palabras', `<p>${l.pp}</p>`)}
+${l.obj && l.obj.length ? `<div class="obj"><b class="t">Al terminar vas a poder</b><ul>${l.obj.map(o => `<li>${o}</li>`).join('')}</ul></div>` : ''}
 ${l.html}
 <div class="mem"><h3>Para memorizar</h3><ul>${l.mem.map(m => `<li>${m}</li>`).join('')}</ul></div>
 </article>
@@ -735,7 +735,16 @@ function vGuia() {
   shell('guia', `<div class="cab"><h1>Cómo estudiar con Cimiento</h1></div>
 <p class="sub">Releer y subrayar da sensación de saber, pero se olvida rápido. Lo que funciona es <b>sacar</b> la información de la cabeza, varias veces y espaciado. La página está armada para eso.</p>
 <article class="hoja lec guia">
-<h3>Las cuatro ideas que funcionan</h3>
+<h3>El método en tres pasos (para cada lección)</h3>
+<ol class="cuatro">
+<li><b>Leé lo esencial.</b> La caja <em>En pocas palabras</em>, las cajas <em>Definición</em> y las tablas. Lo que está en <em>Para ampliar</em> dejalo para el final: no es lo central.</li>
+<li><b>Cerrá y explicalo.</b> Sin mirar, decí en voz alta o escribí en tres renglones cada concepto con la plantilla de abajo. Si te trabás, volvé a leer solo esa parte.</li>
+<li><b>Practicá.</b> Hacé el control de la lección y después una sesión de 10 preguntas. Lo que fallás vuelve solo en <em>Para repasar hoy</em>.</li>
+</ol>
+${clave('La plantilla para responder cualquier pregunta', `<p>Sirve para el oral y para el escrito. Casi todas las preguntas del final son «¿qué es X?» o «¿en qué se diferencian X e Y?».</p>
+<ol><li><b>Qué es:</b> «X es…» en una frase.</li><li><b>Para qué sirve</b> o por qué existe.</li><li><b>Un ejemplo</b> concreto.</li><li><b>Con qué se confunde</b> y en qué se diferencia.</li></ol>
+<p>Ejemplo: «La <b>TGS</b> es una forma de estudiar la realidad mirando el todo y las relaciones entre sus partes. Surge porque estudiar cada parte aislada no explicaba el comportamiento del conjunto. Por ejemplo, conocer a cada jugador no te dice cómo juega el equipo. Se opone al enfoque analítico-reduccionista, pero lo complementa.»</p>`)}
+<h3>Por qué funciona</h3>
 <ol class="cuatro">
 <li><b>Recordar en vez de releer.</b> Cada vez que intentás responder sin mirar, el recuerdo se fortalece, aunque te equivoques. Por eso las lecciones traen <em>Pensalo antes de seguir</em> y terminan con un control, y por eso la explicación aparece recién después de responder.</li>
 <li><b>Espaciar.</b> Repasar un poco cada día rinde más que una maratón la noche anterior. Lo que respondés bien vuelve mañana, después en 3 días, en una semana y en dos; lo que fallás vuelve enseguida. Todo eso se junta en <b>Para repasar hoy</b>, en el Inicio.</li>

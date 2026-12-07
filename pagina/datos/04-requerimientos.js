@@ -4,7 +4,7 @@
 TEMA({
   id: 'ir', n: 4, t: 'Ingeniería de requerimientos',
   c: 'Tipos de requisitos, proceso, elicitación, ERS (IEEE 830)',
-  pp: 'Cómo se descubre, analiza, documenta y valida lo que el sistema tiene que hacer, para llegar a una especificación correcta y completa que sirva de acuerdo entre cliente y desarrolladores.',
+  pp: 'La <b>ingeniería de requerimientos (IR)</b> es el proceso de descubrir, documentar y mantener los requisitos de un sistema: qué tiene que hacer y con qué restricciones. Su resultado es la <b>ERS</b>, el documento que sirve de acuerdo entre el cliente y los desarrolladores.',
 
   lecciones: [
 
@@ -12,54 +12,59 @@ TEMA({
     {
       id: 'ir1',
       t: 'Qué es un requisito y qué es la IR',
-      min: 6,
-      pp: 'Un requisito es una condición o capacidad que el sistema tiene que tener, ya sea porque la necesita el usuario o porque la exige un documento formal. La ingeniería de requisitos es el proceso sistemático para descubrirlos, documentarlos y mantenerlos.',
+      min: 5,
+      pp: 'Un <b>requisito</b> es una condición o capacidad que el sistema tiene que tener: algo que tiene que hacer o una restricción que tiene que respetar. La <b>ingeniería de requisitos (IR)</b> es el proceso de descubrirlos, documentarlos y mantenerlos de forma ordenada.',
       obj: [
-        'Explicar las tres acepciones de requisito del IEEE y desde qué lugar mira cada una',
-        'Comparar las definiciones de IR de la cátedra, Boehm y Leite, señalando qué subraya cada una',
-        'Justificar con un ejemplo por qué la IR reduce costos, retrasos y rechazos de los usuarios'
+        'Definir requisito e ingeniería de requisitos en una frase.',
+        'Reconocer las tres acepciones de «requisito» del IEEE.',
+        'Explicar con un ejemplo para qué sirve la IR.'
       ],
       html: `
-<p>Antes de diseñar o programar hay que saber <b>qué</b> tiene que hacer el sistema. Sommerville lo resume así: los requerimientos son las <b>descripciones de los servicios</b> que el sistema debe proveer, y entender el problema que hay detrás puede ser muy difícil, sobre todo cuando el sistema es nuevo.</p>
-<h3>La definición del IEEE</h3>
-<p>El glosario de terminología de ingeniería de software del IEEE da tres acepciones de <b>requisito</b>:</p>
-<ol>
-<li>Condición o capacidad que necesita un <b>usuario</b> para resolver un problema o lograr un objetivo.</li>
-<li>Condición o capacidad que tiene que alcanzar o poseer un <b>sistema</b> (o un componente) para satisfacer un <b>contrato, estándar</b> u otro documento impuesto formalmente.</li>
-<li>La <b>representación documentada</b> de una condición o capacidad como las de 1 o 2.</li>
-</ol>
-${clave('Las tres acepciones miran el requisito desde tres lugares: lo que <b>necesita el usuario</b>, lo que <b>se le exige al sistema</b> por un documento formal y el <b>documento</b> que lo deja escrito.')}
-${pensa('Una ley obliga a que el sistema no muestre ciertos datos personales, aunque ningún usuario lo haya pedido. ¿Es un requisito según el IEEE? ¿Qué acepción lo cubre?', 'Sí. La segunda acepción incluye las condiciones que el sistema tiene que cumplir para satisfacer un contrato, estándar u otro documento impuesto formalmente: no hace falta que lo pida un usuario.')}
-<p>Sommerville advierte que el término no se usa de forma consistente en la industria: a veces un requerimiento es una <b>declaración abstracta de alto nivel</b> de un servicio y otras veces es una <b>restricción</b> del sistema. Por eso más adelante se separan niveles (usuario, sistema) y tipos (funcionales, no funcionales).</p>
-${ojo('«Requisito» y «requerimiento» son sinónimos. Lo mismo pasa con «extracción», «elicitación» y «captura» de requisitos: nombran la misma actividad.')}
-<h3>Qué es la ingeniería de requisitos (IR)</h3>
-<p>Para la cátedra, la IR es el <b>proceso de desarrollar una especificación de software</b>. Esa especificación sirve para <b>comunicar</b> las necesidades del cliente a los desarrolladores. La IR reúne los principios, métodos, técnicas y herramientas que permiten <b>descubrir, documentar y mantener</b> los requisitos de sistemas basados en computadora, de forma <b>sistemática y repetible</b>.</p>
-<p>Otras fuentes del material lo dicen con matices: la tesis la define como el proceso de <b>recopilar, analizar y verificar</b> las necesidades del cliente, con la meta de entregar una especificación <b>correcta y completa</b>; Sommerville habla de <b>descubrir, analizar, documentar y verificar</b> los servicios.</p>
-${tabla(['Autor', 'Qué subraya de la IR'], [
-  ['Zave', 'Rama de la ingeniería de software que establece los <b>objetivos, funciones y restricciones</b> de los sistemas, y su relación, para lograr especificaciones precisas.'],
-  ['Boehm', 'Disciplina para desarrollar una especificación <b>completa, consistente y no ambigua</b>, base de acuerdos entre todas las partes.'],
-  ['Loucopoulos', 'Trabajo sistemático, mediante un proceso <b>iterativo y cooperativo</b> de análisis del problema, que documenta resultados y prueba la exactitud del conocimiento.'],
-  ['Leite', 'Proceso en el que se <b>intercambian puntos de vista</b> para recopilar y modelar lo que el sistema va a hacer; su producto es un modelo del que sale el documento de requerimientos.'],
-  ['Cátedra', 'Descubrir, documentar y mantener requisitos de forma <b>sistemática y repetible</b>.']
+${def('<p><b>Un requisito es</b> una condición o capacidad que el sistema tiene que tener. Puede ser algo que el sistema <b>hace</b> («permitirá reservar una cancha») o una <b>restricción</b> que respeta («responderá en menos de 2 segundos»).</p>')}
+${ojo('«Requisito» y «requerimiento» son <b>sinónimos</b>: el material usa las dos palabras. En estas lecciones decimos «requisito».')}
+${ej('Un club quiere una app para sus socios. Algunos requisitos: «El socio podrá reservar una cancha hasta 48 horas antes», «La app mostrará la deuda de cada socio» y «La app no mostrará el teléfono de otros socios» (esto último lo exige la ley de datos personales).')}
+<h3>Las tres acepciones de «requisito» (IEEE)</h3>
+<p>El glosario de ingeniería de software del <b>IEEE</b> (la organización que publica estándares como el 830, que vas a ver en la lección 7) le da a la palabra tres acepciones, es decir, tres sentidos:</p>
+${tabla(['Acepción', 'Qué es', 'En la app del club'], [
+  ['1. Necesidad del <b>usuario</b>', 'Condición o capacidad que necesita un usuario para resolver un problema o lograr un objetivo.', 'El socio necesita reservar cancha sin tener que llamar por teléfono.'],
+  ['2. Exigencia <b>formal</b> al sistema', 'Condición o capacidad que el sistema tiene que tener para cumplir un <b>contrato, un estándar</b> u otro documento formal.', 'La ley obliga a no mostrar datos personales de otros socios.'],
+  ['3. El <b>documento</b>', 'La <b>representación escrita</b> de una condición o capacidad como las de 1 o 2.', 'La frase «La app no mostrará el teléfono de otros socios», escrita en el documento de requisitos.']
 ])}
-${pensa('¿Por qué la definición de la cátedra dice <b>mantener</b> y no solo descubrir y documentar los requisitos?', 'Porque los requisitos cambian durante el proyecto: varía el ambiente y lo que cliente y desarrollador entienden del problema. Si la IR terminara al descubrirlos, el documento quedaría desactualizado enseguida.')}
-<h3>Por qué importa: los seis beneficios</h3>
-<ul>
-<li><b>Gestión estructurada</b> de las necesidades del proyecto: cada actividad tiene pasos organizados.</li>
-<li><b>Mejor predicción</b> de cronogramas y resultados: da un punto de partida para estimar costos, tiempos y recursos.</li>
-<li><b>Menos costos y retrasos</b>: reparar errores que no se descubrieron a tiempo es muy caro, sobre todo los que vienen de la especificación.</li>
-<li><b>Mejor calidad</b>: la calidad del software tiene que ver con cumplir un conjunto de requisitos (funcionalidad, facilidad de uso, confiabilidad, desempeño).</li>
-<li><b>Mejor comunicación</b> entre equipos: la especificación es un <b>consenso</b> entre clientes y desarrolladores.</li>
-<li><b>Evita el rechazo</b> de los usuarios finales: el cliente revisa sus requisitos y participa durante todo el proyecto.</li>
-</ul>
-${ej('Un error de requisitos que se descubre recién cuando el sistema está instalado obliga a rehacer diseño, código y pruebas. Si se hubiera detectado al especificar, alcanzaba con corregir un párrafo del documento.')}
-${pensa('Si un error de requisitos cuesta más cuanto más tarde se descubre, ¿en qué momento conviene invertir más esfuerzo en revisarlos, y qué beneficio de la IR lo justifica?', 'Al especificarlos, antes de diseñar y programar: ahí corregir es cambiar un párrafo; después obliga a rehacer diseño, código y pruebas. Es el argumento del beneficio «disminuye costos y retrasos».')}
+${pensa('Una ley obliga a que el sistema no muestre ciertos datos personales, aunque ningún usuario lo haya pedido. ¿Es un requisito de todos modos? ¿Qué acepción lo cubre?', 'Sí. La <b>segunda</b> acepción incluye lo que el sistema tiene que cumplir por un contrato, un estándar u otro documento formal, como una ley. No hace falta que lo pida un usuario.')}
+${ojo('En la práctica, la palabra no se usa siempre igual: a veces es una declaración <b>abstracta</b>, general, de un servicio («el sistema permitirá reservar») y a veces una <b>restricción</b> concreta del sistema. Por eso después se separan <b>tipos</b> (lección 2) y <b>niveles de detalle</b> (lección 4).')}
+<h3>Qué es la ingeniería de requisitos (IR)</h3>
+${def('<p><b>La ingeniería de requisitos (IR) es</b> el proceso de <b>descubrir, documentar y mantener</b> los requisitos de un sistema de forma <b>sistemática y repetible</b>, es decir, con pasos ordenados que se pueden volver a aplicar en otro proyecto. Su meta es una <b>especificación correcta y completa</b>: el documento que le comunica al desarrollador lo que necesita el cliente.</p>')}
+<p>Dicho simple: antes de diseñar o programar hay que saber <b>qué</b> tiene que hacer el sistema. La IR se ocupa de eso y lo deja por escrito, como un <b>acuerdo</b> entre el cliente y los desarrolladores.</p>
+${pensa('¿Por qué la definición dice <b>mantener</b> y no solo descubrir y documentar los requisitos?', 'Porque los requisitos cambian durante el proyecto: cambia el ambiente y cambia lo que cliente y desarrollador entienden del problema. Si la IR terminara al escribirlos, el documento quedaría viejo enseguida.')}
+<h3>Para qué sirve: seis beneficios</h3>
+${tabla(['Beneficio', 'Por qué'], [
+  ['<b>Gestión estructurada</b> del proyecto', 'Cada actividad tiene pasos organizados.'],
+  ['<b>Mejores estimaciones</b>', 'Da un punto de partida para calcular costos, tiempos y recursos, y así predecir el cronograma.'],
+  ['<b>Menos costos y retrasos</b>', 'Corregir un error que no se detectó a tiempo es muy caro, sobre todo si viene de la especificación.'],
+  ['<b>Más calidad</b>', 'La calidad del software tiene que ver con cumplir sus requisitos: funcionalidad, facilidad de uso, confiabilidad, desempeño.'],
+  ['<b>Mejor comunicación</b> entre equipos', 'La especificación es un <b>consenso</b> entre clientes y desarrolladores.'],
+  ['<b>Menos rechazos</b> de los usuarios', 'El cliente revisa sus requisitos y participa durante todo el proyecto.']
+])}
+${ej('En la app del club, si nadie aclaró que las canchas se reservan «hasta 48 horas antes» y eso se descubre con la app ya instalada, hay que rehacer diseño, código y pruebas. Si se detectaba al escribir los requisitos, alcanzaba con corregir una línea del documento.')}
+${pensa('Si un error de requisitos cuesta más cuanto más tarde se descubre, ¿cuándo conviene revisarlos con más cuidado? ¿Qué beneficio de la IR lo justifica?', 'Al especificarlos, antes de diseñar y programar: ahí corregir es cambiar una línea; después obliga a rehacer diseño, código y pruebas. Es el beneficio «menos costos y retrasos».')}
+${extra(`<p><b>Otras definiciones de IR</b> que trae el material. Cada una subraya algo distinto:</p>
+${tabla(['Fuente', 'Qué subraya'], [
+  ['Zave', 'Rama de la ingeniería de software que establece los <b>objetivos, funciones y restricciones</b> de los sistemas, y cómo se relacionan, para lograr especificaciones precisas.'],
+  ['Boehm', 'Disciplina para desarrollar una especificación <b>completa, consistente y no ambigua</b>, base de acuerdos entre todas las partes.'],
+  ['Loucopoulos', 'Trabajo sistemático, con un proceso <b>iterativo y cooperativo</b> de análisis del problema, que documenta los resultados y prueba que el conocimiento obtenido sea exacto.'],
+  ['Leite', 'Proceso en el que se <b>intercambian puntos de vista</b> para recopilar y modelar lo que va a hacer el sistema. Su producto es un modelo del que sale el documento de requisitos.'],
+  ['Cátedra', 'Proceso de desarrollar una especificación de software: principios, métodos, técnicas y herramientas para <b>descubrir, documentar y mantener</b> requisitos de forma sistemática y repetible. Es la definición que usamos arriba.'],
+  ['Tesis LEL', 'Proceso de <b>recopilar, analizar y verificar</b> las necesidades del cliente, con la meta de entregar una especificación <b>correcta y completa</b>.'],
+  ['Sommerville', 'Proceso de <b>descubrir, analizar, documentar y verificar</b> los servicios y restricciones del sistema. Para él, los requisitos son las <b>descripciones de los servicios</b> que el sistema debe dar.']
+])}
+<p><b>Por qué cuesta:</b> entender el problema que hay detrás de los requisitos puede ser muy difícil, sobre todo cuando el sistema es nuevo.</p>`)}
 `,
       mem: [
-        'IEEE: requisito = necesidad del usuario · exigencia formal al sistema · su representación documentada.',
-        'IR (cátedra): descubrir, documentar y mantener requisitos de forma sistemática y repetible.',
-        'Boehm: especificación completa, consistente y no ambigua. Leite: intercambio de puntos de vista.',
-        'Seis beneficios: gestión estructurada, mejores estimaciones, menos costos, más calidad, mejor comunicación, menos rechazos.'
+        'Requisito (= requerimiento) = condición o capacidad que el sistema tiene que tener.',
+        'IEEE: necesidad del usuario · exigencia de un contrato o estándar · su versión escrita.',
+        'IR = descubrir + documentar + mantener requisitos, de forma sistemática y repetible.',
+        'Error de requisitos: cuanto más tarde se descubre, más caro.',
+        'Beneficios: orden · estimaciones · menos costos · calidad · comunicación · menos rechazos.'
       ],
       src: 'Apunte de cátedra · Clase de IR · Tesis LEL, cap. 2 · Sommerville, cap. 5',
       chk: [
@@ -71,11 +76,11 @@ ${pensa('Si un error de requisitos cuesta más cuanto más tarde se descubre, ¿
           w: 'La tercera acepción del IEEE es la representación en forma de documento de una condición o capacidad como las de las acepciones 1 (usuario) o 2 (contrato o estándar).',
           n: [null, 'Eso es la especificación del diseño del software, un nivel que menciona Sommerville.', 'Eso describe un requisito no funcional organizacional, no una acepción del IEEE.', 'Se parece a la primera acepción (necesidad del usuario), no a la tercera.'],
           src: 'Apunte de cátedra' },
-        { id: 'ir1-c2', t: 'vf', q: 'Para la cátedra, la IR solo se ocupa de descubrir los requisitos al comienzo del proyecto.',
+        { id: 'ir1-c2', t: 'vf', q: 'La IR solo se ocupa de descubrir los requisitos al comienzo del proyecto.',
           o: ['Falso: además de descubrirlos, hay que documentarlos y mantenerlos',
               'Verdadero: una vez descubiertos, los requisitos pasan al equipo de diseño',
               'Verdadero: documentar y mantener requisitos es tarea de la etapa de pruebas'],
-          w: 'La definición de la cátedra dice que la IR trata de descubrir, documentar y mantener los requisitos, de forma sistemática y repetible.',
+          w: 'La IR trata de descubrir, documentar y mantener los requisitos, de forma sistemática y repetible.',
           n: [null, 'La IR no termina al descubrir: el documento de requisitos se escribe y se mantiene.', 'La documentación y el mantenimiento de requisitos forman parte de la propia IR.'],
           src: 'Apunte de cátedra' },
         { id: 'ir1-c3', t: 's', q: '¿Qué beneficio de la IR se apoya en que corregir tarde un error de especificación es muy caro?',
@@ -94,52 +99,55 @@ ${pensa('Si un error de requisitos cuesta más cuanto más tarde se descubre, ¿
       id: 'ir2',
       t: 'Funcionales, no funcionales y del dominio',
       min: 7,
-      pp: 'Los funcionales dicen qué servicios da el sistema y cómo reacciona; los no funcionales lo restringen o fijan propiedades como fiabilidad o tiempo de respuesta; los del dominio salen del área de aplicación y pueden ser de cualquiera de los dos tipos.',
+      pp: 'Un requisito <b>funcional</b> es un servicio que el sistema tiene que dar: dice <b>qué hace</b>. Uno <b>no funcional</b> es una restricción o una propiedad del sistema entero (rapidez, fiabilidad, seguridad), y uno <b>del dominio</b> sale del rubro donde se usa el sistema y puede ser de cualquiera de los dos tipos.',
       obj: [
-        'Distinguir requisitos funcionales, no funcionales y del dominio en enunciados concretos',
-        'Detectar si a un conjunto de requisitos funcionales le falta completitud o consistencia',
-        'Explicar por qué un no funcional puede ser más crítico que un funcional aislado',
-        'Reconocer cuándo el apunte y Sommerville clasifican distinto un mismo requisito'
+        'Distinguir requisitos funcionales, no funcionales y del dominio en ejemplos.',
+        'Detectar si a un conjunto de funcionales le falta completitud o consistencia.',
+        'Explicar por qué un no funcional puede ser más crítico que un funcional.'
       ],
       html: `
-<p>La clasificación más preguntada separa los requisitos según <b>qué describen</b>. Sommerville distingue tres tipos.</p>
-<h3>Requisitos funcionales</h3>
-<p>Son declaraciones de los <b>servicios</b> que proveerá el sistema y de cómo <b>reaccionará</b> en situaciones particulares. Responden a la pregunta «¿qué tiene que hacer?».</p>
-<p>La especificación de los funcionales debería ser:</p>
-<ul>
-<li><b>Completa</b> (compleción o completitud): están definidos <b>todos</b> los servicios que pidió el usuario.</li>
-<li><b>Consistente</b>: los requisitos <b>no tienen definiciones contradictorias</b>.</li>
-</ul>
+${def('<p><b>Un requisito funcional es</b> la descripción de un <b>servicio</b> que da el sistema y de cómo <b>reacciona</b> en ciertas situaciones. Responde a «¿qué tiene que hacer el sistema?».</p>')}
+${ej('App de un gimnasio: «El socio podrá reservar un lugar en una clase», «El sistema avisará cuando la cuota esté por vencer» y «Si la clase está llena, el sistema ofrecerá anotarse en lista de espera».')}
+<p>El conjunto de requisitos funcionales tiene que ser:</p>
+${tabla(['Propiedad', 'Qué significa', 'Cómo falla'], [
+  ['<b>Completo</b> (completitud o compleción)', 'Están definidos <b>todos</b> los servicios que pidió el usuario.', 'Nadie escribió cómo se cancela una reserva.'],
+  ['<b>Consistente</b>', 'Los requisitos <b>no se contradicen</b> entre sí.', 'Uno dice que cancela solo el encargado y otro, que cancela cualquier empleado.']
+])}
 ${pensa('Un requisito dice que solo el encargado puede anular una venta y otro, que cualquier cajero puede hacerlo. ¿Falla la completitud o la consistencia?', 'La consistencia: hay dos definiciones que se contradicen. La completitud fallaría si faltara definir algún servicio que pidió el usuario.')}
-<p>El apunte de cátedra agrega que los funcionales suelen dividirse en <b>reglas de negocio</b> (declaraciones de alto nivel de lo que el sistema debe hacer) y <b>casos de uso</b> (descripciones más detalladas de cómo debe funcionar).</p>
 <h3>Requisitos no funcionales</h3>
-<p>Son <b>restricciones</b> de los servicios o funciones del sistema: restricciones de tiempo, sobre el proceso de desarrollo, estándares, etc. No hablan de una función puntual, sino de <b>propiedades emergentes</b> del sistema, como la <b>fiabilidad</b>, el <b>tiempo de respuesta</b> o la <b>capacidad de almacenamiento</b>.</p>
-${clave('Los no funcionales suelen ser <b>más críticos</b> que un funcional aislado: si falla uno de ellos, el sistema entero puede quedar <b>inutilizable</b>.')}
-${pensa('Dá un ejemplo de un sistema que hace todo lo que tiene que hacer pero igual resulta inútil por un requisito no funcional.', 'Por ejemplo, el sistema de cobro de un supermercado que registra bien cada venta pero tarda un minuto por producto: cumple los funcionales, pero el tiempo de respuesta lo vuelve inutilizable en la caja.')}
-<p>Además, no siempre se refieren al software que se construye: algunos <b>restringen el proceso</b> de desarrollo. Surgen de restricciones de presupuesto, de las políticas de la organización, de la necesidad de <b>interoperar</b> con otros sistemas o de factores externos como reglamentos de seguridad o políticas de privacidad. Su clasificación detallada está en la próxima lección.</p>
-<p>El apunte de cátedra los agrupa de otra manera, en tres categorías:</p>
-${tabla(['Categoría (apunte)', 'Qué fija'], [
-  ['Rendimiento', '<b>Tiempo de respuesta</b> (cuánto tarda en responder una solicitud) y <b>rendimiento</b> (cuántas solicitudes puede manejar). Críticos en sistemas interactivos.'],
-  ['Seguridad', 'Medidas para proteger los datos del acceso no autorizado: <b>autenticación, autorización y cifrado</b>; a veces el nivel de protección (confidencial, alto secreto).'],
-  ['Calidad', 'Nivel de calidad exigido, en general con cuatro medidas: <b>conformidad, usabilidad, confiabilidad y mantenibilidad</b>; puede indicar cómo medirla (densidad de defectos, satisfacción del cliente).']
+${def('<p><b>Un requisito no funcional es</b> una <b>restricción</b> sobre los servicios del sistema o una <b>propiedad del sistema entero</b>: rapidez, fiabilidad, espacio de almacenamiento, seguridad. No dice <em>qué</em> hace el sistema, sino <em>con qué condiciones</em> lo hace.</p>')}
+<p>Por eso se dice que tratan de <b>propiedades emergentes</b>: propiedades que tiene el sistema como un todo y no una función suelta (como la emergencia que viste en TGS). La fiabilidad o el tiempo de respuesta no están en una pantalla puntual: son de todo el sistema.</p>
+${ej('En la app del gimnasio: «La reserva se confirmará en menos de 3 segundos», «Los datos de los socios se guardarán cifrados» y «La app no se caerá más de una vez por mes».')}
+${clave('Los no funcionales suelen ser <b>más críticos</b> que un funcional aislado: si falta una función, el resto sigue sirviendo; si falla un no funcional, el sistema entero puede quedar <b>inutilizable</b>.')}
+${pensa('Dá un ejemplo de un sistema que hace todo lo que tiene que hacer pero igual resulta inútil por un requisito no funcional.', 'El cobro de un supermercado que registra bien cada venta pero tarda un minuto por producto: cumple los funcionales, pero el tiempo de respuesta lo vuelve inutilizable en la caja.')}
+<p>Algunos no funcionales ni siquiera hablan del software: <b>restringen el proceso</b> de desarrollo (por ejemplo, «se seguirá el estándar de proceso de la empresa»). Salen del presupuesto, de las políticas de la organización, de la necesidad de <b>operar junto con otros sistemas</b> (interoperar) o de leyes y reglamentos. La clasificación completa está en la lección siguiente.</p>
+<p>El apunte de cátedra los agrupa de forma más simple, en tres categorías:</p>
+${tabla(['Categoría (apunte)', 'Qué fija', 'Ejemplo'], [
+  ['<b>Rendimiento</b>', '<b>Tiempo de respuesta</b> (cuánto tarda en responder) y <b>rendimiento</b> (cuántas solicitudes puede atender).', 'Atenderá 200 reservas por minuto.'],
+  ['<b>Seguridad</b>', 'Proteger los datos del acceso no autorizado: <b>autenticación, autorización y cifrado</b>.', 'Solo el socio, con su clave, verá sus pagos.'],
+  ['<b>Calidad</b>', 'El nivel de calidad exigido, con cuatro medidas: <b>conformidad, usabilidad, confiabilidad y mantenibilidad</b>.', 'Un socio nuevo podrá reservar sin ayuda.']
 ])}
 <h3>Requisitos del dominio</h3>
-<p>Provienen del <b>dominio de aplicación</b> del sistema y reflejan sus características, más que las necesidades puntuales de un usuario. Pueden ser <b>funcionales o no funcionales</b>.</p>
-${ej('Sommerville usa un sistema de biblioteca: <ul><li>Deberá existir una interfaz de usuario estándar para todas las bases de datos, basada en el estándar <b>Z39.50</b>.</li><li>Por las restricciones de <b>derechos de autor</b>, algunos documentos deberán borrarse apenas lleguen; según el usuario, se imprimen localmente o se mandan a la impresora de red.</li></ul>')}
+${def('<p><b>Un requisito del dominio es</b> uno que sale del <b>área de aplicación</b> del sistema (el rubro: bibliotecas, bancos, salud), no de lo que pide un usuario puntual. Puede ser <b>funcional o no funcional</b>.</p>')}
+${ej('Sistema para bibliotecas: «Habrá una interfaz de usuario estándar para todas las bases de datos, basada en el estándar <b>Z39.50</b>» (restringe la interfaz). «Por <b>derechos de autor</b>, ciertos documentos se borrarán apenas lleguen; según el usuario, se imprimirán en el lugar o en la impresora de red» (funcional: es un servicio).')}
+${pensa('Si un requisito del dominio puede ser funcional o no funcional, ¿es realmente un «tercer tipo»? ¿Qué indica entonces?', '«Del dominio» indica <b>de dónde sale</b> el requisito (el área de aplicación), no qué describe. Borrar ciertos documentos apenas llegan es un servicio; respetar el estándar Z39.50 restringe la interfaz.')}
+<h3>Los tres, lado a lado</h3>
 ${tabla(['Tipo', 'Pregunta que responde', 'Ejemplo'], [
   ['Funcional', '¿Qué servicio da y cómo reacciona?', 'El sistema permitirá registrar un préstamo.'],
   ['No funcional', '¿Con qué restricción o propiedad?', 'La consulta responderá en menos de 2 segundos.'],
-  ['Del dominio', '¿Qué impone el área de aplicación?', 'La interfaz respetará el estándar Z39.50.']
+  ['Del dominio', '¿Qué impone el rubro?', 'La interfaz respetará el estándar Z39.50.']
 ])}
-${pensa('Si un requisito del dominio puede ser funcional o no funcional, ¿es realmente un «tercer tipo»? ¿Qué indica entonces?', '«Del dominio» indica de dónde sale el requisito (el área de aplicación), no qué describe. Borrar ciertos documentos apenas llegan es un servicio; respetar el estándar Z39.50 restringe la interfaz.')}
-${ojo('La distinción entre tipos <b>no es tan clara</b> como sugieren las definiciones (lo dice Sommerville). Además, el apunte de cátedra pone en su lista de funcionales cosas como plataformas, colores y fuentes o <b>plazos de finalización</b>; con la clasificación de Sommerville, un plazo de entrega sería un no funcional <b>organizacional</b>. En un examen, aclará con qué criterio clasificás.')}
+${ojo('La frontera entre tipos <b>no siempre es clara</b>. El apunte de cátedra pone entre los funcionales cosas como plataformas, colores y fuentes o <b>plazos de finalización</b>; con la clasificación de Sommerville (lección 3), un plazo de entrega es un no funcional <b>organizacional</b>. En un examen, aclará con qué criterio clasificás.')}
+${extra(`<p><b>Funcionales según el apunte:</b> se suelen dividir en <b>reglas de negocio</b> (declaraciones de alto nivel de lo que el sistema debe hacer) y <b>casos de uso</b> (descripciones más detalladas de cómo debe funcionar el sistema).</p>
+<p><b>Más detalle de las categorías del apunte:</b> los de rendimiento son críticos en sistemas interactivos; los de seguridad a veces fijan un nivel de protección (confidencial, alto secreto); los de calidad pueden indicar cómo medirla (densidad de defectos, satisfacción del cliente).</p>
+<p><b>Sommerville</b> da como ejemplos de no funcionales las restricciones de tiempo, las del proceso de desarrollo y los estándares. Dice que los del dominio reflejan las características del dominio más que las necesidades de un usuario, y advierte que la distinción entre tipos no es tan clara como sugieren las definiciones.</p>`)}
 `,
       mem: [
-        'Funcional: qué servicios da el sistema y cómo reacciona.',
-        'Funcionales completos (está todo lo pedido) y consistentes (sin contradicciones).',
-        'No funcional: restricción o propiedad emergente (fiabilidad, tiempo de respuesta, almacenamiento); suele ser más crítico.',
-        'Apunte: no funcionales de rendimiento, seguridad y calidad.',
-        'Del dominio: sale del área de aplicación; puede ser funcional o no funcional (biblioteca: Z39.50).'
+        'Funcional = qué servicio da el sistema y cómo reacciona.',
+        'Funcionales: completos (está todo lo pedido) y consistentes (nada se contradice).',
+        'No funcional = restricción o propiedad del sistema entero (emergente). Si falla, puede inutilizar todo.',
+        'Apunte: no funcionales de rendimiento · seguridad · calidad.',
+        'Del dominio = sale del rubro; puede ser funcional o no funcional (biblioteca: Z39.50).'
       ],
       src: 'Sommerville, cap. 5 · Apunte de cátedra',
       chk: [
@@ -173,51 +181,53 @@ ${ojo('La distinción entre tipos <b>no es tan clara</b> como sugieren las defin
       id: 'ir3',
       t: 'Clasificación de los no funcionales y cómo medirlos',
       min: 7,
-      pp: 'Sommerville divide los no funcionales en requisitos del producto, organizacionales y externos. Para que sirvan tienen que ser verificables: una meta como «fácil de usar» se convierte en requisito cuando se le pone una medida.',
+      pp: 'Los no funcionales se dividen en tres grupos según <b>quién los impone</b> (es la clasificación de Sommerville): <b>del producto</b>, <b>organizacionales</b> y <b>externos</b>. Además, un no funcional sirve solo si es <b>verificable</b>, es decir, si tiene una medida que se puede comprobar.',
       obj: [
-        'Clasificar un no funcional como del producto, organizacional o externo según quién lo impone',
-        'Transformar una meta vaga en un requisito no funcional verificable usando una métrica',
-        'Explicar por qué la seguridad aparece en lugares distintos según la fuente'
+        'Clasificar un no funcional como del producto, organizacional o externo.',
+        'Convertir una meta vaga en un requisito verificable con una métrica.'
       ],
       html: `
-<p>Sommerville clasifica los requisitos no funcionales según <b>de dónde vienen</b>. Es la clasificación típica de las preguntas «¿qué tipo de requisito es…?».</p>
-${tabla(['Categoría', 'De dónde salen', 'Subtipos', 'Ejemplo de Sommerville'], [
-  ['<b>Del producto</b>', 'Especifican el <b>comportamiento del producto</b>.', '<b>Eficiencia</b> (desempeño y espacio), <b>fiabilidad</b>, <b>portabilidad</b>, <b>usabilidad</b>.', 'La comunicación entre el entorno APSE y el usuario se podrá expresar con el conjunto de caracteres de Ada.'],
-  ['<b>Organizacionales</b>', 'Derivan de las <b>políticas y procedimientos</b> de la organización del cliente y de la del desarrollador.', '<b>Entrega</b>, <b>implementación</b>, <b>estándares</b>.', 'El proceso de desarrollo y los documentos a entregar deben apegarse al proceso y a los productos definidos (un estándar).'],
-  ['<b>Externos</b>', 'Factores <b>externos</b> al sistema y a su proceso de desarrollo.', '<b>Interoperabilidad</b>, <b>éticos</b>, <b>legislativos</b> (privacidad, seguridad).', 'El sistema no revelará a sus operadores información personal de los clientes, salvo su nombre y número de referencia.']
+${def('<p>Los requisitos no funcionales se clasifican según <b>quién los impone</b>: el comportamiento del <b>producto</b>, las políticas de la <b>organización</b> o factores <b>externos</b>. Es la clasificación de <b>Sommerville</b>, la que se usa en las preguntas «¿qué tipo de requisito es…?».</p>', 'La clasificación')}
+${tabla(['Grupo', 'Qué es', 'Subtipos', 'Ejemplo'], [
+  ['<b>Del producto</b>', 'Fijan cómo se tiene que <b>comportar el producto</b>.', '<b>Eficiencia</b>: desempeño (rapidez) y espacio (memoria) · <b>fiabilidad</b>: cuántas fallas se aceptan · <b>portabilidad</b>: correr en distintas plataformas · <b>usabilidad</b>: facilidad de uso.', '«Funcionará con 2 GB de memoria.»'],
+  ['<b>Organizacionales</b>', 'Salen de las <b>políticas y procedimientos</b> de la empresa cliente o de la desarrolladora.', '<b>Entrega</b>: plazos y qué se entrega · <b>implementación</b>: lenguaje y herramientas · <b>estándares</b>: el proceso de desarrollo a seguir.', '«Por política de la empresa, se usarán solo herramientas de licencia libre.»'],
+  ['<b>Externos</b>', 'Vienen de <b>afuera</b> del sistema y de su proceso de desarrollo.', '<b>Interoperabilidad</b>: operar junto con otros sistemas · <b>éticos</b> · <b>legislativos</b>: privacidad, seguridad.', '«Cumplirá la ley de protección de datos personales.»']
 ])}
-<p>Dentro de los del producto, los de <b>desempeño</b> fijan la rapidez de ejecución y cuánta memoria se necesita, y los de <b>fiabilidad</b> fijan la tasa de fallas aceptable.</p>
-${parcial('Para clasificar un no funcional preguntate <b>quién lo impone</b>: <ul><li>si describe cómo se tiene que comportar el producto (rapidez, memoria, fallas, plataformas, facilidad de uso) → <b>del producto</b>;</li><li>si sale de una política o procedimiento de la empresa cliente o desarrolladora (fecha de entrega, lenguaje o herramienta a usar, estándar de proceso) → <b>organizacional</b>;</li><li>si viene de afuera (una ley, la ética, otro sistema con el que hay que operar) → <b>externo</b>.</li></ul>')}
-${pensa('«Se programará en el lenguaje que usa el área de sistemas del cliente» y «Correrá en Windows y en Linux». Los dos hablan de tecnología: ¿por qué no van en la misma categoría?', 'El primero sale de una política de la organización sobre cómo construirlo (organizacional, de implementación); el segundo fija cómo se comporta el producto respecto de las plataformas (del producto, de portabilidad). Decide quién lo impone, no el tema.')}
+${parcial('Para clasificar un no funcional, preguntate <b>quién lo impone</b>: <ul><li>¿describe cómo se comporta el producto (rapidez, memoria, fallas, plataformas, facilidad de uso)? → <b>del producto</b>;</li><li>¿sale de una política de la empresa cliente o desarrolladora (fecha de entrega, lenguaje o herramienta, estándar de proceso)? → <b>organizacional</b>;</li><li>¿viene de afuera (una ley, la ética, otro sistema con el que hay que operar)? → <b>externo</b>.</li></ul>')}
+${pensa('«Se programará en el lenguaje que usa el área de sistemas del cliente» y «Correrá en Windows y en Linux». Los dos hablan de tecnología: ¿por qué no van en el mismo grupo?', 'El primero sale de una política de la organización sobre cómo construirlo (organizacional, de implementación). El segundo fija cómo se comporta el producto en distintas plataformas (del producto, de portabilidad). Decide quién lo impone, no el tema.')}
+${ojo('La <b>seguridad</b> cambia de lugar según la fuente: Sommerville la pone entre los <b>externos legislativos</b> (junto con la privacidad); el apunte de cátedra la trata como una <b>categoría propia</b> (autenticación, autorización, cifrado); la ERS del IEEE 830 la pone en <b>3.5 Atributos del sistema</b>. Fijate qué fuente pide la pregunta.')}
 <h3>Meta no es lo mismo que requisito verificable</h3>
-<p>Un no funcional sirve si se puede <b>comprobar</b>. Sommerville compara dos redacciones:</p>
-${tabla(['Meta del sistema', 'Requisito no funcional verificable'], [
-  ['Deberá ser fácil para los controladores especializados usar el sistema, y estará organizado para minimizar los errores del usuario.', 'Después de una capacitación de <b>dos horas</b>, los controladores podrán usar todas las funciones del sistema. Después de esa capacitación, los usuarios experimentados no cometerán más de <b>dos errores por día</b>.']
+${def('<p><b>Una meta es</b> una intención general del cliente («que sea fácil de usar»). <b>Un requisito verificable es</b> uno que tiene una <b>medida</b> que se puede comprobar con una prueba.</p>')}
+${tabla(['Meta (así no sirve)', 'Requisito verificable'], [
+  ['«El sistema tiene que ser rápido.»', '«Responderá cada consulta en menos de 2 segundos.»'],
+  ['«Será fácil de usar para los controladores y minimizará sus errores.»', '«Después de una capacitación de <b>dos horas</b>, los controladores podrán usar todas las funciones y no cometerán más de <b>dos errores por día</b>.» (ejemplo de Sommerville)']
 ])}
-<p>La meta expresa una intención; el requisito verificable pone <b>números que se pueden medir</b>. Para eso hay métricas por propiedad:</p>
+<p>Para poner esas medidas hay <b>métricas</b> para cada propiedad:</p>
 ${tabla(['Propiedad', 'Cómo se mide'], [
   ['Rapidez', 'Transacciones procesadas por segundo · tiempo de respuesta al usuario y a eventos · tiempo de actualización de la pantalla.'],
-  ['Tamaño', 'KB.'],
+  ['Tamaño', 'Kilobytes (KB).'],
   ['Fiabilidad', 'Tiempo promedio entre fallas · probabilidad de no disponibilidad · tasa de ocurrencia de fallas · disponibilidad.'],
-  ['Robustez', 'Tiempo de reinicio después de una falla · porcentaje de eventos que provocan fallas · probabilidad de corrupción de datos después de una falla.'],
-  ['Portabilidad', 'Porcentaje de declaraciones dependientes del sistema objetivo · número de sistemas objetivo.']
+  ['Robustez', 'Tiempo de reinicio después de una falla · porcentaje de eventos que provocan fallas · probabilidad de corrupción (daño) de los datos después de una falla.'],
+  ['Portabilidad', 'Porcentaje de declaraciones (instrucciones del código) que dependen del sistema objetivo · número de sistemas objetivo.']
 ])}
-${pensa('Reescribí la meta «el sistema tiene que ser rápido» como requisito verificable usando una métrica de la tabla.', 'Por ejemplo: «El sistema responderá cada consulta en menos de 2 segundos» (tiempo de respuesta) o «procesará al menos 30 transacciones por segundo». Lo que importa es que tenga un valor que se pueda medir en una prueba.')}
+${pensa('Reescribí la meta «el sistema casi no tiene que fallar» como requisito verificable, usando una métrica de la tabla.', 'Por ejemplo: «El tiempo promedio entre fallas será de al menos 30 días» (fiabilidad). Lo que importa es que tenga un valor que se pueda medir en una prueba.')}
 <h3>Lo que pasa en la práctica</h3>
 <ul>
-<li>A los clientes <b>les cuesta traducir sus metas</b> en requisitos cuantitativos.</li>
-<li>Los no funcionales a menudo <b>entran en conflicto</b> e interactúan con los funcionales.</li>
-<li>En el documento se diferencian de los funcionales (aunque se pueden escribir juntos para ver su relación); los que se refieren a <b>propiedades emergentes</b> conviene <b>resaltarlos</b>.</li>
+<li>A los clientes <b>les cuesta traducir sus metas</b> en números.</li>
+<li>Los no funcionales a menudo <b>chocan entre sí</b> y se mezclan con los funcionales.</li>
 </ul>
 ${pensa('Si a los clientes les cuesta traducir sus metas en números, ¿quién hace ese trabajo y cómo?', 'El analista, junto con el cliente: parte de la meta, elige una métrica que la represente y propone valores concretos para que el cliente los acepte o los ajuste.')}
-${ojo('«Seguridad» aparece en lugares distintos según la fuente: en Sommerville está entre los <b>externos legislativos</b> (junto con privacidad); en el apunte de cátedra es una <b>categoría propia</b> de no funcional (autenticación, autorización, cifrado); en la ERS IEEE 830 va en <b>3.5 Atributos del sistema</b> (y las «consideraciones acerca de la seguridad» aparecen también entre las restricciones de 2.4). Fijate qué fuente pide la pregunta.')}
+${extra(`<p><b>Ejemplos originales de Sommerville:</b> del producto, «la comunicación entre el entorno APSE y el usuario se podrá expresar con el conjunto de caracteres de Ada»; organizacional, «el proceso de desarrollo y los documentos a entregar deberán apegarse al proceso y a los productos definidos» (un estándar); externo, «el sistema no revelará a sus operadores información personal de los clientes, salvo su nombre y número de referencia» (privacidad).</p>
+<p><b>Dentro de los del producto</b>, los de desempeño fijan la rapidez de ejecución y cuánta memoria se necesita, y los de fiabilidad fijan la tasa de fallas aceptable.</p>
+<p><b>En el documento</b>, los no funcionales se escriben separados de los funcionales (aunque se pueden poner juntos para ver cómo se relacionan). Los que tratan de propiedades emergentes conviene <b>resaltarlos</b>.</p>
+<p><b>Seguridad en el IEEE 830:</b> además de 3.5, las «consideraciones acerca de la seguridad» aparecen entre las restricciones de 2.4.</p>`)}
 `,
       mem: [
-        'Producto: eficiencia (desempeño, espacio), fiabilidad, portabilidad, usabilidad.',
-        'Organizacionales: entrega, implementación, estándares.',
-        'Externos: interoperabilidad, éticos, legislativos (privacidad, seguridad).',
-        'Meta → requisito verificable: 2 h de capacitación y no más de 2 errores por día.',
-        'Fiabilidad se mide con tiempo promedio entre fallas y disponibilidad; robustez, con tiempo de reinicio.'
+        'Del producto = cómo se comporta: eficiencia (desempeño + espacio), fiabilidad, portabilidad, usabilidad.',
+        'Organizacionales = políticas de la empresa: entrega, implementación, estándares.',
+        'Externos = vienen de afuera: interoperabilidad, éticos, legislativos (privacidad, seguridad).',
+        'Meta + medida = requisito verificable (2 h de capacitación → máx. 2 errores por día).',
+        'Fiabilidad → tiempo promedio entre fallas, disponibilidad. Robustez → tiempo de reinicio.'
       ],
       src: 'Sommerville, cap. 5',
       chk: [
@@ -251,46 +261,54 @@ ${ojo('«Seguridad» aparece en lugares distintos según la fuente: en Sommervil
       id: 'ir4',
       t: 'Requisitos del usuario y del sistema',
       min: 6,
-      pp: 'Los requisitos del usuario se escriben en lenguaje natural para gente sin formación técnica; los del sistema son su versión detallada y precisa, que funciona como contrato y como punto de partida del diseño.',
+      pp: 'Los <b>requisitos del usuario</b> son la versión simple, en lenguaje natural, de lo que tiene que hacer el sistema, para que la entienda alguien sin formación técnica. Los <b>requisitos del sistema</b> son la versión detallada y precisa de esos mismos servicios: sirven de <b>contrato</b> y de punto de partida para diseñar.',
       obj: [
-        'Diferenciar requisitos del usuario, del sistema y especificación del diseño por su detalle y sus lectores',
-        'Aplicar las pautas de Sommerville para mejorar la redacción de un requisito del usuario',
-        'Explicar por qué, para licitar, conviene definir las necesidades de forma abstracta'
+        'Diferenciar requisitos del usuario, del sistema y especificación del diseño.',
+        'Detectar problemas de redacción (ambigüedad, conjunción) y corregirlos.',
+        'Explicar por qué para licitar conviene escribir las necesidades en forma general.'
       ],
       html: `
-<p>Además del tipo, un requisito se escribe a distinto <b>nivel de detalle</b> según quién lo va a leer. Sommerville dice que muchos problemas de la IR vienen de <b>no separar bien esos niveles</b>.</p>
-${tabla(['Nivel', 'Qué es', 'Quién lo lee (Sommerville)'], [
-  ['<b>Requisitos del usuario</b>', 'Declaraciones en <b>lenguaje natural</b> y diagramas de los servicios esperados y de las restricciones bajo las que opera el sistema. Son abstractos, de alto nivel.', 'Administradores clientes, usuarios finales, ingenieros clientes, administradores contratistas, arquitectos del sistema.'],
-  ['<b>Requisitos del sistema</b>', 'Establecen <b>con detalle</b> los servicios y restricciones. A veces se los llama <b>especificación funcional</b>; deben ser precisos y sirven como <b>contrato</b> entre comprador y desarrollador.', 'Usuarios finales, ingenieros clientes, arquitectos del sistema, desarrolladores del software.'],
-  ['<b>Especificación del diseño</b>', 'Descripción abstracta del <b>diseño</b> del software, base para un diseño e implementación detallados.', 'Ingenieros clientes (quizás), arquitectos del sistema, desarrolladores del software.']
+${def('<p>Un mismo requisito se escribe con distinto <b>nivel de detalle</b> según quién lo va a leer:</p><ul><li><b>Un requisito del usuario es</b> una declaración <b>general (abstracta, de alto nivel)</b>, en lenguaje natural y con diagramas simples, de un servicio o una restricción. Sin detalles técnicos.</li><li><b>Un requisito del sistema es</b> la versión <b>detallada y precisa</b> del anterior. Sirve de <b>contrato</b> entre quien compra el sistema y quien lo desarrolla.</li></ul>')}
+${ej('Biblioteca. <b>Del usuario</b>: «El sistema permitirá registrar préstamos de libros». <b>Del sistema</b>: «1.1 El bibliotecario ingresará el número de socio y el código del ejemplar. 1.2 El sistema rechazará el préstamo si el socio tiene préstamos vencidos. 1.3 El préstamo vencerá a los 14 días».')}
+<p>Hay un tercer nivel, que ya es el comienzo del diseño: la <b>especificación del diseño</b>, una descripción abstracta de cómo se va a construir el software, base para el diseño y la implementación detallados.</p>
+${tabla(['Nivel', 'Cómo se escribe', 'Para qué sirve', 'Quién lo lee'], [
+  ['<b>Del usuario</b>', 'Lenguaje natural, tablas y diagramas simples. Sin diseño.', 'Que el cliente entienda y acuerde qué se va a hacer.', 'Administradores del cliente y del contratista, usuarios finales (y también ingenieros clientes y arquitectos).'],
+  ['<b>Del sistema</b>', 'Detallado, preciso y numerado.', 'Contrato entre comprador y desarrollador; punto de partida del diseño.', 'Usuarios finales, ingenieros clientes, arquitectos y desarrolladores.'],
+  ['<b>Especificación del diseño</b>', 'Descripción abstracta del diseño.', 'Base para el diseño y la implementación detallados.', 'Arquitectos y desarrolladores (quizás ingenieros clientes).']
 ])}
-${clave('Los <b>administradores</b> (del cliente y del contratista) leen los requisitos del usuario, pero no los del sistema. Los <b>desarrolladores</b> leen los del sistema y la especificación del diseño, pero no los del usuario.')}
+${clave('Los <b>administradores</b> (del cliente y del contratista) leen los requisitos del usuario, pero <b>no</b> los del sistema. Los <b>desarrolladores</b> leen los del sistema y la especificación del diseño, pero <b>no</b> los del usuario.')}
 ${pensa('¿Por qué tiene sentido que los administradores del cliente no lean los requisitos del sistema?', 'Porque son detallados y técnicos. A un administrador le interesa qué servicios va a dar el sistema y con qué restricciones, y eso ya lo dicen los requisitos del usuario en lenguaje natural.')}
-<h3>Requisitos del usuario</h3>
-<p>Describen funcionales y no funcionales de forma que los entienda alguien <b>sin conocimiento técnico detallado</b>: lenguaje natural, tablas, formularios y diagramas simples, <b>sin detalles de diseño</b> ni notaciones formales (así lo pide también el apunte de cátedra).</p>
-<p>Escribirlos en lenguaje natural trae problemas: <b>ambigüedad</b> y <b>conjunción de requerimientos</b> (varios requisitos mezclados en uno). Y si incluyen <b>demasiada información</b>, restringen la libertad del desarrollador para dar soluciones innovadoras y se vuelven difíciles de entender.</p>
-<p>Pautas de Sommerville para minimizar malentendidos:</p>
+${ojo('Muchos problemas de la IR vienen de <b>no separar bien</b> estos niveles.')}
+<h3>Cómo escribir los requisitos del usuario</h3>
+<p>Se escriben para alguien <b>sin conocimiento técnico</b>: lenguaje natural, tablas, formularios y diagramas simples, <b>sin detalles de diseño</b> ni notaciones formales. El lenguaje natural trae tres problemas:</p>
+${tabla(['Problema', 'Qué es', 'Ejemplo'], [
+  ['<b>Ambigüedad</b>', 'Una frase admite varias lecturas.', '«El sistema avisará a tiempo.» ¿Cuándo es a tiempo?'],
+  ['<b>Conjunción de requerimientos</b>', 'Varios requisitos mezclados en una sola frase.', '«Registrará el pedido, avisará al depósito y emitirá la factura.»'],
+  ['<b>Demasiada información</b>', 'Detalles que sobran: cuesta entenderlo y le quita al desarrollador libertad para proponer soluciones nuevas.', 'Indicar en qué tabla de la base de datos se guarda cada dato.']
+])}
+<p>Cuatro pautas para evitar malentendidos:</p>
 <ol>
-<li>Inventar un <b>formato estándar</b> y que todos los requisitos lo respeten (reduce omisiones y facilita verificarlos).</li>
-<li>Usar el lenguaje de forma <b>consistente</b>, distinguiendo los requisitos obligatorios de los deseables.</li>
+<li>Usar un <b>formato estándar</b> para todos los requisitos (reduce olvidos y facilita revisarlos).</li>
+<li>Usar el lenguaje de forma <b>consistente</b>: distinguir siempre lo obligatorio de lo deseable.</li>
 <li><b>Resaltar</b> (negrita o cursiva) las partes clave.</li>
-<li><b>Evitar la jerga técnica</b> de computación, aunque los términos propios del dominio sean inevitables.</li>
+<li><b>Evitar la jerga</b> informática (los términos propios del rubro son inevitables).</li>
 </ol>
-${pensa('«El sistema deberá registrar el pedido, avisar al depósito y emitir la factura». ¿Qué problema del lenguaje natural ves y cómo lo corregirías?', 'Es una conjunción de requerimientos: tres requisitos en una sola oración. Conviene separarlos en tres, cada uno con su número, para poder verificarlos y modificarlos por separado.')}
-${ej('Requisito del usuario (editor de diagramas): «El editor deberá proporcionar un recurso para agregar a su diseño nodos de un tipo específico», con la secuencia de pasos del usuario y un <em>fundamento</em>: el usuario es quien mejor decide dónde ubicar un nodo.')}
-<h3>Requisitos del sistema</h3>
-<p>Son descripciones <b>más detalladas</b> de los del usuario: el apunte los llama su <b>versión ampliada</b>. Deben ser una especificación <b>completa y consistente</b> y son el <b>punto de partida</b> de los ingenieros para diseñar.</p>
-${ej('Requisitos del sistema (numerados): «1.1 Al usuario se le proveerán recursos para definir el tipo de archivos externos. 1.2 Cada tipo de archivo externo tendrá una herramienta asociada… 1.3 Cada tipo se representará con un ícono específico en la pantalla».')}
-<p>Dificultades: cuesta <b>excluir información de diseño</b> (la arquitectura inicial, la interacción con otros subsistemas) y el lenguaje natural sigue trayendo ambigüedad. Por eso se usan notaciones alternativas (lección 7).</p>
+${pensa('«El sistema deberá registrar el pedido, avisar al depósito y emitir la factura». ¿Qué problema ves y cómo lo corregirías?', 'Es una conjunción de requerimientos: tres requisitos en una sola frase. Conviene separarlos en tres, cada uno con su número, para poder verificarlos y cambiarlos por separado.')}
+<h3>Cómo son los requisitos del sistema</h3>
+<p>Son la <b>versión ampliada</b> de los del usuario: describen con detalle los mismos servicios. Tienen que ser <b>completos y consistentes</b>, porque son el <b>punto de partida</b> de los ingenieros para diseñar. Dos dificultades: cuesta <b>no meter diseño</b> (cómo se arma por dentro, cómo se conecta con otros subsistemas) y el lenguaje natural sigue siendo ambiguo. Por eso a veces se usan otras notaciones (lección 7).</p>
 <h3>Dos documentos y un contrato</h3>
-<p>Si una empresa quiere contratar un desarrollo, primero define sus necesidades de forma <b>abstracta</b>, para que <b>varios contratistas puedan licitar</b> ofreciendo formas distintas de resolverlas. Una vez adjudicado, el contratista redacta una definición <b>detallada</b> para que el cliente entienda y valide lo que hará el software. Sommerville llama a ambos «documento de requerimientos para el sistema».</p>
-${pensa('¿Qué pasaría si la empresa licitara directamente con requisitos del sistema muy detallados?', 'Les quitaría a los contratistas la libertad de proponer soluciones distintas: todos tendrían que ofertar lo mismo. Por eso primero se definen las necesidades en forma abstracta y el detalle se redacta después de adjudicar.')}
+<p>Si una empresa quiere contratar un desarrollo, primero escribe sus necesidades de forma <b>general (abstracta)</b>, para que <b>varios contratistas puedan licitar</b> con soluciones distintas. Cuando elige uno, ese contratista escribe la versión <b>detallada</b> para que el cliente entienda y valide qué va a hacer el software.</p>
+${pensa('¿Qué pasaría si la empresa licitara directamente con requisitos del sistema muy detallados?', 'Les quitaría a los contratistas la libertad de proponer soluciones distintas: todos tendrían que ofrecer lo mismo. Por eso primero se definen las necesidades en forma general y el detalle se escribe después de elegir al contratista.')}
+${extra(`<p><b>Lectores completos según Sommerville.</b> Requisitos del usuario: administradores clientes, usuarios finales, ingenieros clientes, administradores contratistas, arquitectos del sistema. Requisitos del sistema: usuarios finales, ingenieros clientes, arquitectos del sistema, desarrolladores del software. Especificación del diseño: ingenieros clientes (quizás), arquitectos del sistema, desarrolladores del software.</p>
+<p><b>Otros nombres:</b> a los requisitos del sistema a veces se los llama <b>especificación funcional</b>. Sommerville llama a los dos documentos (el general y el detallado) «documento de requerimientos para el sistema». El apunte de cátedra llama a los del sistema la «versión ampliada» de los del usuario.</p>
+<p><b>Ejemplos de Sommerville</b> (un editor de diagramas). Requisito del usuario: «El editor deberá proporcionar un recurso para agregar a su diseño nodos de un tipo específico», con la secuencia de pasos del usuario y un <em>fundamento</em> (el usuario es quien mejor decide dónde ubicar un nodo). Requisitos del sistema, numerados: «1.1 Al usuario se le proveerán recursos para definir el tipo de archivos externos. 1.2 Cada tipo de archivo externo tendrá una herramienta asociada que será aplicada al archivo. 1.3 Cada tipo se representará con un ícono específico en la pantalla».</p>`)}
 `,
       mem: [
-        'Usuario: lenguaje natural y diagramas simples, sin diseño. Sistema: detallado, preciso, contrato.',
-        'Especificación del diseño: descripción abstracta del diseño, base para implementar.',
-        'Administradores leen solo los del usuario; desarrolladores, los del sistema y el diseño.',
-        'Pautas: formato estándar, lenguaje consistente, resaltar, evitar jerga técnica.'
+        'Del usuario = general (abstracto), lenguaje natural, sin diseño, para no técnicos.',
+        'Del sistema = versión detallada y precisa → contrato + punto de partida del diseño.',
+        'Especificación del diseño = descripción abstracta del diseño → base para implementar.',
+        'Administradores: solo los del usuario. Desarrolladores: los del sistema y el diseño.',
+        'Pautas: formato estándar · lenguaje consistente · resaltar · sin jerga técnica.'
       ],
       src: 'Sommerville, cap. 5 · Apunte de cátedra',
       chk: [
@@ -323,69 +341,57 @@ ${pensa('¿Qué pasaría si la empresa licitara directamente con requisitos del 
     {
       id: 'ir5',
       t: 'El proceso de IR: actividades',
-      min: 7,
-      pp: 'La cátedra ordena la IR en cuatro actividades: extracción, análisis, especificación y validación. Pressman, Loucopoulos y el método CORE proponen otras secuencias; todas buscan pasar de ideas vagas a una especificación acordada.',
+      min: 6,
+      pp: 'El proceso de IR son cuatro actividades que se repiten en ciclos: <b>extracción</b> (descubrir los requisitos), <b>análisis</b> (estudiarlos y discutirlos), <b>especificación</b> (escribirlos) y <b>validación</b> (comprobar con el equipo y con el cliente que estén bien).',
       obj: [
-        'Describir qué se hace en cada una de las cuatro actividades de la IR según la cátedra',
-        'Distinguir el análisis de la especificación aunque en la práctica se hagan juntos',
-        'Comparar el lugar de la validación en la cátedra y en Loucopoulos',
-        'Explicar con ejemplos los factores que hacen difícil especificar requisitos'
+        'Ordenar y explicar las cuatro actividades de la IR.',
+        'Distinguir el análisis de la especificación.',
+        'Explicar por qué cuesta especificar requisitos.'
       ],
       html: `
-<p>Especificar requisitos es difícil porque hay que traducir <b>ideas vagas</b> en un conjunto concreto de funciones y restricciones, hablando con muchas personas que se expresan distinto y tienen necesidades propias. Para ordenar ese trabajo, cada autor propone un proceso.</p>
-<h3>Las cuatro actividades de la cátedra</h3>
-${tabla(['Actividad', 'Qué se hace'], [
-  ['1. <b>Extracción</b> (elicitación)', 'Es el <b>comienzo de cada ciclo</b>: las actividades para <b>descubrir</b> los requisitos del sistema.'],
-  ['2. <b>Análisis</b>', 'Sobre un <b>bosquejo inicial</b> del documento: leer los requisitos, conceptualizarlos, investigarlos, intercambiar ideas con el equipo, <b>resaltar problemas</b>, buscar alternativas y fijar reuniones con el cliente para discutirlos.'],
-  ['3. <b>Especificación</b>', '<b>Documentar</b> lo acordado con el cliente con el nivel de detalle adecuado; es el «<b>pasar en limpio</b>» del análisis con técnicas o estándares como <b>UML</b>. En la práctica se hace junto con el análisis.'],
-  ['4. <b>Validación</b>', 'Etapa final: verificar que los requisitos del documento describan de forma al menos aceptable el sistema, es decir, que sean <b>consistentes y completos</b>.']
+${def('<p><b>El proceso de IR es</b> el camino que lleva de las <b>ideas vagas</b> del cliente a un documento de requisitos <b>acordado</b>. La cátedra lo ordena en cuatro actividades: <b>extracción → análisis → especificación → validación</b>.</p>')}
+${ojo('<b>Extracción</b>, <b>elicitación</b> y <b>captura</b> de requisitos son lo mismo: la actividad de descubrirlos. El material usa las tres palabras.')}
+${tabla(['Actividad', 'Qué se hace', 'En la app del club'], [
+  ['1. <b>Extracción</b>', '<b>Descubrir</b> los requisitos con clientes y usuarios. Es el <b>comienzo de cada ciclo</b>.', 'Entrevistar al tesorero y a varios socios.'],
+  ['2. <b>Análisis</b>', 'Sobre un <b>bosquejo</b> del documento: leer e investigar los requisitos, intercambiar ideas en el equipo, <b>resaltar problemas</b>, buscar alternativas y reunirse con el cliente para discutirlos.', 'Notar que dos pedidos chocan y llevarle opciones a la comisión.'],
+  ['3. <b>Especificación</b>', '<b>Documentar</b> lo acordado con el nivel de detalle adecuado: es el «<b>pasar en limpio</b>» del análisis. En la práctica se hace junto con él.', 'Escribir el documento de requisitos.'],
+  ['4. <b>Validación</b>', 'Etapa final: comprobar que el documento describa el sistema al menos de forma aceptable, es decir, que sea <b>consistente y completo</b>.', 'Revisar el documento con la comisión del club.']
 ])}
-${clave('La validación es un punto de control <b>interno</b> (el equipo verifica lo que está haciendo) y <b>externo</b> (se valida con el cliente).')}
-${pensa('En la práctica el análisis y la especificación se hacen juntos. Entonces, ¿en qué se diferencian?', 'El análisis estudia los requisitos: los investiga, resalta problemas, busca alternativas y los discute con el cliente. La especificación documenta lo ya acordado con el nivel de detalle adecuado: es el «pasar en limpio» del análisis.')}
-<h3>Otros procesos del material</h3>
-<p><b>Pressman</b> identifica cinco tareas en el análisis de requisitos:</p>
-<ol>
-<li><b>Reconocimiento del problema</b>: estudiar las especificaciones y el plan del proyecto; reconocer el problema tal como lo percibe el usuario.</li>
-<li><b>Evaluación y síntesis</b>: flujo y estructura de la información, funciones, interfaz, restricciones de diseño.</li>
-<li><b>Modelización</b>: modelos del sistema que sirven de base al diseño y a la especificación.</li>
-<li><b>Especificación</b>: una representación del software.</li>
-<li><b>Revisión</b>: criterios de validación y revisión del cliente, que puede traer cambios en funciones, plan y estimaciones.</li>
-</ol>
-<p><b>Loucopoulos</b> pide considerar tres aspectos: <b>comprender</b> el problema, <b>describirlo formalmente</b> y <b>obtener un acuerdo</b> sobre su naturaleza. Lo simplifica en tres etapas:</p>
-<ul>
-<li><b>Elicitación</b>: ganar conocimiento relevante del problema. Un problema es «la diferencia entre las cosas como se perciben y las cosas como se desean» (Gause y Weinberg).</li>
-<li><b>Especificación</b>: un <b>contrato</b> entre usuarios y desarrolladores que define el comportamiento deseado (y propiedades como desempeño o confiabilidad) <b>sin decir cómo</b> se logrará.</li>
-<li><b>Validación</b>: certifica que el modelo es consistente con las intenciones de clientes y usuarios. Ocurre <b>en paralelo</b> con la elicitación y la especificación, y se aplica también a los <b>modelos intermedios</b>. Hace falta cuando se incorpora una nueva pieza de información o cuando varias piezas se integran en un todo.</li>
-</ul>
-<p>El método <b>CORE</b> (<em>Controlled Requirements Expression</em>) define primero el problema y después lo divide en <b>puntos de vista</b>. Tiene siete etapas, y la salida de cada una alimenta a la siguiente: definición del problema → estructuración de puntos de vista → colección tabular → estructuración de datos → modelado individual de puntos de vista → modelado combinado → análisis de restricciones (desempeño, seguridad).</p>
-${ojo('Para la cátedra la validación es la <b>etapa final</b>; para Loucopoulos ocurre <b>en paralelo</b> desde el principio. No se contradicen del todo: siempre hay una validación final del documento, pero conviene validar también lo intermedio.')}
-${pensa('¿Qué riesgo corrés si validás los requisitos solo al final, cuando el documento ya está terminado?', 'Que un error de una etapa temprana se arrastre a todo el documento y haya que rehacer mucho. Validar también los modelos intermedios, como propone Loucopoulos, lo detecta antes, cuando corregirlo es más barato.')}
-<h3>Por qué cuesta: áreas de problemas</h3>
-<p>Cliente y desarrollador usan terminología distinta y tienen perspectivas diferentes; Booch señala la <b>complejidad del dominio</b>. La tesis enumera cinco factores que dificultan especificar:</p>
+${clave('La validación es un control <b>interno</b> (el equipo revisa su propio trabajo) y <b>externo</b> (se revisa con el cliente).')}
+${pensa('En la práctica el análisis y la especificación se hacen juntos. Entonces, ¿en qué se diferencian?', 'El análisis <b>estudia</b> los requisitos: los investiga, resalta problemas, busca alternativas y los discute con el cliente. La especificación <b>escribe</b> lo ya acordado con el detalle adecuado: es el «pasar en limpio» del análisis.')}
+<p>Las actividades forman un <b>ciclo</b>: si en la validación aparece algo que nadie relevó, se vuelve a empezar por la extracción.</p>
+${ojo('Para la cátedra la validación es la <b>etapa final</b>. Loucopoulos propone validar <b>en paralelo</b> con las otras actividades, también sobre los resultados intermedios. No se contradicen del todo: siempre hay una validación final, pero conviene validar antes, cuando corregir es más barato.')}
+${pensa('¿Qué riesgo corrés si validás los requisitos solo al final, cuando el documento ya está terminado?', 'Que un error de una etapa temprana se arrastre a todo el documento y haya que rehacer mucho. Validar también lo intermedio lo detecta antes, cuando corregirlo es más barato.')}
+<h3>Por qué cuesta especificar</h3>
+<p>Hay que traducir ideas vagas en funciones y restricciones concretas, hablando con muchas personas que se expresan distinto y tienen necesidades propias. Además, cliente y desarrollador usan <b>palabras distintas</b> y miran el problema desde lugares distintos. Cinco factores lo hacen difícil:</p>
 <ol>
 <li>Poca calidad en la <b>comunicación</b>.</li>
-<li>Herramientas o técnicas <b>no adecuadas</b>.</li>
-<li>Tendencia a <b>reducir el tiempo</b> del análisis.</li>
+<li>Técnicas o herramientas <b>no adecuadas</b>.</li>
+<li>Tendencia a <b>recortar el tiempo</b> del análisis.</li>
 <li><b>No considerar alternativas</b> antes de especificar.</li>
-<li><b>Cambios</b> en los requisitos por variaciones del ambiente y de la comprensión de ambas partes.</li>
+<li>Los requisitos <b>cambian</b>, porque cambian el ambiente y lo que entienden las dos partes.</li>
 </ol>
-${pensa('¿Cuál de estos cinco factores ataca directamente usar un vocabulario común con el cliente? ¿Por qué?', 'La poca calidad en la comunicación: si analista y cliente usan los mismos términos (el léxico del cliente, como pide Leite), hay menos malentendidos y el cliente puede validar lo que se escribió.')}
-<p>Como alternativa cuando es difícil especificar temprano, la tesis menciona los <b>prototipos</b>: un modelo ejecutable a partir del cual se refinan los requisitos. Y concluye que <b>no existe un proceso ideal</b> de IR: cada método da soluciones distintas.</p>
+${pensa('¿Cuál de estos cinco factores ataca directamente usar el vocabulario del cliente? ¿Por qué?', 'La poca calidad en la comunicación: si analista y cliente usan los mismos términos (los del cliente), hay menos malentendidos y el cliente puede validar lo que se escribió.')}
+${extra(`<p><b>Otros procesos del material.</b> No existe un proceso ideal de IR: cada autor ordena las actividades a su manera.</p>
+<p><b>Pressman</b> identifica cinco tareas en el análisis de requisitos: <b>reconocimiento del problema</b> (estudiar las especificaciones y el plan del proyecto; reconocer el problema como lo ve el usuario) → <b>evaluación y síntesis</b> (flujo y estructura de la información, funciones, interfaz, restricciones de diseño) → <b>modelización</b> (modelos del sistema que sirven de base al diseño y a la especificación) → <b>especificación</b> (una representación del software) → <b>revisión</b> (criterios de validación y revisión del cliente, que puede traer cambios en funciones, plan y estimaciones).</p>
+<p><b>Loucopoulos</b> pide considerar tres aspectos: <b>comprender</b> el problema, <b>describirlo formalmente</b> y <b>obtener un acuerdo</b> sobre su naturaleza. De ahí salen tres etapas: <b>elicitación</b> (ganar conocimiento relevante del problema; un problema es «la diferencia entre las cosas como se perciben y las cosas como se desean», según Gause y Weinberg) → <b>especificación</b> (un <b>contrato</b> entre usuarios y desarrolladores que define el comportamiento deseado, y propiedades como desempeño o confiabilidad, <b>sin decir cómo</b> se logrará) → <b>validación</b> (certifica que el modelo coincide con las intenciones de clientes y usuarios; ocurre <b>en paralelo</b> con las otras dos y se aplica también a los <b>modelos intermedios</b>, cada vez que entra una pieza nueva de información o se integran varias en un todo).</p>
+<p><b>Método CORE</b> (<em>Controlled Requirements Expression</em>): primero define el problema y después lo divide en <b>puntos de vista</b>. Tiene siete etapas, y la salida de cada una alimenta a la siguiente: definición del problema → estructuración de puntos de vista → colección tabular → estructuración de datos → modelado individual de puntos de vista → modelado combinado → análisis de restricciones (desempeño, seguridad).</p>
+<p><b>Otras ideas:</b> Booch señala la <b>complejidad del dominio</b> como fuente de problemas. Cuando es difícil especificar temprano, se pueden usar <b>prototipos</b>: un modelo que se puede ejecutar y a partir del cual se refinan los requisitos. Para la especificación, el apunte menciona técnicas o estándares como UML.</p>`)}
 `,
       mem: [
-        'Cátedra: extracción → análisis → especificación → validación.',
-        'Pressman: reconocimiento → evaluación y síntesis → modelización → especificación → revisión.',
-        'Loucopoulos: elicitación → especificación → validación (la validación va en paralelo).',
-        'CORE: 7 etapas, de la definición del problema al análisis de restricciones.',
-        'Validación: control interno (equipo) y externo (cliente).'
+        'Extracción → análisis → especificación → validación (y otra vuelta si falta algo).',
+        'Extracción = elicitación = captura: descubrir requisitos.',
+        'Análisis = estudiar y discutir. Especificación = pasar en limpio lo acordado.',
+        'Validación = consistente y completo; control interno (equipo) + externo (cliente).',
+        'Cuesta por: comunicación · técnicas · poco tiempo · sin alternativas · cambios.'
       ],
       src: 'Apunte de cátedra · Clase de IR · Tesis LEL, cap. 2',
       chk: [
-        { id: 'ir5-c1', t: 'ord', q: 'Ordená las actividades de la IR según la cátedra, de la primera a la última.',
+        { id: 'ir5-c1', t: 'ord', q: 'Ordená las actividades de la IR, de la primera a la última.',
           o: ['Extracción', 'Análisis', 'Especificación', 'Validación'],
           w: 'La extracción abre cada ciclo, el análisis trabaja sobre el bosquejo, la especificación pasa en limpio lo acordado y la validación es la etapa final.',
           src: 'Apunte de cátedra' },
-        { id: 'ir5-c2', t: 'caso', q: 'El equipo ya discutió los requisitos con el cliente y llegó a un acuerdo. Ahora los documenta con el nivel de detalle adecuado, «pasando en limpio» lo trabajado. ¿En qué actividad de la cátedra está?',
+        { id: 'ir5-c2', t: 'caso', q: 'El equipo ya discutió los requisitos con el cliente y llegó a un acuerdo. Ahora los documenta con el nivel de detalle adecuado, «pasando en limpio» lo trabajado. ¿En qué actividad de la IR está?',
           o: ['Especificación', 'Validación', 'Extracción', 'Análisis'],
           w: 'La especificación documenta los requisitos acordados con el nivel de detalle adecuado; el apunte la llama el «pasar en limpio» del análisis.',
           n: [null, 'La validación viene después: verifica que el documento sea consistente y completo.', 'La extracción descubre los requisitos; acá ya están acordados.', 'El análisis es la discusión previa (problemas, alternativas, reuniones); acá ya se documenta lo acordado.'],
@@ -405,57 +411,82 @@ ${pensa('¿Cuál de estos cinco factores ataca directamente usar un vocabulario 
       id: 'ir6',
       t: 'Técnicas de elicitación',
       min: 9,
-      pp: 'Para descubrir requisitos se combinan técnicas: entrevistas y cuestionarios, grabaciones, brainstorming, casos de uso y JAD, entre otras. Ninguna es la correcta siempre; se elige según el proyecto y la actividad.',
+      pp: 'Las <b>técnicas de elicitación</b> son las formas de descubrir requisitos: preguntar (entrevistas, cuestionarios), registrar el trabajo (grabaciones), generar ideas en grupo (brainstorming, JAD) o describir cómo se usa el sistema (casos de uso). Ninguna sirve siempre: se elige según el proyecto y se combinan.',
       obj: [
-        'Elegir una técnica de elicitación adecuada para una situación y justificar la elección',
-        'Explicar las fases de la entrevista y del brainstorming y para qué sirven sus reglas',
-        'Distinguir un caso de uso de un evento y explicar por qué el sistema se ve como caja negra',
-        'Comparar JAD con las entrevistas individuales en ventajas y desventajas'
+        'Elegir una técnica de elicitación para una situación y justificarla.',
+        'Explicar las fases de la entrevista y del brainstorming.',
+        'Distinguir caso de uso de evento, y JAD de entrevista.'
       ],
       html: `
-<p>Antes de reunirse con clientes y usuarios hay que <b>conocer el dominio</b> del problema: sin su vocabulario, el producto final probablemente no sea el esperado y se pierde la confianza del cliente. Sirven fuentes <b>externas</b> (folletos, informes del sector, publicaciones, expertos) e <b>internas</b> del negocio (estudio de documentación, observación in situ, cuestionarios).</p>
-<p>No hay una guía única: la variedad de técnicas es incluso una causa de errores en el levantamiento, y en la práctica se usa <b>más de una técnica</b> por actividad.</p>
-<h3>Entrevistas y cuestionarios</h3>
-<p>La <b>entrevista</b> es la técnica más usada y casi inevitable. Tiene tres fases:</p>
-<ol>
-<li><b>Preparación</b>: estudiar el dominio (para no hacerle explicar al cliente lo obvio), <b>seleccionar a quién entrevistar</b> con un enfoque <b>top-down</b> (primero los directivos, que dan visión global, ayudan a fijar objetivos y reducen reticencias; al final los futuros usuarios, que dan detalle), fijar objetivo y contenido, y planificar fecha, hora, lugar y duración según la agenda del entrevistado.</li>
-<li><b>Realización</b>: <b>apertura</b> (presentarse y explicar el motivo), <b>desarrollo</b> (no más de <b>dos horas</b>, con el tiempo repartido <b>20 % para el entrevistador y 80 % para el entrevistado</b>; evitar monólogos; una tercera persona puede tomar notas o se puede grabar si el entrevistado acepta) y <b>terminación</b> (recapitular, agradecer, dejar abierta otra cita).</li>
-<li><b>Análisis</b>: pasar en limpio las notas, reorganizar, contrastar con otras fuentes, enviarlas al entrevistado para confirmar y evaluar la propia entrevista.</li>
-</ol>
-${pensa('¿Por qué conviene empezar las entrevistas por los directivos y terminar con los futuros usuarios, y no al revés?', 'Los directivos dan la visión global, ayudan a fijar los objetivos y reducen la reticencia de sus subordinados. Con eso claro, los futuros usuarios aportan el detalle de cada tarea; al revés, juntarías detalle sin saber a qué objetivo responde.')}
-<p>En entrevistas y cuestionarios las preguntas pueden ser <b>abiertas</b> (el encuestado responde con su propia terminología) o <b>cerradas</b> (se predeterminan las respuestas posibles y se elige una).</p>
-<h3>Grabaciones de video y audio</h3>
-<p>Tienen dos usos: como <b>registro y apoyo</b> de las entrevistas (para concentrarse en la conversación en lugar de tomar notas) y para <b>analizar un proceso</b> en detalle, viéndolo cuantas veces haga falta.</p>
-<h3>Brainstorming (tormenta de ideas)</h3>
-<p>Reunión en grupo para <b>generar ideas sin críticas</b>; busca la máxima cantidad posible de requisitos. Participan de <b>4 a 10 personas</b> (clientes, usuarios, ingenieros de requisitos, desarrolladores, algún experto), con un <b>jefe de sesión</b> que la inicia más que controlarla. Es útil al <b>comienzo</b>, cuando los requisitos son difusos. Fases:</p>
-<ol>
-<li><b>Preparación</b>: elegir participantes y jefe, citarlos, preparar la sala.</li>
-<li><b>Generación</b>: el jefe plantea el problema «semilla». Reglas: <b>prohibido criticar</b>, se fomentan las ideas audaces, se buscan <b>muchas ideas</b> y se alienta a <b>combinar</b> las de otros.</li>
-<li><b>Consolidación</b>: <b>revisar</b> (aclarar y unificar ideas parecidas), <b>descartar</b> las excesivamente avanzadas y <b>priorizar</b> (esenciales, deseables, para una próxima versión).</li>
-<li><b>Documentación</b>: el jefe documenta las ideas priorizadas.</li>
-</ol>
-${pensa('¿Qué pasaría si en la generación del brainstorming se criticara cada idea apenas aparece?', 'La gente se cuidaría de proponer ideas audaces y saldrían muchas menos. Por eso la crítica se deja para la consolidación, donde se revisa, se descarta y se prioriza.')}
-<h3>Casos de uso</h3>
-<p>Propuestos por <b>Jacobson</b> y hoy parte de <b>UML</b>. Un caso de uso describe una secuencia de interacciones entre el sistema, visto como <b>caja negra</b>, y uno o más <b>actores</b> (personas u otros sistemas). Son fáciles de entender para clientes y usuarios y sirven de base para las <b>pruebas</b> y la documentación de usuario.</p>
-<p>Se parecen al <b>evento</b> de McMenamin y Palmer (algo que ocurre fuera del sistema y al que este responde), pero: el evento se centra en <b>qué hace</b> el sistema y el caso de uso en el <b>diálogo</b> usuario-sistema; el evento es <b>atómico</b> (entrada, proceso, salida) y el caso de uso dura toda la interacción, así que puede <b>agrupar varios eventos</b>; al evento le importan los datos que entran y salen, al caso de uso ese detalle le es secundario.</p>
-${pensa('En un cajero automático, «extraer dinero» incluye insertar la tarjeta, ingresar la clave, elegir el monto y retirar los billetes. ¿Es un evento o un caso de uso?', 'Un caso de uso: describe todo el diálogo entre el actor (el cliente del banco) y el sistema mientras dura la interacción. Cada estímulo puntual al que el sistema responde con entrada, proceso y salida, como el ingreso de la clave, se parece más a un evento atómico; el caso de uso agrupa varios.')}
-<h3>JAD (Joint Application Development)</h3>
-<p>Desarrollada por <b>IBM en 1977</b>, es una alternativa a las entrevistas individuales: un conjunto de <b>reuniones en grupo durante 2 a 4 días</b> donde clientes y usuarios formulan problemas y exploran soluciones. Se basa en cuatro principios: <b>dinámica de grupo</b>, <b>ayudas visuales</b>, <b>proceso organizado y racional</b> y documentación <b>WYSIWYG</b> (se trabaja directamente sobre los documentos). Frente a las entrevistas, ahorra tiempo, hace que todo el grupo revise la documentación e involucra más a los usuarios; pero exige mucha organización y no se adapta bien a sus horarios, por eso se usa poco.</p>
-${tabla(['Técnica', 'Ventaja', 'Desventaja'], [
-  ['Entrevistas y cuestionarios', 'Mucha información del usuario; flexibles; dan visión general; combinables.', 'Al principio la información puede ser redundante o incompleta; mucho volumen exige organización.'],
-  ['Tormenta de ideas', 'En grupo es más efectiva que individual; muchas ideas sin ataduras.', 'Necesita buena compenetración del grupo.'],
-  ['Casos de uso', 'Punto de vista del usuario; varios roles; descubren requisitos nuevos.', 'En sistemas grandes lleva mucho tiempo; dependen de la calidad de la descripción inicial.'],
-  ['JAD', 'Ahorra tiempo; reduce errores arrastrados; evita funcionalidad sobredimensionada y requisitos muy vagos o muy específicos.', 'Es costoso involucrar al patrocinador, gerentes y expertos.']
+${def('<p><b>Una técnica de elicitación es</b> una forma organizada de <b>descubrir requisitos</b> con clientes y usuarios. No hay una que sirva siempre: la adecuada depende del proyecto y, en la práctica, se usa <b>más de una</b> por actividad.</p>')}
+${tabla(['Técnica', 'Qué es', 'Conviene para…'], [
+  ['<b>Entrevistas y cuestionarios</b>', 'Preguntarle a la gente, en persona (entrevista) o por escrito (cuestionario).', 'Casi todo: la entrevista es la técnica más usada.'],
+  ['<b>Grabaciones</b> de video o audio', 'Registrar una entrevista o un proceso de trabajo.', 'Analizar un proceso en detalle, varias veces.'],
+  ['<b>Brainstorming</b>', 'Reunión para generar muchas ideas, sin críticas.', 'El comienzo, cuando los requisitos son difusos.'],
+  ['<b>Casos de uso</b>', 'Descripción del diálogo entre quien usa el sistema y el sistema.', 'Ver el sistema desde el punto de vista del usuario.'],
+  ['<b>JAD</b>', 'Reuniones grupales de varios días, trabajando sobre los documentos.', 'Muchos sectores con opiniones distintas.']
 ])}
-<p>EcuRed suma una tabla de técnicas por actividad: observación, aprendiz, arqueología de documentos y sistemas existentes para extraer; FODA y cadena de valor para analizar; prototipos para extraer, especificar o validar; casa de calidad (QFD) para validar. <b>Casos de uso</b> y <b>ESRE</b> figuran en las <b>cuatro</b> actividades.</p>
-${ojo('Sea cual sea la técnica, la tesis insiste en mantener la comunicación con un <b>vocabulario común</b>: el analista debe centrarse en el <b>léxico del cliente</b> (Leite), no en la jerga informática.')}
+<h3>Antes de empezar: conocer el dominio</h3>
+<p>Antes de reunirte con el cliente tenés que conocer su <b>dominio</b>: su rubro y su vocabulario. Si no, no vas a entender sus necesidades, el producto final puede no ser el esperado y perdés su <b>confianza</b>. Sirven fuentes <b>externas</b> (folletos, informes del sector, publicaciones, expertos) e <b>internas</b> del negocio (documentación, observar el trabajo en el lugar, cuestionarios).</p>
+<h3>Entrevistas y cuestionarios</h3>
+${def('<p><b>La entrevista es</b> una conversación planificada con una persona para que cuente cómo trabaja y qué necesita. Es la técnica <b>más usada</b> y casi inevitable.</p>')}
+${tabla(['Fase', 'Qué se hace'], [
+  ['1. <b>Preparación</b>', 'Estudiar el dominio (para no hacerle explicar lo obvio) · elegir a quién entrevistar, <b>de arriba hacia abajo</b> (top-down) · fijar el objetivo y el contenido · acordar fecha, hora, lugar y duración según la agenda del entrevistado.'],
+  ['2. <b>Realización</b>', '<b>Apertura</b>: presentarse y explicar el motivo. <b>Desarrollo</b>: no más de <b>2 horas</b>; habla <b>20 % el entrevistador y 80 % el entrevistado</b>; nada de monólogos. <b>Terminación</b>: resumir, agradecer y dejar abierta otra cita.'],
+  ['3. <b>Análisis</b>', 'Pasar en limpio las notas, ordenarlas, compararlas con otras fuentes, mandárselas al entrevistado para que las confirme y evaluar cómo salió la entrevista.']
+])}
+<p><b>De arriba hacia abajo</b> quiere decir: primero los <b>directivos</b>, que dan la visión global, ayudan a fijar los objetivos y reducen la reticencia (la resistencia) de sus empleados; al final, los <b>futuros usuarios</b>, que dan el detalle de cada tarea.</p>
+${pensa('¿Por qué conviene empezar por los directivos y terminar con los futuros usuarios, y no al revés?', 'Los directivos dan la visión global, ayudan a fijar los objetivos y reducen la reticencia de sus empleados. Con eso claro, los futuros usuarios aportan el detalle de cada tarea; al revés, juntarías detalle sin saber a qué objetivo responde.')}
+<p>En entrevistas y cuestionarios, las preguntas pueden ser:</p>
+${tabla(['Tipo', 'Qué es', 'Ejemplo'], [
+  ['<b>Abierta</b>', 'La persona responde con <b>sus propias palabras</b> (su propia terminología).', '«¿Qué problemas tenés al cobrar las cuotas?»'],
+  ['<b>Cerrada</b>', 'Las respuestas posibles ya están fijadas: la persona elige una.', '«¿Cobrás en efectivo, con tarjeta o con transferencia?»']
+])}
+<h3>Grabaciones de video y audio</h3>
+<p>Sirven para dos cosas: <b>registrar las entrevistas</b> (así te concentrás en la conversación en lugar de tomar notas) y <b>analizar un proceso</b> en detalle, viéndolo tantas veces como haga falta.</p>
+<h3>Brainstorming (tormenta de ideas)</h3>
+${def('<p><b>El brainstorming es</b> una reunión en grupo para <b>generar la mayor cantidad de ideas sin criticarlas</b>. Participan de <b>4 a 10 personas</b> (clientes, usuarios, ingenieros de requisitos, desarrolladores, algún experto) y un <b>jefe de sesión</b>, que la abre y da la palabra más que controlarla. Es útil al <b>comienzo</b>, cuando los requisitos todavía son difusos.</p>')}
+${tabla(['Fase', 'Qué se hace'], [
+  ['1. <b>Preparación</b>', 'Elegir participantes y jefe, citarlos y preparar la sala.'],
+  ['2. <b>Generación</b>', 'El jefe plantea el problema («semilla»). Reglas: <b>prohibido criticar</b>, valen las ideas audaces, se buscan <b>muchas</b> ideas y se <b>combinan</b> las de otros.'],
+  ['3. <b>Consolidación</b>', '<b>Revisar</b> (aclarar y unir ideas parecidas), <b>descartar</b> las demasiado avanzadas y <b>priorizar</b> (esenciales, deseables, para una próxima versión).'],
+  ['4. <b>Documentación</b>', 'El jefe deja por escrito las ideas priorizadas.']
+])}
+${pensa('¿Qué pasaría si en la generación se criticara cada idea apenas aparece?', 'La gente se cuidaría de proponer ideas audaces y saldrían muchas menos. Por eso la crítica se deja para la consolidación, donde se revisa, se descarta y se prioriza.')}
+<h3>Casos de uso</h3>
+${def('<p><b>Un caso de uso es</b> la descripción de una secuencia de interacciones entre el sistema y uno o más <b>actores</b> (personas u otros sistemas que lo usan). El sistema se mira como <b>caja negra</b>: importa qué hace el actor y cómo responde el sistema, no cómo está hecho por dentro.</p>')}
+${ej('Caso de uso «extraer dinero» en un cajero automático: el cliente inserta la tarjeta, el sistema pide la clave, el cliente la ingresa y elige el monto, y el sistema entrega los billetes.')}
+<p>Los casos de uso los entienden fácilmente clientes y usuarios, y sirven de base para las <b>pruebas</b> y para la documentación del usuario. Se suelen confundir con los <b>eventos</b>:</p>
+${tabla(['', 'Evento', 'Caso de uso'], [
+  ['Qué es', 'Algo que pasa <b>afuera</b> del sistema y al que el sistema tiene que responder.', 'El <b>diálogo</b> completo entre el actor y el sistema.'],
+  ['Cuánto dura', '<b>Atómico</b>: una entrada, un proceso, una salida.', 'Dura <b>toda la interacción</b>; por eso puede agrupar varios eventos.'],
+  ['En qué se fija', 'En <b>qué hace</b> el sistema y en los datos que entran y salen.', 'En el <b>diálogo</b>; el detalle de los datos es secundario.']
+])}
+${pensa('En el cajero, ¿«ingresar la clave» es un evento o un caso de uso? ¿Y «extraer dinero»?', '«Ingresar la clave» se parece a un <b>evento</b>: un estímulo puntual al que el sistema responde con entrada, proceso y salida. «Extraer dinero» es un <b>caso de uso</b>: todo el diálogo entre el cliente y el sistema, que agrupa varios eventos.')}
+<h3>JAD (Joint Application Development)</h3>
+${def('<p><b>JAD es</b> una alternativa a las entrevistas individuales: una serie de <b>reuniones en grupo, durante 2 a 4 días</b>, donde clientes y usuarios plantean problemas y buscan soluciones juntos. La creó <b>IBM en 1977</b>.</p>')}
+<p>Se basa en cuatro principios: <b>dinámica de grupo</b>, <b>ayudas visuales</b>, un <b>proceso organizado y racional</b> y documentación <b>WYSIWYG</b> («lo que ves es lo que obtenés»: se trabaja directamente sobre los documentos que hay que producir).</p>
+<p>Frente a las entrevistas, <b>ahorra tiempo</b> (no hay que contrastar las opiniones una por una), todo el grupo revisa los documentos y los usuarios se involucran más. Pero exige mucha <b>organización</b> y no se adapta bien a los horarios de clientes y usuarios: por eso <b>se usa poco</b>, aunque cuando se aplica suele dar buenos resultados.</p>
+<h3>Ventajas y desventajas</h3>
+${tabla(['Técnica', 'Ventaja', 'Desventaja'], [
+  ['Entrevistas y cuestionarios', 'Mucha información del usuario; flexibles; dan visión general; se pueden combinar.', 'Al principio la información puede ser redundante o incompleta; si es mucha, hay que organizarla.'],
+  ['Tormenta de ideas', 'En grupo es más efectiva que de a uno; salen muchas ideas sin ataduras.', 'Necesita que el grupo esté bien compenetrado.'],
+  ['Casos de uso', 'Muestran el punto de vista del usuario; cubren varios roles; descubren requisitos nuevos.', 'En sistemas grandes llevan mucho tiempo; dependen de que la descripción inicial sea buena.'],
+  ['JAD', 'Ahorra tiempo; reduce errores arrastrados; evita funciones de más y requisitos muy vagos o muy específicos.', 'Es costoso sumar al patrocinador, a los gerentes y a los expertos.']
+])}
+${ojo('Sea cual sea la técnica, hablá con el <b>vocabulario del cliente</b> (su léxico), no con la jerga informática.')}
+${extra(`<p><b>Técnicas por actividad</b> (tabla de EcuRed): entrevistas, observación, aprendiz, arqueología de documentos y estudio de sistemas existentes sirven para <b>extraer</b>; FODA y cadena de valor, para <b>analizar</b>; prototipos, para extraer, especificar o validar; checklist, para extraer y validar; casa de calidad (QFD), para <b>validar</b>. <b>Casos de uso</b> y <b>ESRE</b> figuran en las <b>cuatro</b> actividades.</p>
+<p><b>Por qué no hay una guía única:</b> la gran variedad de técnicas es, incluso, una causa de errores al relevar requisitos.</p>
+<p><b>Más detalles de la entrevista:</b> una tercera persona puede tomar notas, o se puede grabar si el entrevistado acepta.</p>
+<p><b>Origen de los casos de uso y los eventos:</b> los casos de uso los propuso <b>Jacobson</b> y hoy forman parte de UML. El <b>evento</b> viene del análisis estructurado (McMenamin y Palmer).</p>
+<p><b>El léxico del cliente:</b> la idea de centrarse en el vocabulario del cliente, y no en el del informático, es de Leite.</p>`)}
 `,
       mem: [
         'Entrevista: preparación → realización (apertura, desarrollo, terminación) → análisis.',
-        'Entrevista: máx. 2 h, 20 % entrevistador / 80 % entrevistado, orden top-down.',
-        'Brainstorming: 4-10 personas; preparación → generación (sin críticas) → consolidación → documentación.',
-        'Caso de uso: Jacobson/UML, sistema como caja negra, actores; puede agrupar varios eventos.',
-        'JAD: IBM 1977, reuniones grupales de 2-4 días, documentación WYSIWYG.'
+        'Entrevista: máx. 2 h · 20 % entrevistador / 80 % entrevistado · de arriba hacia abajo.',
+        'Brainstorming: 4-10 personas · preparación → generación (sin críticas) → consolidación → documentación.',
+        'Caso de uso = diálogo actor-sistema, con el sistema como caja negra; agrupa varios eventos.',
+        'JAD (IBM, 1977) = reuniones grupales de 2-4 días sobre los documentos (WYSIWYG).'
       ],
       src: 'Tesis LEL, cap. 2 · Apunte de cátedra · EcuRed: Ingeniería de requisitos',
       chk: [
@@ -464,7 +495,7 @@ ${ojo('Sea cual sea la técnica, la tesis insiste en mantener la comunicación c
               '50 % habla el entrevistador y 50 % el entrevistado',
               '80 % habla el entrevistador y 20 % el entrevistado',
               '20 % para preguntas abiertas y 80 % para cerradas'],
-          w: 'La tesis (citando a Piattini) dice que la entrevista no debería pasar de dos horas, con 20 % del tiempo para el entrevistador y 80 % para el entrevistado.',
+          w: 'La entrevista no debería pasar de dos horas, con 20 % del tiempo para el entrevistador y 80 % para el entrevistado.',
           n: [null, 'El entrevistado tiene que hablar mucho más: es quien aporta la información.', 'Está invertido: así el entrevistador haría un monólogo.', 'El 20/80 reparte el tiempo entre las personas, no entre tipos de pregunta.'],
           src: 'Tesis LEL, cap. 2' },
         { id: 'ir6-c2', t: 'vf', q: 'En la fase de generación del brainstorming, el jefe de sesión descarta en el momento las ideas poco factibles.',
@@ -474,7 +505,7 @@ ${ojo('Sea cual sea la técnica, la tesis insiste en mantener la comunicación c
           w: 'En la generación está prohibido criticar y se fomentan incluso ideas audaces; descartar las excesivamente avanzadas es un paso de la consolidación.',
           n: [null, 'Cortar ideas en la generación va contra la regla de no criticar.', 'El jefe da la palabra y abre la sesión, más que controlarla; no filtra en esa fase.'],
           src: 'Tesis LEL, cap. 2' },
-        { id: 'ir6-c3', t: 's', q: '¿Qué diferencia hay entre un evento (McMenamin y Palmer) y un caso de uso?',
+        { id: 'ir6-c3', t: 's', q: '¿Qué diferencia hay entre un evento y un caso de uso?',
           o: ['El evento es atómico; el caso de uso dura toda la interacción',
               'El evento describe el diálogo; el caso de uso, solo los datos',
               'El evento ocurre dentro del sistema; el caso de uso, afuera',
@@ -490,62 +521,65 @@ ${ojo('Sea cual sea la técnica, la tesis insiste en mantener la comunicación c
       id: 'ir7',
       t: 'Especificación y documento ERS (IEEE 830)',
       min: 8,
-      pp: 'Para especificar se usa lenguaje natural con formato estándar o notaciones menos ambiguas (lenguaje estructurado, lenguajes de descripción de diseño como el PDL, notaciones gráficas, especificaciones matemáticas). El resultado es el documento de requisitos; el IEEE 830 propone organizarlo en introducción, descripción general, requisitos específicos y apéndices.',
+      pp: 'La <b>ERS</b> (especificación de requisitos del software) es el documento oficial que dice qué se les pide a los desarrolladores. El estándar <b>IEEE 830</b> la organiza en cuatro secciones: introducción, descripción general, requisitos específicos y apéndices.',
       obj: [
-        'Elegir una notación alternativa al lenguaje natural según lo que haya que especificar',
-        'Completar la forma estándar de un requisito funcional con entradas, salidas, precondición y postcondición',
-        'Ubicar un contenido dado en la sección y subsección correspondiente de la ERS (IEEE 830)'
+        'Decir qué es la ERS y ubicar un contenido en su sección del IEEE 830.',
+        'Elegir una notación para reducir la ambigüedad del lenguaje natural.',
+        'Completar la forma estándar de un requisito funcional.'
       ],
       html: `
-<h3>Alternativas al lenguaje natural</h3>
-<p>El lenguaje natural es ambiguo. Sommerville propone notaciones que ayudan a reducir esa ambigüedad:</p>
-${tabla(['Notación', 'En qué consiste'], [
-  ['Lenguaje natural <b>estructurado</b>', 'Forma restringida del lenguaje natural, con <b>formas estándar o plantillas</b>; incorpora construcciones de control de los lenguajes de programación.'],
-  ['Lenguajes de <b>descripción de diseño</b>', 'Lenguaje parecido a uno de programación, pero con características más abstractas, que define un <b>modelo operacional</b> del sistema (en esta línea va el PDL, que se explica abajo).'],
-  ['Notaciones <b>gráficas</b>', 'Lenguaje gráfico complementado con anotaciones de texto para definir los requisitos funcionales.'],
-  ['Especificaciones <b>matemáticas</b>', 'Basadas en máquinas de estado finito o conjuntos. Al no ser ambiguas, <b>reducen las discusiones</b> entre cliente y contratista.']
+${def('<p><b>La ERS es</b> la <b>declaración oficial</b> de lo que se les pide a los desarrolladores. También se la llama <b>documento de requisitos</b>. Incluye los requisitos del usuario y los del sistema (a veces juntos, en una sola descripción).</p>')}
+<p>La usan los <b>clientes</b>, los <b>administradores</b> y los ingenieros <b>del sistema</b>, <b>de pruebas</b> y <b>de mantenimiento</b>: cada uno la consulta para algo distinto (acordar qué se pide, planificar, construir, probar, entender el sistema para cambiarlo).</p>
+<h3>La ERS según el IEEE 830</h3>
+<p>El <b>IEEE 830</b> es un estándar que propone cómo organizar una ERS. No obliga a copiar su formato al pie de la letra, pero un buen documento tiene que incluir, de una forma u otra, toda esa información.</p>
+${tabla(['Sección', 'Qué va', 'Subsecciones'], [
+  ['<b>1. Introducción</b>', 'De qué trata el documento.', '1.1 Propósito (y a quién va dirigido) · 1.2 Ámbito del sistema (nombre, qué hará y qué <b>no</b> hará, beneficios) · 1.3 Definiciones, acrónimos y abreviaturas · 1.4 Referencias · 1.5 Visión general del documento.'],
+  ['<b>2. Descripción general</b>', 'El <b>contexto</b>, no los requisitos: los factores que afectan al producto y a sus requisitos. Ayuda a entender la sección 3.', '2.1 Perspectiva del producto (relación con otros productos) · 2.2 Funciones del producto (resumen) · 2.3 Características de los usuarios · 2.4 Restricciones · 2.5 Suposiciones y dependencias · 2.6 Requisitos futuros.'],
+  ['<b>3. Requisitos específicos</b>', 'Los requisitos en detalle. Es la sección <b>más larga e importante</b>.', '3.1 Interfaces externas · 3.2 Funciones · 3.3 Requisitos de rendimiento · 3.4 Restricciones de diseño · 3.5 Atributos del sistema · 3.6 Otros requisitos.'],
+  ['<b>4. Apéndices</b>', 'Información útil que no forma parte de la ERS.', 'Formatos de entrada y salida, resultados de análisis de costos, restricciones del lenguaje de programación.']
 ])}
-<p>Cuando se usa una <b>forma estándar</b> para un requisito funcional, hay que incluir:</p>
+<p>Las subsecciones que más se preguntan:</p>
+${tabla(['Subsección', 'Qué va', 'Ejemplo (app de un gimnasio)'], [
+  ['<b>1.2 Ámbito del sistema</b>', 'Qué hará y qué <b>no</b> hará el sistema, y sus beneficios.', '«Gestionará reservas y cuotas; no venderá los productos del bar.»'],
+  ['<b>2.3 Características de los usuarios</b>', 'El perfil de quienes lo usan: nivel de estudios, experiencia y experiencia técnica.', '«Los profesores tienen poca experiencia con computadoras.»'],
+  ['<b>2.4 Restricciones</b>', 'Límites impuestos a los desarrolladores: políticas de la empresa, hardware, interfaces, lenguajes, protocolos, seguridad.', '«Se usará la base de datos que ya tiene el gimnasio.»'],
+  ['<b>2.5 Suposiciones y dependencias</b>', 'Factores que, si cambian, obligan a revisar los requisitos.', '«Se supone que las computadoras de recepción usan Windows.»'],
+  ['<b>3.3 Rendimiento</b>', 'La carga esperada: terminales, usuarios a la vez, transacciones por segundo; también requisitos de datos.', '«Soportará 100 socios conectados a la vez.»'],
+  ['<b>3.5 Atributos del sistema</b>', 'Atributos de calidad: fiabilidad, mantenibilidad, portabilidad y, muy importante, <b>seguridad</b> (quién puede hacer qué).', '«Solo el administrador podrá cambiar el precio de la cuota.»']
+])}
+${clave('En la sección 3, cada requisito tiene que ser <b>unívocamente identificable</b>: con un código o número propio (R1, R2… o 3.2.1, 3.2.2…).')}
+${pensa('¿Para qué sirve que cada requisito de la sección 3 tenga un código único?', 'Para nombrarlo sin confusión: al probarlo, al rastrear qué componente lo realiza, al pedir un cambio o al saber de dónde salió. Sin identificador no hay trazabilidad.')}
+<h3>Cómo escribir cada requisito con menos ambigüedad</h3>
+<p>El lenguaje natural es ambiguo. Hay cuatro alternativas que ayudan:</p>
+${tabla(['Notación', 'En qué consiste'], [
+  ['Lenguaje natural <b>estructurado</b>', 'Lenguaje natural con reglas: <b>formas estándar o plantillas</b>, y construcciones de control tomadas de la programación (si…, mientras…).'],
+  ['Lenguajes de <b>descripción de diseño</b>', 'Un lenguaje parecido a uno de programación, pero más abstracto, que describe un <b>modelo operacional</b> del sistema (cómo funciona paso a paso). El <b>PDL</b> es de este tipo.'],
+  ['Notaciones <b>gráficas</b>', 'Un lenguaje gráfico con anotaciones de texto para definir los requisitos funcionales.'],
+  ['Especificaciones <b>matemáticas</b>', 'Basadas en máquinas de estado finito o en conjuntos. Como no son ambiguas, <b>reducen las discusiones</b> entre cliente y contratista.']
+])}
+<p>Si se usa una <b>forma estándar</b> para un requisito funcional, tiene que incluir:</p>
 <ol>
 <li>La descripción de la función o entidad.</li>
-<li>Sus <b>entradas</b> y de dónde provienen.</li>
+<li>Sus <b>entradas</b> y de dónde vienen.</li>
 <li>Sus <b>salidas</b> y adónde van.</li>
 <li>Qué otras entidades usa.</li>
-<li>Si el enfoque es funcional, una <b>precondición</b> (lo que debe cumplirse antes de invocarla) y una <b>postcondición</b> (lo que será verdad después).</li>
-<li>Los <b>efectos colaterales</b>, si existen.</li>
+<li>Si el enfoque es funcional, una <b>precondición</b> (lo que tiene que cumplirse <b>antes</b> de usarla) y una <b>postcondición</b> (lo que es verdad <b>después</b>).</li>
+<li>Los <b>efectos colaterales</b> (otras consecuencias), si los hay.</li>
 </ol>
 ${pensa('Para la función «asignar un turno» de una clínica, dá una precondición y una postcondición.', 'Precondición: el paciente está registrado y el horario elegido está libre. Postcondición: el turno queda asignado al paciente y ese horario figura ocupado. Una dice qué tiene que cumplirse antes; la otra, qué es verdad después.')}
-<p>El <b>PDL</b> (lenguaje de descripción de programas) describe los requisitos de forma <b>operacional</b>; deriva de un lenguaje de programación como Java o Ada, con construcciones abstractas adicionales. Su ventaja es que se puede <b>verificar sintáctica y semánticamente con herramientas</b>, y de esa verificación se infieren omisiones e inconsistencias. Conviene usarlo cuando una operación es una <b>secuencia de acciones simples cuyo orden importa</b> y cuando hay que especificar <b>interfaces de hardware y software</b>.</p>
+<p><b>El PDL</b> (lenguaje de descripción de programas) <b>es</b> una notación que deriva de un lenguaje de programación, como Java o Ada, con algunas construcciones más abstractas. Describe los requisitos de forma <b>operacional</b>, paso a paso. Su gran ventaja: se puede <b>verificar con herramientas</b>, en su forma (sintaxis) y en su significado (semántica), y así aparecen omisiones e inconsistencias. Conviene cuando una operación es una <b>secuencia de acciones simples cuyo orden importa</b> y para especificar <b>interfaces de hardware y software</b>.</p>
 ${pensa('Si el PDL es tan preciso y se puede verificar con herramientas, ¿por qué no se escriben todos los requisitos en PDL?', 'Porque se parece a un lenguaje de programación y un usuario sin formación técnica no lo entiende: no podría validar lo que pidió. Sirve para requisitos del sistema en casos puntuales (secuencias ordenadas, interfaces).')}
-<p>Las <b>interfaces</b> con sistemas existentes se especifican al inicio y con precisión (por ejemplo, en un apéndice). Hay tres tipos: de <b>procedimientos</b> (servicios que se invocan), <b>estructuras de datos</b> que pasan de un subsistema a otro (para esto son mejores los diagramas E/R) y <b>representaciones de datos</b> (como el orden de los bits), para las que no se recomienda un PDL basado en Java.</p>
-<h3>El documento de requisitos</h3>
-<p>También llamado <b>especificación de requisitos del software</b> (ERS), es la <b>declaración oficial</b> de lo que se pide a los desarrolladores. Incluye los requisitos del usuario y la especificación detallada de los del sistema (a veces integrados en una sola descripción). Lo usan los <b>clientes</b>, los <b>administradores</b> y los ingenieros <b>del sistema</b>, <b>de pruebas</b> y <b>de mantenimiento</b>.</p>
-<h3>La ERS según IEEE 830</h3>
-<p>El estándar no obliga a seguir su formato al pie de la letra, pero un buen documento debe incluir, de una forma u otra, toda su información.</p>
-${tabla(['Sección', 'Contenido'], [
-  ['<b>1. Introducción</b>', '1.1 Propósito (y a quién va dirigido) · 1.2 Ámbito del sistema (nombre, qué hará y qué <b>no</b> hará, beneficios) · 1.3 Definiciones, acrónimos y abreviaturas · 1.4 Referencias · 1.5 Visión general del documento.'],
-  ['<b>2. Descripción general</b>', 'El <b>contexto</b> de los requisitos, no los requisitos: 2.1 Perspectiva del producto (relación con otros productos) · 2.2 Funciones del producto (resumen) · 2.3 Características de los usuarios · 2.4 Restricciones · 2.5 Suposiciones y dependencias · 2.6 Requisitos futuros.'],
-  ['<b>3. Requisitos específicos</b>', 'La sección <b>más larga e importante</b>: 3.1 Interfaces externas · 3.2 Funciones · 3.3 Requisitos de rendimiento · 3.4 Restricciones de diseño · 3.5 Atributos del sistema · 3.6 Otros requisitos.'],
-  ['<b>4. Apéndices</b>', 'Información relevante que no forma parte de la ERS: formatos de entrada/salida, análisis de costos, restricciones del lenguaje de programación.']
-])}
-<p>Algunos detalles que se preguntan:</p>
-<ul>
-<li><b>2.4 Restricciones</b>: limitaciones impuestas a los desarrolladores (políticas de la empresa, hardware, interfaces, lenguajes, protocolos, seguridad, etc.).</li>
-<li><b>2.5 Suposiciones y dependencias</b>: factores que, si cambian, obligan a revisar los requisitos (por ejemplo, el sistema operativo previsto).</li>
-<li><b>3.3 Rendimiento</b>: carga esperada (terminales, usuarios simultáneos, transacciones por segundo) y requisitos de datos.</li>
-<li><b>3.5 Atributos del sistema</b>: atributos de calidad como fiabilidad, mantenibilidad, portabilidad y, muy importante, seguridad (quién puede hacer qué).</li>
-<li>En la sección 3, cada requisito debe ser <b>unívocamente identificable</b> con un código o numeración.</li>
-</ul>
-${pensa('¿Para qué sirve que cada requisito de la sección 3 tenga un código único?', 'Para referenciarlo sin ambigüedad: al probarlo, al rastrear qué componente lo realiza, al pedir un cambio o al saber de dónde salió. Sin identificador no hay trazabilidad posible.')}
-${clave('Organizar 3.2 Funciones', 'La versión de 1983 pedía una <b>jerarquía funcional</b> (en paralelo con los DFD). Hoy se puede organizar por <b>tipos de usuario</b>, por <b>objetos</b>, por <b>objetivos</b>, por <b>estímulos</b> o por <b>jerarquía funcional</b>, siempre <b>justificando</b> la elección. Organizar por objetos no obliga a diseñar orientado a objetos.')}
-${ojo('Sommerville muestra una estructura parecida pero no idéntica (por ejemplo, «Restricciones generales» en 2.4, sin «Requisitos futuros», y una sección 5 de índice). Si te piden la estructura del <b>IEEE 830</b>, usá la de la plantilla: cuatro secciones.')}
+${extra(`<p><b>Organizar 3.2 Funciones:</b> la versión de 1983 del estándar pedía una <b>jerarquía funcional</b> (en paralelo con los DFD). Hoy se puede organizar por <b>tipos de usuario</b>, por <b>objetos</b>, por <b>objetivos</b>, por <b>estímulos</b> o por <b>jerarquía funcional</b>, siempre <b>justificando</b> la elección. Organizar por objetos <b>no obliga</b> a que el diseño siga la orientación a objetos.</p>
+<p><b>La estructura de Sommerville</b> es parecida pero no idéntica (por ejemplo, «Restricciones generales» en 2.4, sin «Requisitos futuros» y con una sección 5 de índice). Si te piden la estructura del <b>IEEE 830</b>, usá la de la plantilla: cuatro secciones.</p>
+<p><b>Críticas:</b> la plantilla menciona que el estándar fue criticado por múltiples autores.</p>
+<p><b>Interfaces con sistemas existentes:</b> se especifican al principio y con precisión (por ejemplo, en un apéndice). Hay tres tipos: de <b>procedimientos</b> (servicios que se invocan), <b>estructuras de datos</b> que pasan de un subsistema a otro (para esto son mejores los diagramas E/R) y <b>representaciones de datos</b> (como el orden de los bits), para las que no se recomienda un PDL basado en Java.</p>`)}
 `,
       mem: [
-        'Alternativas al lenguaje natural: lenguaje estructurado, lenguajes de descripción de diseño (como el PDL), notaciones gráficas, especificaciones matemáticas.',
-        'PDL: se verifica con herramientas; útil para secuencias ordenadas e interfaces de hardware/software.',
-        'IEEE 830: 1 Introducción · 2 Descripción general · 3 Requisitos específicos · 4 Apéndices.',
-        'La sección 2 da el contexto; la 3 es la más larga e importante.',
-        '3.2 se organiza por usuario, objetos, objetivos, estímulos o jerarquía funcional.'
+        'ERS = documento oficial de requisitos (del usuario + del sistema).',
+        'IEEE 830: 1 Introducción · 2 Descripción general (contexto) · 3 Requisitos específicos (la más larga) · 4 Apéndices.',
+        'Contra la ambigüedad: lenguaje estructurado · lenguajes de descripción de diseño (PDL) · gráficos · matemática.',
+        'Forma estándar: entradas, salidas, precondición (antes), postcondición (después), efectos colaterales.',
+        'PDL: se verifica con herramientas; sirve para secuencias ordenadas e interfaces.'
       ],
       src: 'IEEE 830 (plantilla ERS) · Sommerville, cap. 5',
       chk: [
@@ -553,7 +587,7 @@ ${ojo('Sommerville muestra una estructura parecida pero no idéntica (por ejempl
           o: ['Introducción', 'Descripción general', 'Requisitos específicos', 'Apéndices'],
           w: 'La plantilla IEEE 830 tiene cuatro secciones: introducción, descripción general (contexto), requisitos específicos y apéndices.',
           src: 'IEEE 830 (plantilla ERS)' },
-        { id: 'ir7-c2', t: 's', q: '¿Cuál es la principal ventaja de especificar con un PDL según Sommerville?',
+        { id: 'ir7-c2', t: 's', q: '¿Cuál es la principal ventaja de especificar con un PDL?',
           o: ['Se puede verificar sintáctica y semánticamente con herramientas',
               'La entienden sin esfuerzo los usuarios finales no técnicos',
               'Reemplaza por completo al documento de requisitos del usuario',
@@ -575,49 +609,56 @@ ${ojo('Sommerville muestra una estructura parecida pero no idéntica (por ejempl
     {
       id: 'ir8',
       t: 'Una buena ERS: validación y gestión de requisitos',
-      min: 6,
-      pp: 'Una buena ERS es correcta, no ambigua, completa, consistente, clasificada, verificable, modificable y trazable. Validar es comprobar esas propiedades con el equipo y con el cliente; gestionar es mantenerlas cuando los requisitos cambian.',
+      min: 7,
+      pp: 'Una <b>buena ERS</b> es la que cumple ocho características: correcta, no ambigua, completa, consistente, clasificada, verificable, modificable y trazable. <b>Validar</b> es comprobar con el equipo y con el cliente que el documento describe lo que se quiere; <b>gestionar</b> los requisitos es mantener todo eso cuando cambian.',
       obj: [
-        'Detectar qué característica de una buena ERS falla en un requisito dado',
-        'Reescribir un requisito ambiguo o no verificable para que se pueda comprobar',
-        'Diferenciar trazabilidad hacia atrás y hacia adelante y explicar para qué sirven ante un cambio'
+        'Detectar qué característica de una buena ERS falla en un requisito.',
+        'Reescribir un requisito ambiguo para que sea verificable.',
+        'Diferenciar trazabilidad hacia atrás y hacia adelante.'
       ],
       html: `
-<p>Escribir el documento no alcanza: hay que asegurarse de que sirva. El IEEE 830 da ocho características ideales (aunque en la práctica no siempre se logren todas):</p>
-${tabla(['Característica', 'Qué significa'], [
-  ['<b>Correcta</b>', 'Todo requisito refleja alguna <b>necesidad real</b>: el sistema implementado será el deseado.'],
-  ['<b>No ambigua</b>', 'Cada requisito tiene <b>una sola interpretación</b>. Se usan gráficos o notaciones formales, y los términos con varios sentidos se definen en el glosario.'],
-  ['<b>Completa</b>', 'Están <b>todos</b> los requisitos relevantes, incluidas las respuestas a entradas <b>válidas y no válidas</b>.'],
-  ['<b>Consistente</b>', 'Los requisitos <b>no se contradicen</b>; un conjunto contradictorio no es implementable.'],
-  ['<b>Clasificada</b>', 'Requisitos ordenados por <b>importancia</b> (esenciales, condicionales u opcionales) o por <b>estabilidad</b>, para no gastar recursos en lo no esencial.'],
-  ['<b>Verificable</b>', 'Para cada requisito existe un <b>proceso finito y no costoso</b> que demuestra que el sistema lo cumple.'],
-  ['<b>Modificable</b>', 'Está estructurada para que los cambios se hagan de forma <b>fácil, completa y consistente</b> (ayudan herramientas como RequisitePro o Doors).'],
-  ['<b>Trazable</b>', 'Se conoce el <b>origen</b> de cada requisito y se puede referenciar en el diseño y la implementación.']
+${def('<p><b>Una buena ERS es</b> la que cumple las ocho características que pide el IEEE 830. En la práctica no siempre se logran todas, pero son la meta.</p>')}
+${tabla(['Característica', 'Qué significa', 'Falla si…'], [
+  ['<b>Correcta</b>', 'Cada requisito refleja una <b>necesidad real</b>: el sistema que se construya será el deseado.', 'Hay un requisito que nadie necesita.'],
+  ['<b>No ambigua</b>', 'Cada requisito tiene <b>una sola interpretación</b>. Ayudan los gráficos, las notaciones formales y un glosario con los términos que tienen varios sentidos.', 'Dice «un nivel adecuado».'],
+  ['<b>Completa</b>', 'Están <b>todos</b> los requisitos importantes, incluida la respuesta del sistema a entradas <b>válidas y no válidas</b>.', 'No dice qué pasa si la clave es incorrecta.'],
+  ['<b>Consistente</b>', 'Los requisitos <b>no se contradicen</b>. Un conjunto contradictorio no se puede implementar.', 'Un punto dice que la cuota vence el día 1 y otro, que el día 10.'],
+  ['<b>Clasificada</b>', 'Los requisitos están ordenados por <b>importancia</b> (esenciales, condicionales u opcionales) o por <b>estabilidad</b> (cuánto pueden cambiar).', 'No se sabe qué asegurar primero si falta tiempo.'],
+  ['<b>Verificable</b>', 'Para cada requisito hay un <b>proceso finito y no costoso</b> (una prueba razonable) que demuestra que el sistema lo cumple.', 'Dice «responderá rápido».'],
+  ['<b>Modificable</b>', 'Está organizada para que los cambios se hagan de forma <b>fácil, completa y consistente</b>.', 'Para cambiar un requisito hay que reescribir medio documento.'],
+  ['<b>Trazable</b>', 'Se conoce el <b>origen</b> de cada requisito y se lo puede seguir en el diseño y la implementación.', 'Nadie sabe quién pidió un requisito.']
 ])}
-${pensa('¿Para qué sirve clasificar los requisitos por importancia si, al final, hay que hacerlos todos?', 'La plantilla dice que sirve para no gastar recursos excesivos en requisitos no esenciales: si falta tiempo o presupuesto, ya se sabe qué asegurar primero (esenciales) y qué puede esperar (opcionales).')}
-${clave('Trazabilidad', '<b>Hacia atrás</b>: de dónde salió el requisito (documento, persona). <b>Hacia adelante</b>: qué componentes del sistema lo realizan.')}
-${pensa('El cliente pide cambiar un requisito a mitad del proyecto. ¿Qué te aporta cada sentido de la trazabilidad?', 'Hacia atrás te dice de dónde salió (con quién hablar o qué documento revisar antes de cambiarlo); hacia adelante, qué componentes del sistema lo realizan y por lo tanto se ven afectados por el cambio.')}
+${pensa('¿Para qué sirve clasificar los requisitos por importancia si, al final, hay que hacerlos todos?', 'Para no gastar recursos de más en lo que no es esencial: si falta tiempo o presupuesto, ya se sabe qué asegurar primero (esenciales) y qué puede esperar (opcionales).')}
+<h3>Trazabilidad: hacia atrás y hacia adelante</h3>
+${tabla(['Sentido', 'Qué indica', 'Ejemplo'], [
+  ['<b>Hacia atrás</b>', 'De dónde <b>salió</b> el requisito (un documento, una persona).', '«Lo pidió la tesorera en la entrevista del 3 de mayo.»'],
+  ['<b>Hacia adelante</b>', 'Qué <b>componentes</b> del sistema lo realizan.', '«Lo resuelven el módulo de cobros y la pantalla de pagos.»']
+])}
+${pensa('El cliente pide cambiar un requisito a mitad del proyecto. ¿Qué te aporta cada sentido de la trazabilidad?', 'Hacia atrás te dice de dónde salió (con quién hablar o qué documento revisar antes de cambiarlo); hacia adelante, qué componentes lo realizan y, por lo tanto, cuáles se ven afectados por el cambio.')}
 <h3>Verificable: la característica más práctica</h3>
-<p>Un requisito <b>ambiguo</b> en general <b>no es verificable</b>. Palabras como <em>a veces</em>, <em>bien</em>, <em>adecuado</em> introducen ambigüedad. Tampoco es verificable algo cuya comprobación sea carísima: el ejemplo de la plantilla es «en caso de accidente, la nube tóxica no se extenderá más allá de 25 km».</p>
-${ej('<b>Mal</b>: «El sistema responderá rápido». <b>Mejor</b>: «El sistema responderá cada consulta en menos de 2 segundos con 50 usuarios conectados». La segunda versión se puede probar.')}
+<p>Un requisito <b>ambiguo</b>, en general, <b>no es verificable</b>: cada uno lo probaría a su manera. Palabras como <em>a veces</em>, <em>bien</em> o <em>adecuado</em> meten ambigüedad. Tampoco es verificable algo que sería <b>carísimo</b> comprobar, como «en caso de accidente, la nube tóxica no se extenderá más allá de 25 km».</p>
+${ej('<b>Mal</b>: «El sistema responderá rápido». <b>Mejor</b>: «El sistema responderá cada consulta en menos de 2 segundos con 50 usuarios conectados». La segunda se puede probar.')}
 <h3>Validación</h3>
-<p>La validación comprueba que los requisitos documentados describan el sistema que se quiere:</p>
-<ul>
-<li>Para la cátedra, verifica que sean <b>consistentes y completos</b>, con control <b>interno</b> (equipo) y <b>externo</b> (cliente).</li>
-<li>Para Loucopoulos, certifica que el modelo coincide con las <b>intenciones de clientes y usuarios</b>, y se hace en paralelo, también sobre modelos intermedios.</li>
-<li>En Pressman es la <b>revisión</b>: el cliente revisa la documentación y puede pedir cambios que obligan a revisar el plan y las estimaciones.</li>
-</ul>
-<p>El usuario tiene que poder participar: por eso los requisitos se escriben de forma que los entiendan tanto expertos como usuarios, y el vocabulario común con el cliente facilita validarlos.</p>
-${pensa('¿En qué se diferencia que una ERS sea «correcta» de que esté «validada»?', 'Correcta es una propiedad del documento: cada requisito refleja una necesidad real. Validar es la actividad que lo comprueba, revisando el documento con el equipo y con el cliente.')}
+${def('<p><b>Validar es</b> comprobar que los requisitos escritos describan, al menos de forma aceptable, el sistema que se quiere: que sean <b>consistentes y completos</b>. Lo revisa el equipo (control <b>interno</b>) y lo revisa el cliente (control <b>externo</b>).</p>')}
+<p>Para que el usuario pueda participar, los requisitos se escriben de forma que los entiendan tanto los expertos como los usuarios, y con el <b>vocabulario del cliente</b>.</p>
+${pensa('¿En qué se diferencia que una ERS sea «correcta» de que esté «validada»?', 'Correcta es una <b>propiedad</b> del documento: cada requisito refleja una necesidad real. Validar es la <b>actividad</b> que lo comprueba, revisando el documento con el equipo y con el cliente.')}
+${tabla(['Concepto', 'Qué es', 'Ejemplo'], [
+  ['<b>Correcta</b>', 'Una <b>propiedad</b> del documento: cada requisito responde a una necesidad real.', 'Todo lo que pide la ERS del gimnasio, el gimnasio lo necesita.'],
+  ['<b>Verificable</b>', 'Una <b>propiedad</b> de cada requisito: hay una prueba razonable para comprobarlo.', '«Menos de 2 segundos» se puede medir.'],
+  ['<b>Validación</b>', 'Una <b>actividad</b>: revisar el documento con el equipo y con el cliente.', 'El dueño del gimnasio lee la ERS y confirma que es lo que quiere.']
+])}
 <h3>Gestionar requisitos que cambian</h3>
-<p>Los requisitos <b>cambian</b> porque varían el ambiente y la comprensión de cliente y desarrollador (es uno de los cinco factores de dificultad). Por eso la definición de la cátedra habla de <b>mantener</b> los requisitos, no solo de descubrirlos. El material no tiene una sección propia de gestión de requisitos, pero de la plantilla IEEE 830 se pueden rescatar tres características de la ERS que la facilitan: clasificarlos por <b>estabilidad</b>, hacer el documento <b>modificable</b> y mantener la <b>trazabilidad</b> para saber qué se ve afectado por un cambio.</p>
+<p>Los requisitos <b>cambian</b>, porque cambian el ambiente y lo que entienden cliente y desarrollador. Por eso la IR también tiene que <b>mantenerlos</b>. El material no tiene una sección propia de gestión de requisitos, pero tres características de la ERS la facilitan: clasificarlos por <b>estabilidad</b>, que el documento sea <b>modificable</b> y mantener la <b>trazabilidad</b> para saber qué se ve afectado por un cambio.</p>
 ${fuera('En la bibliografía general, la «gestión de requisitos» suele incluir además un procedimiento formal de control de cambios (solicitar, analizar el impacto, aprobar y registrar cada cambio). Ese procedimiento no aparece desarrollado en el material de la materia.')}
+${extra(`<p><b>Otras miradas sobre la validación</b> (ver también la lección 5): Loucopoulos dice que certifica que el modelo coincide con las <b>intenciones de clientes y usuarios</b>, y que se hace en paralelo, también sobre modelos intermedios. En el proceso de Pressman, la validación es la <b>revisión</b>: el cliente revisa la documentación y puede pedir cambios que obligan a revisar el plan y las estimaciones.</p>
+<p><b>Herramientas</b> como RequisitePro o Doors ayudan a que la ERS sea modificable.</p>`)}
 `,
       mem: [
-        'Buena ERS: correcta, no ambigua, completa, consistente, clasificada, verificable, modificable, trazable.',
-        'Verificable: existe un proceso finito y no costoso para comprobarlo; «a veces», «bien», «adecuado» lo impiden.',
-        'Trazabilidad hacia atrás = origen; hacia adelante = componentes que lo implementan.',
-        'Clasificada: por importancia (esenciales, condicionales, opcionales) o por estabilidad.'
+        'Buena ERS: correcta · no ambigua · completa · consistente · clasificada · verificable · modificable · trazable.',
+        'Verificable = hay una prueba finita y no costosa. «A veces», «bien», «adecuado» → ambiguo → no verificable.',
+        'Completa = no falta nada (también entradas no válidas). Consistente = nada se contradice.',
+        'Trazabilidad: hacia atrás = de dónde salió; hacia adelante = qué componentes lo realizan.',
+        'Validar = revisar con el equipo (interno) y con el cliente (externo) que sea consistente y completo.'
       ],
       src: 'IEEE 830 (plantilla ERS) · Apunte de cátedra · Tesis LEL, cap. 2',
       chk: [
@@ -636,8 +677,8 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
           w: 'La plantilla IEEE 830 define la trazabilidad hacia atrás como el origen del requisito (documento, persona) y hacia adelante como los componentes que lo realizan.',
           n: [null, 'Eso es la trazabilidad hacia adelante.', 'Detectar contradicciones tiene que ver con la consistencia.', 'La prioridad corresponde a la característica «clasificada».'],
           src: 'IEEE 830 (plantilla ERS)' },
-        { id: 'ir8-c3', t: 'vf', q: 'Según el IEEE 830, un requisito es verificable si existe un proceso finito y no costoso para demostrar que el sistema lo cumple.',
-          o: ['Verdadero: es la definición de requisito verificable de la plantilla',
+        { id: 'ir8-c3', t: 'vf', q: 'Un requisito es verificable si existe un proceso finito y no costoso para demostrar que el sistema lo cumple.',
+          o: ['Verdadero: es la definición de requisito verificable del IEEE 830',
               'Falso: alcanza con que exista algún proceso, aunque sea muy costoso',
               'Falso: verificable significa que el cliente lo aprobó por escrito'],
           w: 'La plantilla define así la verificabilidad; por eso el requisito de la nube tóxica de 25 km no es verificable: comprobarlo costaría demasiado.',
@@ -671,14 +712,14 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
       w: 'La segunda acepción del IEEE es la condición o capacidad que debe tener un sistema para satisfacer un contrato, estándar u otro documento impuesto formalmente.',
       n: [null, 'Esa es solo la primera de las tres acepciones.', 'El IEEE lo incluye explícitamente como requisito (segunda acepción).'],
       src: 'Apunte de cátedra' },
-    { id: 'ir-04', l: 'ir1', dif: 1, t: 'm', q: 'Marcá todos los beneficios de la IR que menciona el apunte de cátedra.',
+    { id: 'ir-04', l: 'ir1', dif: 1, t: 'm', q: 'Marcá todos los que son beneficios de la IR.',
       o: ['Mejora la capacidad de predecir cronogramas',
           'Mejora la comunicación entre equipos',
           'Evita rechazos de los usuarios finales',
           'Elimina la necesidad de probar el sistema',
           'Garantiza que los requisitos no cambien'],
       c: [0, 1, 2],
-      w: 'El apunte lista seis beneficios: gestión estructurada, mejor predicción de cronogramas, menos costos y retrasos, mejor calidad, mejor comunicación y menos rechazos.',
+      w: 'Los seis beneficios son: gestión estructurada, mejor predicción de cronogramas, menos costos y retrasos, mejor calidad, mejor comunicación y menos rechazos.',
       n: [null, null, null, 'La IR no reemplaza las pruebas; de hecho, requisitos verificables facilitan probar.', 'Los requisitos cambian; por eso la IR también se ocupa de mantenerlos.'],
       src: 'Apunte de cátedra' },
     { id: 'ir-05', l: 'ir1', dif: 3, t: 'caso', q: 'Una empresa entregó un sistema de turnos y los usuarios finales se negaron a usarlo: nunca los habían consultado ni les habían hecho revisar los requisitos. ¿Qué beneficio de la IR se perdió más directamente?',
@@ -688,7 +729,7 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
       w: 'El apunte justifica «evita rechazos de usuarios finales» con que la IR obliga al cliente a revisar sus requisitos y lo involucra durante todo el desarrollo.',
       n: [null, 'Ese beneficio trata de estimar costos, tiempos y recursos, no de la aceptación del usuario.', 'Ese beneficio habla de la organización del trabajo, no de la participación del usuario.'],
       src: 'Apunte de cátedra' },
-    { id: 'ir-06', l: 'ir1', dif: 2, t: 's', q: '¿Por qué la definición de IR de la cátedra habla de <b>mantener</b> los requisitos y no solo de descubrirlos y documentarlos?',
+    { id: 'ir-06', l: 'ir1', dif: 2, t: 's', q: '¿Por qué la definición de IR habla de <b>mantener</b> los requisitos y no solo de descubrirlos y documentarlos?',
       o: ['Porque los requisitos cambian con el ambiente y con lo que se entiende del problema',
           'Porque, una vez documentados, quedan fijos y alcanza con guardarlos en un archivo',
           'Porque mantenerlos es tarea del equipo de soporte y no de los analistas del proyecto',
@@ -696,14 +737,14 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
       w: 'Los requisitos cambian por variaciones del ambiente y de la comprensión de cliente y desarrollador (uno de los factores de dificultad de la tesis). Por eso la IR no termina al descubrirlos: tiene que mantenerlos al día.',
       n: [null, 'Es al revés: si quedaran fijos, no haría falta mantenerlos.', 'La definición pone el mantenimiento dentro de la propia IR.', 'El documento se usa desde el comienzo: es el acuerdo entre cliente y desarrolladores.'],
       src: 'Apunte de cátedra · Tesis LEL, cap. 2' },
-    { id: 'ir-07', l: 'ir1', dif: 1, t: 'vf', q: 'Sommerville señala que en la industria el término «requerimiento» se usa siempre con el mismo significado.',
+    { id: 'ir-07', l: 'ir1', dif: 1, t: 'vf', q: 'En la industria, el término «requerimiento» se usa siempre con el mismo significado.',
       o: ['Falso: a veces es una declaración abstracta y otras una restricción',
           'Verdadero: siempre designa un servicio que el sistema debe proveer',
           'Verdadero: siempre designa una restricción sobre el sistema'],
-      w: 'Sommerville dice que el término no se usa de forma consistente: a veces es una declaración abstracta de alto nivel de un servicio y otras una restricción del sistema.',
+      w: 'El término no se usa de forma consistente: a veces es una declaración abstracta de alto nivel de un servicio y otras una restricción del sistema.',
       n: [null, 'Esa es solo una de las formas en que se usa.', 'Esa es la otra forma; justamente conviven las dos.'],
       src: 'Sommerville, cap. 5' },
-    { id: 'ir-85', l: 'ir1', dif: 1, t: 'comp', q: 'Según la tesis, la meta de la IR es entregar una especificación de requerimientos de software ___.',
+    { id: 'ir-85', l: 'ir1', dif: 1, t: 'comp', q: 'La meta de la IR es entregar una especificación de requerimientos de software ___.',
       o: ['correcta y completa', 'breve y flexible', 'formal y matemática', 'técnica y detallada'],
       w: 'La tesis define la IR como el proceso de recopilar, analizar y verificar las necesidades del cliente, con la meta de entregar una especificación de requerimientos de software correcta y completa.',
       n: [null, 'El material no pone la brevedad como meta.', 'Las especificaciones matemáticas son una notación posible, no la meta de la IR.', 'El detalle técnico corresponde a los requisitos del sistema, no es la meta general.'],
@@ -717,14 +758,14 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
       w: 'No agrega un servicio nuevo: restringe cómo se presta la búsqueda con un tiempo de respuesta, que es una propiedad típica de los no funcionales.',
       n: [null, 'El servicio de búsqueda sería otro requisito; este solo le pone un límite de tiempo.', 'No sale de una característica del dominio sino de una exigencia de desempeño.'],
       src: 'Sommerville, cap. 5' },
-    { id: 'ir-09', l: 'ir2', dif: 3, t: 'caso', q: 'Un sistema para las bibliotecas de una provincia deberá catalogar cada libro con el sistema de clasificación que usan todas las bibliotecas, sin importar lo que prefiera cada usuario. Según Sommerville, ¿qué tipo de requisito es?',
+    { id: 'ir-09', l: 'ir2', dif: 3, t: 'caso', q: 'Un sistema para las bibliotecas de una provincia deberá catalogar cada libro con el sistema de clasificación que usan todas las bibliotecas, sin importar lo que prefiera cada usuario. ¿Qué tipo de requisito es?',
       o: ['Del dominio: lo impone el área de aplicación, no un usuario puntual',
           'Organizacional: lo impone una política interna de la empresa desarrolladora',
           'Del producto: fija la eficiencia con la que el sistema guarda cada libro'],
       w: 'Los requisitos del dominio salen de las características del área de aplicación (acá, cómo trabajan las bibliotecas) más que de las necesidades de un usuario puntual. Es el mismo razonamiento del ejemplo de Sommerville con el estándar Z39.50.',
       n: [null, 'No sale de una política del desarrollador, sino de cómo funciona el dominio bibliotecario.', 'No dice nada de rapidez ni de memoria: dice qué clasificación hay que usar.'],
       src: 'Sommerville, cap. 5' },
-    { id: 'ir-10', l: 'ir2', dif: 2, t: 's', q: 'Según Sommerville, los requisitos no funcionales se refieren principalmente a…',
+    { id: 'ir-10', l: 'ir2', dif: 2, t: 's', q: 'Los requisitos no funcionales se refieren principalmente a…',
       o: ['las propiedades emergentes, como fiabilidad o tiempo de respuesta',
           'los servicios concretos que el sistema le da a cada usuario',
           'la secuencia de pantallas que recorre el usuario en cada tarea',
@@ -822,7 +863,7 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
       w: 'Los externos son interoperabilidad, éticos y legislativos (estos últimos con privacidad y seguridad).',
       n: [null, null, null, 'Entrega es organizacional.', 'Portabilidad es del producto.', 'Estándares es organizacional.'],
       src: 'Sommerville, cap. 5' },
-    { id: 'ir-20', l: 'ir3', dif: 1, t: 'par', q: 'Uní cada propiedad con una métrica que propone Sommerville para especificarla.',
+    { id: 'ir-20', l: 'ir3', dif: 1, t: 'par', q: 'Uní cada propiedad con una métrica que sirve para especificarla.',
       o: [['Rapidez', 'Transacciones procesadas por segundo'],
           ['Tamaño', 'Kilobytes'],
           ['Fiabilidad', 'Tiempo promedio entre fallas'],
@@ -885,7 +926,7 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
       w: 'Los requisitos del usuario son abstractos, en lenguaje natural y sin diseño, y los leen incluso los administradores. Los del sistema son la versión detallada: sirven de contrato y son el punto de partida del diseño.',
       n: [null, null, null, 'Eso es propio de los requisitos del sistema (la especificación funcional).', 'El apunte dice eso de los requisitos del sistema, la versión ampliada de los del usuario.'],
       src: 'Sommerville, cap. 5 · Apunte de cátedra' },
-    { id: 'ir-25', l: 'ir4', dif: 1, t: 's', q: '¿Cuál de estas es una pauta de Sommerville para redactar requisitos del usuario?',
+    { id: 'ir-25', l: 'ir4', dif: 1, t: 's', q: '¿Cuál de estas es una pauta para redactar requisitos del usuario?',
       o: ['Definir un formato estándar y que todos los requisitos lo respeten',
           'Usar la mayor cantidad posible de vocabulario técnico informático',
           'Escribirlos directamente en un lenguaje de programación como Java',
@@ -907,7 +948,7 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
       w: 'Es una declaración abstracta, en lenguaje natural, dirigida a un administrador del cliente sin conocimiento técnico: un requisito del usuario.',
       n: [null, 'Los del sistema detallan con precisión cada servicio y sirven de contrato.', 'La especificación del diseño describe el diseño del software y la leen arquitectos y desarrolladores.'],
       src: 'Sommerville, cap. 5' },
-    { id: 'ir-28', l: 'ir4', dif: 1, t: 's', q: 'Según Sommerville, ¿qué es una descripción abstracta del diseño del software que sirve de base para un diseño e implementación detallados?',
+    { id: 'ir-28', l: 'ir4', dif: 1, t: 's', q: '¿Qué es una descripción abstracta del diseño del software que sirve de base para un diseño e implementación detallados?',
       o: ['La especificación del diseño', 'Los requisitos del sistema', 'Los requisitos del usuario', 'Los requisitos del dominio'],
       w: 'Sommerville separa tres niveles: requisitos del usuario (abstractos), del sistema (detallados, contrato) y especificación del diseño (base para el diseño e implementación detallados).',
       n: [null, 'Los del sistema detallan servicios y restricciones, pero no describen el diseño.', 'Los del usuario están en lenguaje natural y evitan los detalles de diseño.', 'Los del dominio son un tipo de requisito que sale del área de aplicación.'],
@@ -946,12 +987,12 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
       o: ['Definición del problema', 'Estructuración de puntos de vista', 'Colección tabular', 'Estructuración de datos', 'Modelado combinado de puntos de vista', 'Análisis de restricciones'],
       w: 'CORE primero define el problema y lo divide en puntos de vista; luego reúne flujos (colección tabular), estructura los datos, modela cada punto de vista y su combinación, y al final analiza restricciones.',
       src: 'Tesis LEL, cap. 2' },
-    { id: 'ir-33', l: 'ir5', dif: 2, t: 'caso', q: 'Con un bosquejo inicial del documento, el equipo lee los requisitos, los investiga, resalta problemas, busca alternativas y agenda reuniones con el cliente para discutirlos. ¿En qué actividad de la cátedra está?',
+    { id: 'ir-33', l: 'ir5', dif: 2, t: 'caso', q: 'Con un bosquejo inicial del documento, el equipo lee los requisitos, los investiga, resalta problemas, busca alternativas y agenda reuniones con el cliente para discutirlos. ¿En qué actividad de la IR está?',
       o: ['Análisis', 'Extracción', 'Especificación', 'Validación'],
       w: 'El apunte describe así el análisis: parte del bosquejo inicial, conceptúa e investiga los requisitos, resalta problemas, busca soluciones y se reúne con el cliente.',
       n: [null, 'La extracción es descubrir los requisitos; acá ya hay un bosquejo.', 'La especificación documenta lo ya acordado, «pasando en limpio».', 'La validación es la etapa final, sobre el documento especificado.'],
       src: 'Apunte de cátedra' },
-    { id: 'ir-34', l: 'ir5', dif: 2, t: 's', q: '¿Por qué la cátedra dice que la validación es un punto de control <b>interno y externo</b>?',
+    { id: 'ir-34', l: 'ir5', dif: 2, t: 's', q: '¿Por qué se dice que la validación es un punto de control <b>interno y externo</b>?',
       o: ['Porque el equipo revisa su trabajo y además se valida con el cliente',
           'Porque se validan tanto los requisitos funcionales como los otros',
           'Porque la hace primero el analista y después el programador',
@@ -959,7 +1000,7 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
       w: 'Interno, porque se verifica dentro del equipo lo que se está haciendo; externo, porque se valida con el cliente.',
       n: [null, 'Interno/externo se refiere a quién controla, no al tipo de requisito.', 'El material no habla de analista y programador en este punto.', 'Validar modelos intermedios es la idea de Loucopoulos, no el sentido de interno/externo.'],
       src: 'Apunte de cátedra' },
-    { id: 'ir-35', l: 'ir5', dif: 1, t: 'm', q: 'Marcá todos los factores que, según la tesis, dificultan especificar requisitos.',
+    { id: 'ir-35', l: 'ir5', dif: 1, t: 'm', q: 'Marcá todos los factores que dificultan especificar requisitos.',
       o: ['Poca calidad en la comunicación',
           'Técnicas o herramientas no adecuadas',
           'Tendencia a reducir el tiempo de análisis',
@@ -993,7 +1034,7 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
       w: 'Siempre hay una validación del documento especificado, pero validar los modelos intermedios (cada vez que entra o se integra información nueva) detecta errores antes. Las dos ideas se complementan.',
       n: [null, 'Las posturas no se excluyen: una pone el foco en el cierre y la otra en el camino.', 'La cátedra valida dentro del equipo y con el cliente; Loucopoulos habla de las intenciones de clientes y usuarios.', 'Las dos hablan de validar requisitos y modelos, no código.'],
       src: 'Apunte de cátedra · Tesis LEL, cap. 2' },
-    { id: 'ir-75', l: 'ir5', dif: 2, t: 'm', q: 'Marcá todas las tareas que la cátedra ubica en la actividad de <b>análisis</b>.',
+    { id: 'ir-75', l: 'ir5', dif: 2, t: 'm', q: 'Marcá todas las tareas que corresponden a la actividad de <b>análisis</b>.',
       o: ['Leer e investigar los requisitos del bosquejo inicial',
           'Resaltar problemas y buscar alternativas y soluciones',
           'Fijar reuniones con el cliente para discutir los requisitos',
@@ -1003,7 +1044,7 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
       w: 'El análisis parte del bosquejo inicial: se leen, conceptúan e investigan los requisitos, se resaltan problemas, se buscan alternativas y se discuten con el cliente.',
       n: [null, null, null, 'Eso es la especificación.', 'Eso es la validación.'],
       src: 'Apunte de cátedra' },
-    { id: 'ir-76', l: 'ir5', dif: 3, t: 'caso', q: 'Durante la validación, el equipo descubre que nadie relevó las necesidades del área de depósito. Según cómo describe la cátedra las actividades, ¿qué corresponde hacer?',
+    { id: 'ir-76', l: 'ir5', dif: 3, t: 'caso', q: 'Durante la validación, el equipo descubre que nadie relevó las necesidades del área de depósito. ¿Qué corresponde hacer?',
       o: ['Abrir un nuevo ciclo, empezando por la extracción con esa área',
           'Agregar en la ERS lo que el equipo supone que necesita el depósito',
           'Darlo por cerrado, porque la validación es la última actividad',
@@ -1013,7 +1054,7 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
       src: 'Apunte de cátedra' },
 
     /* ── ir6 ── */
-    { id: 'ir-39', l: 'ir6', dif: 3, t: 'caso', q: 'Un analista necesita entender en detalle cómo los operarios arman un pedido en el depósito y poder revisarlo cuantas veces haga falta. ¿Qué herramienta del apunte le conviene?',
+    { id: 'ir-39', l: 'ir6', dif: 3, t: 'caso', q: 'Un analista necesita entender en detalle cómo los operarios arman un pedido en el depósito y poder revisarlo cuantas veces haga falta. ¿Qué técnica le conviene?',
       o: ['Grabación de video del proceso',
           'Cuestionario con preguntas cerradas',
           'Brainstorming con los operarios',
@@ -1093,7 +1134,7 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
       w: 'El brainstorming busca la máxima cantidad de ideas en grupo, sin críticas, y es especialmente útil al comienzo, cuando los requisitos todavía son difusos.',
       n: [null, 'Las preguntas cerradas predeterminan las respuestas: no sirven si todavía no se sabe qué preguntar.', 'La grabación sirve para analizar un proceso que ya existe, no para generar ideas nuevas.', 'Las entrevistas son individuales y lo que se pide es una sola reunión grupal.'],
       src: 'Tesis LEL, cap. 2 · Apunte de cátedra' },
-    { id: 'ir-78', l: 'ir6', dif: 3, t: 'caso', q: 'Vas a entrevistar al dueño, a la encargada y a tres cajeros de un supermercado. Siguiendo el enfoque que propone la tesis, ¿en qué orden conviene hacerlo?',
+    { id: 'ir-78', l: 'ir6', dif: 3, t: 'caso', q: 'Vas a entrevistar al dueño, a la encargada y a tres cajeros de un supermercado. ¿En qué orden conviene hacerlo?',
       o: ['Dueño, encargada y cajeros: de la visión global al detalle de cada tarea',
           'Cajeros, encargada y dueño: primero el detalle y al final los objetivos',
           'Todos juntos en una sola entrevista, para ahorrar tiempo de agenda',
@@ -1146,7 +1187,7 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
       w: 'La 2.5 describe los factores que, si cambian, pueden afectar a los requisitos; la plantilla usa justamente el ejemplo del sistema operativo.',
       n: [null, 'La 2.6 esboza mejoras futuras del sistema.', 'La 1.2 dice qué hará y qué no hará el sistema y sus beneficios.', 'La 2.1 relaciona el producto con otros productos o con el sistema mayor.'],
       src: 'IEEE 830 (plantilla ERS)' },
-    { id: 'ir-53', l: 'ir7', dif: 2, t: 'm', q: 'Marcá todas las situaciones en las que Sommerville recomienda usar un PDL.',
+    { id: 'ir-53', l: 'ir7', dif: 2, t: 'm', q: 'Marcá todas las situaciones en las que conviene usar un PDL.',
       o: ['Una operación es una secuencia de acciones simples cuyo orden importa',
           'Hay que especificar interfaces de hardware y software',
           'Hay que explicarle los servicios a un gerente sin formación técnica',
@@ -1234,13 +1275,13 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
       w: 'Hacia atrás: el origen del requisito. Hacia adelante: los componentes del sistema que realizan ese requisito.',
       n: [null, 'Ese es el sentido de la trazabilidad hacia atrás.', 'Los requisitos futuros son una subsección de la ERS (2.6), no la trazabilidad.'],
       src: 'IEEE 830 (plantilla ERS)' },
-    { id: 'ir-63', l: 'ir8', dif: 2, t: 'm', q: 'Marcá todas las expresiones que, según el IEEE 830, introducen ambigüedad en un requisito.',
+    { id: 'ir-63', l: 'ir8', dif: 2, t: 'm', q: 'Marcá todas las expresiones que introducen ambigüedad en un requisito.',
       o: ['«a veces»', '«bien»', '«adecuado»', '«en menos de 2 segundos»', '«no más de dos errores por día»'],
       c: [0, 1, 2],
       w: 'La plantilla cita «a veces», «bien» y «adecuado» como expresiones que introducen ambigüedad y hacen que el requisito no sea verificable.',
       n: [null, null, null, 'Es una medida concreta y comprobable.', 'Es la medida que usa Sommerville para volver verificable una meta.'],
       src: 'IEEE 830 (plantilla ERS) · Sommerville, cap. 5' },
-    { id: 'ir-64', l: 'ir8', dif: 1, t: 's', q: 'Según el IEEE 830, ¿cómo se pueden clasificar los requisitos por importancia?',
+    { id: 'ir-64', l: 'ir8', dif: 1, t: 's', q: 'En una ERS «clasificada», ¿cómo se ordenan los requisitos por importancia?',
       o: ['Esenciales, condicionales u opcionales',
           'Funcionales, no funcionales o del dominio',
           'Del usuario, del sistema o de diseño',
@@ -1248,7 +1289,7 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
       w: 'La característica «clasificada» ordena los requisitos por importancia (esenciales, condicionales u opcionales) o por estabilidad.',
       n: [null, 'Esa es la clasificación por tipo de Sommerville, no por importancia.', 'Esos son los niveles de descripción de Sommerville.', 'Esa es la clasificación de los no funcionales.'],
       src: 'IEEE 830 (plantilla ERS)' },
-    { id: 'ir-65', l: 'ir8', dif: 3, t: 'caso', q: 'Un requisito dice: «El sistema funcionará sin fallas durante 50 años de uso continuo». Aunque tiene un número, ¿por qué no es verificable según el IEEE 830?',
+    { id: 'ir-65', l: 'ir8', dif: 3, t: 'caso', q: 'Un requisito dice: «El sistema funcionará sin fallas durante 50 años de uso continuo». Aunque tiene un número, ¿por qué no es verificable?',
       o: ['Porque no hay un proceso finito y no costoso para comprobarlo',
           'Porque usa una palabra ambigua, como «adecuado» o «bien»',
           'Porque no indica de qué documento o persona salió el requisito',
@@ -1256,7 +1297,7 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
       w: 'Verificable exige un proceso finito y no costoso para demostrar que el sistema cumple el requisito. Comprobarlo llevaría 50 años: pasa lo mismo que con el ejemplo de la nube tóxica de la plantilla.',
       n: [null, 'La redacción es precisa: el problema no es la ambigüedad sino el costo de probarlo.', 'Eso sería un problema de trazabilidad, no de verificabilidad.', 'El enunciado no menciona ningún otro requisito: no hay contradicción.'],
       src: 'IEEE 830 (plantilla ERS)' },
-    { id: 'ir-66', l: 'ir8', dif: 2, t: 'vf', q: 'Para la cátedra, validar los requisitos implica verificar que sean consistentes y completos.',
+    { id: 'ir-66', l: 'ir8', dif: 2, t: 'vf', q: 'Validar los requisitos implica verificar que sean consistentes y completos.',
       o: ['Verdadero: la validación busca que describan un sistema aceptable',
           'Falso: validar es solo pedirle al cliente que firme el documento',
           'Falso: validar es escribir el código que cumple los requisitos'],
@@ -1320,8 +1361,8 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
   /* ═════════════════════════ DESARROLLO ═════════════════════════ */
   desarrollo: [
     { id: 'ir-d1', l: 'ir2',
-      q: 'Explicá la diferencia entre requisitos funcionales y no funcionales, dá un ejemplo de cada uno para un sistema de turnos médicos y justificá por qué Sommerville dice que los no funcionales suelen ser más críticos.',
-      a: '<p>Los requisitos <b>funcionales</b> declaran los servicios que el sistema tiene que proveer y cómo reacciona en situaciones particulares: responden a «¿qué hace?». Por ejemplo: «El sistema permitirá al paciente pedir un turno eligiendo médico, día y horario».</p><p>Los <b>no funcionales</b> no describen una función puntual, sino restricciones sobre los servicios o propiedades emergentes del sistema, como la fiabilidad, el tiempo de respuesta o la capacidad de almacenamiento. Por ejemplo: «El sistema confirmará cada turno en menos de 3 segundos con 100 usuarios conectados».</p><p>Sommerville afirma que los no funcionales suelen ser más críticos que un funcional aislado porque afectan al sistema entero: si falta una función, el resto sigue sirviendo; pero si el sistema es tan lento o tan poco confiable que nadie puede usarlo, todas las funciones quedan inutilizables. Por eso además conviene escribirlos de forma verificable, con una medida concreta.</p>',
+      q: 'Explicá la diferencia entre requisitos funcionales y no funcionales, dá un ejemplo de cada uno para un sistema de turnos médicos y justificá por qué los no funcionales suelen ser más críticos.',
+      a: '<p>Los requisitos <b>funcionales</b> declaran los servicios que el sistema tiene que proveer y cómo reacciona en situaciones particulares: responden a «¿qué hace?». Por ejemplo: «El sistema permitirá al paciente pedir un turno eligiendo médico, día y horario».</p><p>Los <b>no funcionales</b> no describen una función puntual, sino restricciones sobre los servicios o propiedades emergentes del sistema, como la fiabilidad, el tiempo de respuesta o la capacidad de almacenamiento. Por ejemplo: «El sistema confirmará cada turno en menos de 3 segundos con 100 usuarios conectados».</p><p>Los no funcionales suelen ser más críticos que un funcional aislado porque afectan al sistema entero: si falta una función, el resto sigue sirviendo; pero si el sistema es tan lento o tan poco confiable que nadie puede usarlo, todas las funciones quedan inutilizables. Por eso además conviene escribirlos de forma verificable, con una medida concreta.</p>',
       k: ['Define funcional como servicio que da el sistema y cómo reacciona',
           'Define no funcional como restricción o propiedad emergente',
           'Da un ejemplo funcional pertinente para turnos',
@@ -1329,8 +1370,8 @@ ${fuera('En la bibliografía general, la «gestión de requisitos» suele inclui
           'Justifica la criticidad: si falla un no funcional, el sistema puede quedar inutilizable'],
       src: 'Sommerville, cap. 5' },
     { id: 'ir-d2', l: 'ir3',
-      q: 'Un cliente pide que el sistema sea «rápido y fácil de usar». Explicá por qué así no sirve como requisito y reescribilo para que sea verificable, justificando con la bibliografía.',
-      a: '<p>«Rápido y fácil de usar» es una <b>meta</b>, no un requisito verificable. Sommerville distingue las dos cosas: la meta expresa una intención general; el requisito no funcional verificable fija una medida que se puede comprobar. El IEEE 830 coincide: un requisito es verificable si existe un proceso finito y no costoso para demostrar que el sistema lo cumple, y palabras vagas como «bien» o «adecuado» introducen ambigüedad. Así como está, cada uno entendería algo distinto por «rápido».</p><p>Conviene separarlo en dos requisitos (así se evita además la conjunción de requerimientos) y ponerles métricas: «El sistema responderá cada consulta en menos de 2 segundos con 50 usuarios conectados» (tiempo de respuesta) y «Después de una capacitación de dos horas, los usuarios no cometerán más de dos errores por día» (usabilidad, como en el ejemplo de Sommerville). Como a los clientes les cuesta traducir sus metas en números, el analista propone los valores y el cliente los valida.</p>',
+      q: 'Un cliente pide que el sistema sea «rápido y fácil de usar». Explicá por qué así no sirve como requisito y reescribilo para que sea verificable, justificando tu respuesta.',
+      a: '<p>«Rápido y fácil de usar» es una <b>meta</b>, no un requisito verificable. La meta expresa una intención general; el requisito no funcional verificable fija una medida que se puede comprobar. Un requisito es verificable si existe un proceso finito y no costoso para demostrar que el sistema lo cumple, y palabras vagas como «bien» o «adecuado» introducen ambigüedad. Así como está, cada uno entendería algo distinto por «rápido».</p><p>Conviene separarlo en dos requisitos (así se evita además la conjunción de requerimientos) y ponerles métricas: «El sistema responderá cada consulta en menos de 2 segundos con 50 usuarios conectados» (tiempo de respuesta) y «Después de una capacitación de dos horas, los usuarios no cometerán más de dos errores por día» (usabilidad, como en el ejemplo de Sommerville). Como a los clientes les cuesta traducir sus metas en números, el analista propone los valores y el cliente los valida.</p>',
       k: ['Identifica que es una meta y no un requisito verificable',
           'Usa la definición de verificable (proceso finito y no costoso) o el problema de la ambigüedad',
           'Separa rapidez y facilidad de uso en dos requisitos',

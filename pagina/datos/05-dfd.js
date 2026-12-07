@@ -105,51 +105,53 @@
   TEMA({
     id: 'dfd', n: 5, t: 'Diagramas de flujo de datos',
     c: 'Componentes, notaciones, reglas, lógico y físico, niveles',
-    pp: 'El DFD es una herramienta gráfica del análisis estructurado: muestra cómo se mueven los datos por un sistema, con cuatro componentes, dos notaciones, siete reglas, dos tipos (lógico y físico) y varios niveles de detalle.',
+    pp: 'Un <b>DFD</b> (diagrama de flujo de datos) es un dibujo que muestra cómo se mueven los <b>datos</b> en un sistema: de dónde vienen, qué los transforma, dónde se guardan y a dónde van. Se arma con cuatro componentes y siete reglas, y se dibuja por niveles, de lo general a lo particular.',
 
     lecciones: [
       /* ───────────── Lección 1 ───────────── */
       {
-        id: 'dfd1', t: 'Qué es un DFD, para qué sirve y de dónde viene', min: 6,
-        pp: 'Un DFD es una representación visual de cómo se mueven los datos por un sistema o proceso. Lo presentaron Constantine y Yourdon en los 70 y hoy se usa para dar una visión de alto nivel del sistema.',
+        id: 'dfd1', t: 'Qué es un DFD y para qué sirve', min: 5,
+        pp: 'Un <b>diagrama de flujo de datos (DFD)</b> es un dibujo que muestra el <b>recorrido de los datos</b> en un sistema o en un proceso de negocio: por dónde entran, qué los transforma, dónde se guardan y por dónde salen.',
         obj: [
-          'Definir qué es un DFD y qué pregunta responde sobre un sistema',
-          'Explicar con un ejemplo para qué le sirve un DFD a un analista',
-          'Distinguir quiénes introdujeron los DFD y quiénes estandarizaron su notación'
+          'Decir qué es un DFD en una frase y qué pregunta responde.',
+          'Explicar para qué le sirve a un analista, con un ejemplo.',
+          'Nombrar quiénes crearon los DFD y quiénes estandarizaron sus símbolos.'
         ],
         html: `
-<p>Un <b>diagrama de flujo de datos (DFD)</b> es una representación visual del recorrido de los datos a través de un <b>sistema de información</b> o de un <b>proceso de negocio</b>. Con pocos símbolos gráficos muestra tres cosas: las <b>rutas</b> que siguen los datos, los <b>procesos</b> que los transforman y los <b>almacenes</b> donde quedan guardados, desde el momento en que entran al sistema hasta que salen.</p>
-<p>La pregunta que contesta un DFD no es «¿qué pasos ejecuta el programa?» sino «¿qué pasa con los datos?»: de dónde vienen, quién los modifica, dónde se guardan y a quién le llegan. Se usa en ingeniería de software, análisis de sistemas, mejora de procesos, gestión empresarial y también en el desarrollo ágil.</p>
-${clave('El DFD mira el <b>movimiento de los datos</b>, no los procedimientos del software. Esa fue justamente la idea con la que nació.')}
-${pensa('Si un DFD no te dice «qué pasos ejecuta el programa», ¿qué información esperás encontrar en él? Probalo con la venta de un kiosco.', 'De dónde vienen los datos, quién los transforma, dónde se guardan y a quién llegan. En el kiosco: el cliente pide un producto (los datos entran), se registra la venta (se transforman), queda anotada en el registro de ventas (se guardan) y el cliente recibe el ticket (salen).')}
-${ej('<p>Un reclamo a una aseguradora: lo <b>envía</b> el cliente, la compañía lo <b>tramita y evalúa</b>, un tasador lo <b>revisa o investiga</b> y al final se <b>rechaza o se paga</b>. Dibujado como DFD, el analista puede ver dónde se traba el trámite (cuellos de botella), en qué tramo es más probable el fraude y qué conviene rediseñar, y además los interesados entienden el proceso de un vistazo.</p>', 'Ejemplo del material')}
+${def('<p><b>Un DFD es</b> un dibujo, con pocos símbolos, que muestra cómo se mueven los <b>datos</b> en un sistema de información o en un proceso de negocio: por dónde <b>entran</b>, qué <b>procesos</b> los transforman, dónde se <b>guardan</b> y por dónde <b>salen</b>.</p>')}
+<p>Un DFD responde una sola pregunta: <b>¿qué pasa con los datos?</b> No muestra qué instrucciones ejecuta el programa. Mira los datos, no los procedimientos.</p>
+<p>Es la herramienta típica del <b>análisis estructurado</b>, que estudia un sistema a partir de sus funciones y de los datos que circulan entre ellas.</p>
+${ej('<p>En toda la unidad usamos el mismo ejemplo: el <b>sistema de turnos de un consultorio</b>.</p><ol><li>El <b>paciente</b> pide un turno: los datos <b>entran</b>.</li><li>El sistema controla el pedido y le asigna un horario libre: los datos se <b>transforman</b>.</li><li>El turno queda anotado en el registro de turnos: los datos se <b>guardan</b>.</li><li>El paciente recibe su turno y el <b>médico</b>, su agenda del día: los datos <b>salen</b>.</li></ol><p>El DFD dibuja ese recorrido.</p>', 'El ejemplo de la unidad: turnos de un consultorio')}
+${pensa('En el DFD del consultorio, ¿qué esperás encontrar? ¿Y qué no?', 'Vas a encontrar de dónde vienen los datos (el paciente pide un turno), qué los transforma (asignar el turno), dónde se guardan (el registro de turnos) y a quién llegan (el paciente y el médico). No vas a encontrar las instrucciones que ejecuta el programa: el DFD mira los datos, no los procedimientos.')}
 <h3>Para qué sirve</h3>
-<p>El material le atribuye siete beneficios. Conviene recordarlos agrupados:</p>
-<ul>
-<li><b>Entender:</b> da <b>claridad</b> (símbolos y etiquetas simples explican mejor que párrafos de texto) y permite <b>analizar</b> las relaciones e interacciones entre las partes del sistema.</li>
-<li><b>Mejorar:</b> ayuda a <b>identificar problemas</b> (cuellos de botella, inconsistencias, redundancias) y a <b>mejorar procesos</b> optimizando los flujos de datos.</li>
-<li><b>Comunicar:</b> impulsa la <b>colaboración</b>, porque es un punto de referencia común para todos los interesados, y sirve de <b>documentación</b> (secuencia, requisitos y procesos del flujo).</li>
-<li><b>Proteger:</b> muestra por dónde <b>entra y sale la información confidencial</b>, lo que ayuda a atacar riesgos de seguridad de los datos.</li>
-</ul>
-${pensa('¿Por qué un dibujo con pocos símbolos puede servir más que un texto largo para que el área de ventas y los programadores se pongan de acuerdo sobre un proceso?', 'Porque todos miran lo mismo y lo entienden de un vistazo, sin interpretar párrafos: el DFD funciona como punto de referencia común. Es lo que el material llama ganar claridad e impulsar la colaboración.')}
-<h3>Un poco de historia</h3>
-${tabla(['Momento', 'Qué pasó'], [
-  ['Década de 1970', '<b>Larry Constantine</b> y <b>Ed Yourdon</b> presentan los DFD en el libro <em>Structured Design</em>, centrados en cómo se mueven los datos y no en los procedimientos.'],
-  ['Después', '<b>Tom DeMarco</b>, <b>Chris Gane</b> y <b>Trish Sarson</b> los popularizan con <b>símbolos y notaciones estandarizados</b> que se siguen usando.'],
-  ['Con el tiempo', 'Nacidos en la ingeniería de software, los adoptan también los <b>profesionales de negocios</b> para entender y mejorar procesos.'],
-  ['Hoy', 'Desde los años 90 conviven con otras herramientas de modelado (UML), y se usan sobre todo para dar una <b>visión general de alto nivel</b> del sistema.']
+${tabla(['Para qué', 'Qué significa', 'En el consultorio'], [
+  ['<b>Entender</b>', 'Da <b>claridad</b>: pocos símbolos explican más que muchos párrafos. Y permite <b>analizar</b> cómo se relacionan las partes del sistema.', 'Se ve de un vistazo cómo un pedido llega a la agenda del médico.'],
+  ['<b>Mejorar</b>', 'Ayuda a <b>encontrar problemas</b> (cuellos de botella, inconsistencias, datos repetidos o <b>redundancias</b>) y a <b>mejorar los procesos</b> optimizando los flujos de datos.', 'Aparece que el turno se anota dos veces: en papel y en la computadora.'],
+  ['<b>Comunicar</b>', 'Es un <b>punto de referencia común</b> para todos los interesados y sirve de <b>documentación</b>.', 'La secretaria, el médico y el programador miran el mismo dibujo.'],
+  ['<b>Proteger</b>', 'Muestra por dónde <b>entra y sale la información confidencial</b>, para cuidar la seguridad de los datos.', 'Se ve quién recibe los datos de salud de cada paciente.']
 ])}
-${ojo('No mezcles roles: Constantine y Yourdon los <b>introducen</b>; DeMarco, Gane y Sarson <b>estandarizan los símbolos</b>.')}
-${pensa('¿Qué aportó cada grupo a los DFD: Constantine y Yourdon, por un lado, y DeMarco, Gane y Sarson, por el otro?', 'Constantine y Yourdon aportaron la idea: modelar cómo se mueven los datos en lugar de los procedimientos. DeMarco, Gane y Sarson la difundieron con símbolos y notaciones estandarizados, que son los que se siguen usando.')}
-<h3>Conexiones con otros temas</h3>
-<p>El DFD es la herramienta típica del <b>análisis estructurado</b>, y por eso aparece en otros temas: la plantilla <b>IEEE 830</b> (tema 4) cuenta que en 1983 el estándar pedía expresar las funciones de la ERS como una jerarquía funcional <em>en paralelo con los DFD</em> del análisis estructurado. Y las <b>entradas y salidas</b> de la Teoría General de Sistemas reaparecen acá como los flujos que entran y salen por las entidades externas.</p>
-${fuera('<p>En la bibliografía es habitual aclarar que un DFD <b>no es un diagrama de flujo</b> (flowchart): no representa decisiones ni el orden de ejecución de los pasos. El resumen de cátedra lo menciona, pero esa distinción no está en la fuente del tema. Y ojo: IBM sí dice que el DFD ayuda a documentar «la secuencia» de un flujo de datos. Si te preguntan por el orden, aclará de qué fuente hablás.</p>')}
+${pensa('¿Por qué un dibujo con pocos símbolos puede servir más que un texto largo para que la secretaria, el médico y el programador se pongan de acuerdo?', 'Porque todos miran lo mismo y lo entienden de un vistazo, sin interpretar párrafos. El DFD es un <b>punto de referencia común</b>: da claridad e impulsa la colaboración.')}
+<h3>Quiénes lo crearon</h3>
+${tabla(['Quiénes', 'Qué hicieron'], [
+  ['<b>Larry Constantine y Ed Yourdon</b>', 'Los <b>presentaron</b> en los años 70, en el libro <em>Structured Design</em>. La idea: mirar cómo se mueven los datos, no los procedimientos del software.'],
+  ['<b>Tom DeMarco, Chris Gane y Trish Sarson</b>', 'Los <b>popularizaron</b> con símbolos <b>estandarizados</b>, que se siguen usando.']
+])}
+<p>Nacieron en la <b>ingeniería de software</b>. Después los adoptaron también los <b>profesionales de negocios</b>, para entender y mejorar sus procesos. Por eso un DFD sirve tanto para un sistema de software como para un trámite.</p>
+${ojo('No mezcles roles: Constantine y Yourdon los <b>crean</b>; DeMarco, Gane y Sarson <b>estandarizan los símbolos</b>.')}
+${pensa('¿Qué aportó cada grupo: Constantine y Yourdon, por un lado, y DeMarco, Gane y Sarson, por el otro?', 'Constantine y Yourdon aportaron la idea: modelar cómo se mueven los datos en lugar de los procedimientos. DeMarco, Gane y Sarson la difundieron con símbolos estandarizados, que son los que se siguen usando.')}
+${extra(`<p><b>El ejemplo del material: un reclamo a una aseguradora.</b> El cliente lo <b>envía</b>, la compañía lo <b>tramita y evalúa</b>, un tasador lo <b>revisa o investiga</b> y al final se <b>rechaza o se paga</b>. Con el DFD, el analista ve dónde se traba el trámite (cuellos de botella), en qué tramo es más probable el fraude y qué conviene rediseñar. Y los interesados entienden el proceso de un vistazo.</p>
+<p><b>Los siete beneficios, uno por uno:</b> claridad, análisis, identificar problemas, mejorar procesos, colaboración, documentación (de la secuencia, los requisitos y los procesos del flujo) y seguridad de los datos. Arriba están agrupados en cuatro.</p>
+<p><b>Dónde se usa:</b> ingeniería de software, análisis de sistemas, mejora de procesos, gestión empresarial y también desarrollo ágil.</p>
+<p><b>Hoy:</b> desde los años 90 conviven con herramientas de modelado más detalladas (UML, que no entra en la materia). Por eso se usan sobre todo para dar una <b>visión general de alto nivel</b> del sistema.</p>
+<p><b>Conexión con el tema 4:</b> la plantilla <b>IEEE 830</b> cuenta que en 1983 el estándar pedía expresar las funciones de la ERS como una jerarquía funcional <em>en paralelo con los DFD</em> del análisis estructurado.</p>
+<p><b>Conexión con el tema 1:</b> las entradas y salidas de la Teoría General de Sistemas reaparecen acá como los flujos que entran y salen por las entidades externas.</p>
+${fuera('<p>En la bibliografía es habitual aclarar que un DFD <b>no es un diagrama de flujo</b> (flowchart): no muestra decisiones ni el orden en que se ejecutan los pasos. Lo menciona el resumen de cátedra, pero no la fuente del tema, que incluso dice que el DFD ayuda a documentar «la secuencia» de un flujo de datos. Si te preguntan por el orden, aclará de qué fuente hablás.</p>')}`)}
 `,
         mem: [
-          'DFD = representación visual del flujo de datos en un sistema o proceso de negocio',
-          'Constantine y Yourdon (1970s, <em>Structured Design</em>) los introducen',
-          'DeMarco, Gane y Sarson estandarizan los símbolos',
-          'Para qué sirve: entender, mejorar, comunicar y proteger los datos'
+          'DFD = dibujo del recorrido de los datos: entran → se transforman → se guardan → salen.',
+          'Mira los datos, no los procedimientos del programa.',
+          'Sirve para: entender · mejorar · comunicar · proteger.',
+          'Constantine y Yourdon lo crean (años 70) · DeMarco, Gane y Sarson estandarizan los símbolos.'
         ],
         src: 'IBM: ¿Qué es un DFD? · Resumen de cátedra · IEEE 830',
         chk: [
@@ -171,63 +173,62 @@ ${fuera('<p>En la bibliografía es habitual aclarar que un DFD <b>no es un diagr
       /* ───────────── Lección 2 ───────────── */
       {
         id: 'dfd2', t: 'Componentes, símbolos y reglas', min: 8,
-        pp: 'Todo DFD se arma con cuatro piezas: entidades externas, procesos, almacenes y flujos. Hay dos notaciones, que solo difieren en procesos y almacenes, y siete reglas para etiquetar y conectar.',
+        pp: 'Los <b>componentes</b> de un DFD son cuatro: la <b>entidad externa</b> (quien manda o recibe datos desde afuera), el <b>proceso</b> (lo que transforma los datos), el <b>almacén</b> (donde se guardan) y el <b>flujo</b> (el camino que recorren). Siete reglas dicen cómo nombrarlos y conectarlos.',
         obj: [
-          'Identificar entidades externas, procesos, almacenes y flujos en la descripción de un sistema',
-          'Reconocer el símbolo de cada componente en las notaciones de Yourdon y Coad y de Gane y Sarson',
-          'Detectar en un DFD las violaciones a las reglas de etiquetado y de conexión, y proponer la corrección'
+          'Reconocer los cuatro componentes en un caso y dibujarlos en las dos notaciones.',
+          'Aplicar las reglas para nombrar y conectar los componentes.',
+          'Encontrar y corregir errores típicos en un DFD.'
         ],
         html: `
-<p>Por más grande que sea el sistema, un DFD siempre se arma con las mismas <b>cuatro piezas</b>:</p>
-${tabla(['Componente', 'Qué es', 'Ejemplo del material'], [
-  ['<b>Entidad externa</b>', 'Punto de <b>inicio o final</b> de los datos. Va en los <b>bordes</b> del diagrama y puede ser una persona, una organización o un sistema.', 'El cliente que hace una compra y recibe el recibo.'],
-  ['<b>Proceso</b>', 'Actividad que <b>cambia o transforma</b> los datos: calcular, clasificar, validar, redirigir…', 'Verificar un pago con tarjeta de crédito.'],
-  ['<b>Almacén de datos</b>', 'Lugar donde los datos quedan <b>guardados para usarlos después</b>: base de datos, documento, archivo o cualquier repositorio.', 'Base de direcciones de clientes, inventario, planilla con el calendario de entregas.'],
-  ['<b>Flujo de datos</b>', '<b>Ruta</b> que sigue la información entre entidades externas, procesos y almacenes.', 'Las credenciales que el usuario envía a la pasarela de autenticación.']
+${def('<p>Un DFD tiene <b>cuatro componentes</b>:</p><ul><li><b>Entidad externa:</b> alguien o algo que está <b>fuera</b> del sistema y le <b>manda o le pide</b> datos. Puede ser una persona, una organización u otro sistema.</li><li><b>Proceso:</b> una actividad que <b>cambia o transforma</b> los datos: calcular, validar, clasificar, redirigir.</li><li><b>Almacén de datos:</b> el lugar donde los datos quedan <b>guardados</b> para usarlos después: una base de datos, un archivo, una planilla.</li><li><b>Flujo de datos:</b> el <b>camino</b> que recorren los datos entre los otros tres.</li></ul>')}
+${tabla(['Componente', 'Cómo lo reconocés', 'En el consultorio'], [
+  ['<b>Entidad externa</b>', 'Está <b>afuera</b> y manda o recibe datos', 'Paciente, Médico'],
+  ['<b>Proceso</b>', '<b>Transforma</b> datos', 'Registrar pedido, Asignar turno, Emitir agenda'],
+  ['<b>Almacén</b>', '<b>Guarda</b> datos para después', 'Turnos'],
+  ['<b>Flujo</b>', 'Son los datos que <b>viajan</b>', 'pedido, turno asignado, agenda']
 ])}
-<p>La entidad externa tiene varios nombres: <b>terminador</b>, <b>actor</b>, <b>fuente</b> (si origina datos) o <b>sumidero</b> (si los recibe). Lo que la define es que está <b>fuera</b> del sistema: es el origen o el destino de los datos.</p>
-${ojo('Para no confundirte: si <b>transforma</b> datos es un proceso; si solo los <b>guarda</b> es un almacén; si está <b>afuera</b> y los envía o recibe es una entidad externa; y si es el <b>camino</b> por el que viajan es un flujo.')}
-${pensa('En un sistema de turnos aparecen «Paciente», «Asignar turno», «Turnos» y «turno asignado». ¿Qué componente es cada uno y cómo te diste cuenta?', '«Paciente» es una entidad externa: está afuera y manda o recibe datos. «Asignar turno» es un proceso: transforma datos (y por eso tiene nombre de acción). «Turnos» es un almacén: guarda datos para después. «turno asignado» es un flujo: son los datos que viajan.')}
+<p>Las entidades externas van en los <b>bordes</b> del diagrama: son el punto de <b>inicio o de final</b> de los datos. Otros nombres: <b>terminador</b>, <b>actor</b>, <b>fuente</b> (si origina datos) o <b>sumidero</b> (si los recibe).</p>
+${pensa('En el consultorio, ¿por qué «Paciente» es una entidad externa y «Asignar turno» es un proceso, si los dos tienen que ver con el turno?', '«Paciente» está <b>fuera</b> del sistema: manda el pedido y recibe el turno, pero no hace nada adentro. «Asignar turno» está <b>dentro</b> y <b>transforma</b> datos: con el pedido y los horarios libres produce un turno. Por eso tiene nombre de acción.')}
 <h3>Dos notaciones</h3>
-<p>Hay dos juegos de símbolos muy usados, que llevan el nombre de quienes los crearon: <b>Yourdon y Coad</b> y <b>Gane y Sarson</b>. Son iguales salvo en dos componentes: el <b>proceso</b> y el <b>almacén</b>.</p>
+<p>Una <b>notación</b> es un juego de símbolos para dibujar. Para los DFD hay dos muy usadas, con el nombre de sus autores: <b>Yourdon y Coad</b> y <b>Gane y Sarson</b>. Solo cambian dos símbolos: el del <b>proceso</b> y el del <b>almacén</b>.</p>
 ${tabla(['Componente', 'Yourdon y Coad', 'Gane y Sarson'], [
   ['Entidad externa', 'Rectángulo', 'Rectángulo'],
   ['Proceso', '<b>Círculo</b>', '<b>Rectángulo con esquinas redondeadas</b>'],
-  ['Almacén de datos', '<b>Dos líneas paralelas</b>', '<b>Rectángulo abierto</b>'],
+  ['Almacén de datos', '<b>Dos líneas paralelas</b>', '<b>Rectángulo abierto</b> de un lado'],
   ['Flujo de datos', 'Línea con flecha', 'Línea con flecha']
 ])}
 ${figsvg(svgNotaciones, 'Los mismos cuatro componentes en cada notación. Resaltados, los dos símbolos que cambian: proceso y almacén. Dibujo propio.')}
-${pensa('Te pasan dos DFD del mismo sistema: uno dibuja los procesos con círculos y el otro con rectángulos redondeados. ¿Modelan cosas distintas?', 'No necesariamente. Son las dos notaciones del mismo componente, el proceso: Yourdon y Coad usan el círculo y Gane y Sarson el rectángulo redondeado. Cambia el dibujo, no el concepto.')}
+${pensa('Te pasan dos DFD del consultorio: uno dibuja «Asignar turno» con un círculo y el otro con un rectángulo redondeado. ¿Modelan cosas distintas?', 'No. Es el mismo componente, un proceso, dibujado en las dos notaciones: Yourdon y Coad usan el círculo y Gane y Sarson el rectángulo redondeado. Cambia el dibujo, no el concepto.')}
 <h3>Las siete reglas</h3>
-<p>La mayoría de los DFD respetan las mismas reglas básicas. Se entienden mejor en tres grupos:</p>
-<p><b>Etiquetas</b></p>
-<ol>
-<li>Cada <b>flujo</b> lleva un texto breve que dice <b>qué datos</b> viajan (por ejemplo, «pedido»).</li>
-<li>Cada <b>proceso</b> lleva una <b>frase verbal</b> que describe la transformación («Validar pago»).</li>
-<li>Cada <b>almacén</b> lleva un <b>sustantivo</b> o frase nominal que describe los datos y el tipo de almacenamiento («Clientes»).</li>
-</ol>
-<p><b>Conexiones</b></p>
-<ol start="4">
-<li>Todo <b>proceso</b> y todo <b>almacén</b> tiene <b>al menos una entrada y una salida</b>.</li>
-<li>Un <b>almacén</b> no se conecta <b>directamente</b> con una entidad externa.</li>
-<li>Una entidad externa puede mandar datos a un <b>proceso</b>, pero nunca directo a un almacén.</li>
-</ol>
-<p><b>Prolijidad</b></p>
-<ol start="7">
-<li>Para que se lea bien, los flujos <b>no se cruzan</b> entre sí.</li>
-</ol>
+<p>Las reglas 1 a 3 dicen cómo <b>nombrar</b>; la 4 a la 6, cómo <b>conectar</b>; la 7 es de <b>prolijidad</b>.</p>
+${tabla(['Regla', 'En el consultorio'], [
+  ['1. Cada <b>flujo</b> lleva el nombre de los <b>datos</b> que viajan.', '«pedido», «agenda»'],
+  ['2. Cada <b>proceso</b> lleva una <b>frase verbal</b>: qué hace con los datos.', '«Asignar turno»'],
+  ['3. Cada <b>almacén</b> lleva un <b>sustantivo</b> o frase nominal (un nombre, sin verbo) que dice qué datos guarda.', '«Turnos»'],
+  ['4. Todo <b>proceso</b> y todo <b>almacén</b> tiene <b>al menos una entrada y una salida</b>.', 'Turnos recibe «turno» y entrega «turnos».'],
+  ['5. Un <b>almacén</b> no se conecta <b>directo</b> con una entidad externa.', 'El Médico no lee Turnos: recibe la agenda de un proceso.'],
+  ['6. Una entidad externa manda datos a un <b>proceso</b>, nunca directo a un almacén.', 'El Paciente le manda el pedido a «Registrar pedido».'],
+  ['7. Los flujos <b>no se cruzan</b>, para que se lea bien.', 'Se acomodan los símbolos para que ninguna flecha pise a otra.']
+])}
 ${clave('Entre una entidad externa y un almacén <b>siempre hay un proceso</b>. Y nada queda «colgado»: todo proceso y todo almacén recibe algo y entrega algo.')}
-${pensa('¿Qué tiene de raro un proceso que recibe datos pero no entrega nada? ¿Y uno que entrega datos sin haber recibido ninguno?', 'Los dos violan la regla 4: todo proceso tiene al menos una entrada y una salida. El primero se «traga» los datos sin que sirvan para nada; el segundo produce datos de la nada, sin tener de dónde sacarlos.')}
-${ojo('<ul><li>Un proceso llamado «Pagos» está mal etiquetado: es un sustantivo. Debería ser una acción, como «Registrar pago».</li><li>Un almacén que solo recibe datos y nunca los entrega viola la regla 4.</li><li>Una flecha de «Cliente» directo a «Pedidos» (almacén) viola las reglas 5 y 6: falta un proceso en el medio.</li></ul>', 'Errores típicos')}
-${parcial('<p>Si te preguntan por qué un almacén no se conecta directo con una entidad externa: el material enuncia la regla pero no la justifica. Enunciala con precisión («la entidad manda datos a un proceso, y es el proceso el que lee o escribe en el almacén»). Si querés justificarla, aclará que es un razonamiento tuyo y no del material: como los procesos son lo único que cambia o transforma los datos, lo que entra desde afuera pasa por un proceso antes de guardarse, y lo que sale del almacén pasa por un proceso antes de llegar a una entidad.</p>')}
-${fuera('<p>En la bibliografía clásica del análisis estructurado se suele llamar <b>agujero negro</b> al proceso que tiene entradas pero ninguna salida, y <b>milagro</b> al que tiene salidas sin ninguna entrada (los dos violan la regla 4 del material). También se suele marcar como error un flujo que une <b>dos entidades externas</b> (ese intercambio pasa fuera del sistema) o <b>dos almacenes</b> sin un proceso en el medio (los datos no se mueven ni se transforman solos). Ni esos nombres ni esas dos últimas reglas están en el material: si los usás, aclaralo.</p>')}
+${pensa('¿Qué tiene de raro un proceso que recibe datos pero no entrega nada? ¿Y uno que entrega datos sin haber recibido ninguno?', 'Los dos violan la regla 4: todo proceso tiene al menos una entrada y una salida. El primero se «traga» los datos y no le sirven a nadie. El segundo produce datos de la nada, sin tener de dónde sacarlos.')}
+${ojo('<ul><li>Un proceso llamado «Turnos» está mal: es un sustantivo. Los procesos llevan una acción: «Asignar turno».</li><li>Un almacén que solo recibe datos y nunca los entrega viola la regla 4.</li><li>Una flecha del Paciente directo al almacén Turnos viola las reglas 5 y 6: falta un proceso en el medio, como «Registrar pedido».</li></ul>', 'Errores típicos')}
+${parcial('<p>Si te preguntan <b>por qué</b> un almacén no se conecta directo con una entidad externa: el material da la regla pero no la explica. Enunciala así: «la entidad manda datos a un proceso, y es el proceso el que lee o escribe en el almacén». Si querés justificarla, aclará que es un razonamiento tuyo: solo los procesos transforman datos. Entonces, lo que entra de afuera pasa por un proceso antes de guardarse, y lo que sale del almacén pasa por un proceso antes de llegar a una entidad.</p>')}
+${extra(`<p><b>Los ejemplos del material</b> para cada componente:</p>
+<ul>
+<li><b>Entidad externa:</b> el cliente que hace una compra y recibe el recibo.</li>
+<li><b>Proceso:</b> verificar un pago con tarjeta de crédito.</li>
+<li><b>Almacén:</b> una base de direcciones de clientes, el inventario, una planilla con el calendario de entregas.</li>
+<li><b>Flujo:</b> las credenciales (usuario y contraseña) que el usuario envía a la pasarela de autenticación, el servicio que las controla.</li>
+</ul>
+${fuera('<p>En la bibliografía clásica del análisis estructurado se llama <b>agujero negro</b> al proceso que tiene entradas pero ninguna salida, y <b>milagro</b> al que tiene salidas sin ninguna entrada (los dos violan la regla 4). También se marca como error un flujo que une <b>dos entidades externas</b> (ese intercambio pasa fuera del sistema) o <b>dos almacenes</b> sin un proceso en el medio (los datos no se mueven ni se transforman solos). Ni esos nombres ni esas dos reglas están en el material: si los usás, aclaralo.</p>')}`)}
 `,
         mem: [
-          '4 componentes: entidad externa · proceso · almacén · flujo',
-          'Yourdon y Coad: proceso = círculo; almacén = dos líneas paralelas',
-          'Gane y Sarson: proceso = rectángulo redondeado; almacén = rectángulo abierto',
-          'Proceso → frase verbal · almacén → sustantivo · flujo → los datos que viajan',
-          'Entidad y almacén nunca se tocan: siempre hay un proceso en el medio'
+          '4 componentes: entidad externa (afuera) · proceso (transforma) · almacén (guarda) · flujo (viaja).',
+          'Yourdon y Coad: proceso = círculo · almacén = dos líneas paralelas.',
+          'Gane y Sarson: proceso = rectángulo redondeado · almacén = rectángulo abierto.',
+          'Nombres: proceso = frase verbal · almacén = sustantivo · flujo = los datos que viajan.',
+          'Entidad → proceso → almacén. Nunca entidad ↔ almacén directo.'
         ],
         src: 'IBM: ¿Qué es un DFD? · Resumen de cátedra',
         chk: [
@@ -249,45 +250,45 @@ ${fuera('<p>En la bibliografía clásica del análisis estructurado se suele lla
       /* ───────────── Lección 3 ───────────── */
       {
         id: 'dfd3', t: 'DFD lógico y físico; niveles', min: 7,
-        pp: 'Un DFD puede ser lógico (qué datos se necesitan y cómo se mueven) o físico (cómo se implementa). Además se dibuja por niveles: el nivel 0 o diagrama de contexto muestra todo el sistema como un solo proceso, y cada nivel siguiente lo descompone.',
+        pp: 'Un <b>DFD lógico</b> muestra <b>qué</b> datos se necesitan y cómo se mueven, sin tecnología; un <b>DFD físico</b> muestra <b>cómo</b> se implementa (programas, equipos, archivos). Además, un DFD se dibuja por <b>niveles</b>: el nivel 0 muestra todo el sistema como un solo proceso y cada nivel siguiente agrega detalle.',
         obj: [
-          'Diferenciar un DFD lógico de uno físico y decidir cuál conviene según el público y el propósito',
-          'Explicar qué muestra cada nivel de DFD y cómo se relaciona con el siguiente',
-          'Armar el diagrama de contexto (nivel 0) de un caso simple a partir de su descripción'
+          'Distinguir un DFD lógico de uno físico y elegir cuál conviene.',
+          'Explicar qué muestra cada nivel, del 0 (contexto) al 3.',
+          'Armar el diagrama de contexto de un caso simple.'
         ],
         html: `
-<h3>Dos tipos: lógico y físico</h3>
-<p>Un mismo sistema se puede mirar desde dos perspectivas. El <b>DFD lógico</b> se queda en el <b>qué</b>: qué datos hacen falta y cómo se mueven para cumplir el objetivo del negocio, sin detalles técnicos ni de implementación. El <b>DFD físico</b> baja al <b>cómo</b>: muestra la implementación, con el software, el hardware, los archivos y los procedimientos concretos.</p>
+${def('<p><b>Un DFD lógico es</b> el que muestra <b>qué</b> datos se necesitan y cómo se mueven para cumplir el objetivo del negocio, <b>sin</b> detalles técnicos.</p><p><b>Un DFD físico es</b> el que muestra <b>cómo</b> se implementa: el software, el hardware, los archivos y los procedimientos concretos.</p>')}
 ${tabla(['', 'DFD lógico', 'DFD físico'], [
-  ['Pregunta que responde', '<b>Qué</b> datos se necesitan y cómo circulan', '<b>Cómo</b> se implementa el sistema o proceso'],
-  ['Detalle técnico', 'Ninguno: deja afuera la tecnología', 'Software, hardware, archivos y procedimientos'],
-  ['Foco', 'Los datos necesarios para cumplir el objetivo de negocio','Tecnologías, procedimientos y operaciones subyacentes'],
-  ['Ejemplos del material', 'Cumplir pedidos en un depósito, una compra en línea, la admisión de un paciente', 'El software de cadena de suministro que mantiene el inventario; las historias clínicas electrónicas que circulan de forma segura en un hospital']
+  ['Responde', '<b>Qué</b> datos se necesitan y cómo circulan', '<b>Cómo</b> se implementa el sistema'],
+  ['Tecnología', 'No aparece', 'Es el foco: tecnologías, procedimientos y operaciones'],
+  ['En el consultorio', '«Asignar turno» guarda el turno en el almacén «Turnos»', '«La app web graba el turno» en «Tabla turnos (base de datos)»'],
+  ['Le sirve sobre todo a', 'Usuarios y directivos que quieren entender el negocio', 'El equipo técnico que construye o mantiene el sistema; flujos complejos'],
+  ['Ejemplos del material', 'Cumplir pedidos en un depósito; una compra en línea; la admisión de un paciente', 'El software de cadena de suministro que mantiene un inventario automatizado; las historias clínicas electrónicas que viajan de forma segura en un hospital']
 ])}
-${ej('<p>En el DFD <b>lógico</b> de una compra en línea aparecen cosas como «Cliente», «Registrar pedido» o «Pedidos». En el DFD <b>físico</b> del mismo proceso aparecen, además, los programas, los equipos y los archivos concretos que hacen que eso funcione.</p>')}
-${pensa('En un DFD aparece un proceso llamado «Servidor web recibe el formulario». ¿Es un DFD lógico o físico? ¿Cómo lo nombrarías en el otro tipo?', 'Es físico, porque nombra la tecnología que lo implementa. En el lógico sería algo como «Registrar pedido»: qué se hace con los datos, sin decir con qué equipo o programa.')}
+${pensa('En un DFD del consultorio aparece el proceso «La secretaria anota el turno en el cuaderno». ¿Es lógico o físico? ¿Cómo se llamaría en el otro tipo?', 'Es <b>físico</b>: dice con qué y cómo se hace (la secretaria, el cuaderno). En el <b>lógico</b> sería «Asignar turno», con el almacén «Turnos», sin decir si es un cuaderno, una planilla o una base de datos.')}
 <h3>Niveles: de lo general a lo particular</h3>
-<p>Los DFD se suelen dibujar en <b>capas</b>: se arranca con una vista simple y cada nivel siguiente muestra más detalle sobre los procesos y subprocesos.</p>
-${tabla(['Nivel', 'Qué muestra'], [
-  ['<b>Nivel 0 · diagrama de contexto</b>', 'Todo el sistema como <b>un solo proceso</b>, con sus entidades externas. Es el más simple: tiene que entenderlo cualquiera, sin importar su formación técnica o su puesto.'],
-  ['<b>Nivel 1</b>', 'Ese proceso único se <b>divide en subprocesos</b>, que muestran mejor las funciones y los caminos de los datos.'],
-  ['<b>Nivel 2</b>', 'Más detalle todavía: nuevos subprocesos y sus relaciones con flujos y almacenes. Ya es una vista muy compleja del interior del sistema.'],
-  ['<b>Nivel 3</b>', '<b>Poco usual.</b> Como los DFD buscan ser accesibles, rara vez se pasa del nivel 2; el 3 queda para sistemas muy complejos.']
+${def('<p>El <b>nivel</b> de un DFD es <b>cuánto detalle</b> muestra. Se arranca por una vista muy simple y cada nivel siguiente <b>abre</b> los procesos del anterior en subprocesos.</p>')}
+${tabla(['Nivel', 'Qué muestra', 'En el consultorio'], [
+  ['<b>Nivel 0</b> o <b>diagrama de contexto</b>', 'Todo el sistema como <b>un solo proceso</b>, con sus entidades externas alrededor. Es el más simple: lo tiene que entender cualquiera, sin importar su formación técnica o su puesto.', 'Un círculo «Sistema de turnos», con el Paciente y el Médico.'],
+  ['<b>Nivel 1</b>', 'Ese proceso único se <b>divide en subprocesos</b>, que muestran mejor las funciones y los caminos de los datos. Pueden aparecer almacenes.', '«Registrar pedido», «Asignar turno», «Emitir agenda» y el almacén Turnos.'],
+  ['<b>Nivel 2</b>', 'Más detalle: nuevos subprocesos y sus relaciones con flujos y almacenes. Ya es una vista muy compleja.', '«Asignar turno» se abre, por ejemplo, en «Buscar horario libre» y «Reservar horario».'],
+  ['<b>Nivel 3</b>', 'Mapea <b>cada aspecto</b> del sistema. <b>Poco usual:</b> como los DFD buscan ser <b>accesibles</b>, rara vez se pasa del nivel 2; el 3 queda para <b>sistemas muy complejos</b>.', 'No hace falta: el sistema es chico.']
 ])}
-${pensa('¿Por qué conviene arrancar por el nivel 0 y no directamente por el nivel 2?', 'Porque el nivel 0 muestra el sistema entero y su relación con el entorno de un vistazo, y lo entiende cualquiera. Cada nivel siguiente abre los procesos del anterior; si empezás por el detalle, perdés de vista el conjunto y los límites del sistema.')}
-${figsvg(svgContexto, 'Nivel 0 (diagrama de contexto) de un sistema de turnos médicos: el sistema entero es un único proceso rodeado por sus entidades externas. Ejemplo propio, notación Yourdon y Coad.')}
-${figsvg(svgNivel1, 'Nivel 1 del mismo sistema: el proceso único se divide en subprocesos y aparece el almacén Turnos. Fijate que el paciente nunca toca el almacén y que todo proceso recibe y entrega datos. Ejemplo propio.')}
-${clave('Nivel 0 = <b>diagrama de contexto</b> = todo el sistema como <b>un solo proceso</b>. Es la misma idea de la Teoría General de Sistemas: primero mirás el sistema entero con su entorno y después vas abriendo sus subsistemas.')}
-${ojo('Las dos clasificaciones son independientes. <b>Lógico / físico</b> es el <em>tipo</em> de mirada (qué vs. cómo); <b>0, 1, 2, 3</b> es el <em>nivel</em> de detalle. Que el DFD lógico y el nivel 0 sean «de alto nivel» no los vuelve lo mismo.')}
+${figsvg(svgContexto, 'Nivel 0 (diagrama de contexto) del consultorio: el sistema entero es un único proceso, rodeado por sus entidades externas. Notación Yourdon y Coad. Dibujo propio.')}
+${figsvg(svgNivel1, 'Nivel 1 del mismo sistema: el proceso único se divide en subprocesos y aparece el almacén Turnos. El paciente nunca toca el almacén y todo proceso recibe y entrega datos. Dibujo propio.')}
+${clave('Nivel 0 = <b>diagrama de contexto</b> = todo el sistema como <b>un solo proceso</b>. Al bajar de nivel se abre ese proceso; las entidades externas siguen afuera, en los bordes.')}
+${pensa('¿Por qué conviene arrancar por el nivel 0 y no directamente por el nivel 2?', 'Porque el nivel 0 muestra el sistema entero y su relación con el entorno de un vistazo, y lo entiende cualquiera. Cada nivel siguiente abre los procesos del anterior. Si empezás por el detalle, perdés de vista el conjunto y los límites del sistema.')}
+${ojo('<b>Tipo</b> y <b>nivel</b> son dos clasificaciones distintas. Lógico o físico dice si aparece la tecnología (qué vs. cómo). 0, 1, 2 o 3 dice cuánto detalle hay. Que el DFD lógico y el nivel 0 sean «de alto nivel» no los vuelve lo mismo.')}
 ${pensa('¿Puede existir un DFD lógico de nivel 2?', 'Sí. Lógico o físico dice si se muestra la tecnología; el nivel dice cuánto se descompone el sistema. Un DFD lógico de nivel 2 tiene mucho detalle de subprocesos, flujos y almacenes, pero sigue sin nombrar software ni hardware.')}
-${parcial('<p>Para armar el diagrama de contexto de un caso (biblioteca, kiosco, turnos):</p><ol><li>Dibujá <b>un único proceso</b> con el nombre del sistema.</li><li>Alrededor, las <b>entidades externas</b>: personas, organizaciones u otros sistemas que le mandan o le piden datos.</li><li>Uní cada entidad con el proceso mediante <b>flujos</b> con el nombre de los datos que viajan.</li><li>Repasá las reglas: etiquetas correctas y flujos que no se cruzan.</li></ol>')}
-${fuera('<p>En la bibliografía clásica del análisis estructurado, los flujos que entran y salen de un proceso tienen que coincidir con los de su descomposición en el nivel siguiente (<b>balanceo</b>), y cada dato se define en un <b>diccionario de datos</b>. Ninguna de las dos cosas está en el material de la materia.</p>')}
+${parcial('<p>Para armar el <b>diagrama de contexto</b> de un caso:</p><ol><li>Dibujá <b>un único proceso</b> con el nombre del sistema («Sistema de turnos»).</li><li>Alrededor, las <b>entidades externas</b>: personas, organizaciones u otros sistemas que le mandan o le piden datos (Paciente, Médico).</li><li>Uní cada entidad con el proceso mediante <b>flujos</b> que digan qué datos viajan («pedido», «turno asignado», «agenda»).</li><li>Repasá las reglas: nombres correctos y flujos que no se cruzan.</li></ol>')}
+${extra(`<p><b>Conexión con la TGS (tema 1):</b> el diagrama de contexto mira el sistema entero con su entorno, y cada nivel siguiente abre sus partes. Es la misma idea de sistema, ambiente y subsistemas.</p>
+${fuera('<p>En la bibliografía clásica del análisis estructurado, los flujos que entran y salen de un proceso tienen que coincidir con los de su descomposición en el nivel siguiente (<b>balanceo</b>), y cada dato se define en un <b>diccionario de datos</b>. Ninguna de las dos cosas está en el material de la materia.</p>')}`)}
 `,
         mem: [
-          'Lógico = qué (sin tecnología) · Físico = cómo (software, hardware, archivos)',
-          'Nivel 0 = diagrama de contexto = todo el sistema como un solo proceso',
-          'Nivel 1: el proceso único se divide en subprocesos; nivel 2: más detalle',
-          'Nivel 3: inusual, solo para sistemas muy complejos'
+          'Lógico = qué (sin tecnología) · Físico = cómo (software, hardware, archivos).',
+          'Nivel 0 = diagrama de contexto = todo el sistema como un solo proceso + entidades externas.',
+          'Nivel 1 = subprocesos · Nivel 2 = más detalle · Nivel 3 = raro, solo para sistemas muy complejos.',
+          'Tipo (lógico/físico) ≠ nivel (0 a 3): son independientes.'
         ],
         src: 'IBM: ¿Qué es un DFD? · Resumen de cátedra',
         chk: [

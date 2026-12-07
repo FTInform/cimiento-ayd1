@@ -82,45 +82,72 @@
   TEMA({
     id: 'pat', n: 8, t: 'Patrones de diseño',
     c: 'Creación, estructurales y comportamiento; Singleton, Prototype, Proxy, Memento; antipatrones; acoplamiento y cohesión',
-    pp: 'Un patrón de diseño es una solución probada a un problema de diseño que se repite, con un nombre que la identifica. El catálogo del GoF los agrupa en patrones de creación, estructurales y de comportamiento; todos apuntan a un diseño reutilizable y preparado para el cambio.',
+    pp: 'Un <b>patrón de diseño</b> es una solución probada a un problema de diseño que se repite, con un nombre que la identifica. Los 23 patrones del catálogo GoF se agrupan en tres familias: de <b>creación</b> (cómo se crean los objetos), <b>estructurales</b> (cómo se arman y conectan) y de <b>comportamiento</b> (cómo se comunican).',
 
     lecciones: [
 
       /* ───────────── Lección 1 ───────────── */
       { id: 'pat1',
         t: 'Qué es un patrón de diseño',
-        min: 7,
-        pp: 'Un patrón es una solución probada a un problema de diseño que se repite, descripta para poder reutilizarla y con un nombre que la identifica. Sirve para aprovechar la experiencia de otros y para diseñar pensando en lo que va a cambiar.',
-        obj: ['Explicar qué es un patrón de diseño a partir de las definiciones de Alexander y de Gamma.', 'Reconocer los cuatro rasgos de un patrón que da Pavón y para qué sirven los patrones.', 'Comparar los elementos de un patrón según la EHU y según Pavón, y justificar por qué importan las consecuencias.', 'Relacionar la idea de «diseñar para el cambio» con el uso de patrones.'],
-        html: `<p>Las dos fuentes escritas arrancan con la misma frase, tomada del libro del GoF: diseñar software orientado a objetos es difícil, y diseñarlo para que sea <b>reutilizable</b> es todavía más difícil. Pavón agrega: un software capaz de evolucionar tiene que ser reutilizable, al menos para sus versiones futuras.</p>
-<p>¿Cómo lo resuelven los expertos? La EHU responde que no arrancan cada problema desde cero: <b>reutilizan soluciones que funcionaron</b> en el pasado. Si se miran muchos sistemas orientados a objetos aparecen <b>patrones</b>: grupos de clases y objetos que se comunican siempre de la misma manera, que resuelven problemas de diseño concretos y hacen el diseño <b>flexible y reusable</b>.</p>
-<h3>La analogía del ajedrez</h3>
-<p>Pavón lo compara con aprender ajedrez. Primero se aprenden las <b>reglas</b> (las piezas, los movimientos), después los <b>principios</b> (el valor de cada pieza, dominar el centro), y para llegar a maestro hay que <b>estudiar las partidas de otros maestros</b>, que contienen patrones. En software, las reglas son los algoritmos, las estructuras de datos y los lenguajes; los principios, la programación estructurada, modular y orientada a objetos; y los patrones se aprenden estudiando los diseños de otros maestros. «Hay cientos.»</p>
-${pensa('Según la analogía del ajedrez, ¿por qué saber programar orientado a objetos (tema 6) no alcanza para diseñar bien?', 'Porque conocer clases, herencia y polimorfismo es conocer las reglas y los principios. Para diseñar bien hace falta además la experiencia de cómo se resolvieron problemas parecidos, y eso es lo que capturan los patrones.')}
-<h3>Definiciones</h3>
-${tabla(['Autor', 'Qué es un patrón'], [
-  ['<b>Christopher Alexander</b> (arquitecto y urbanista, 1977)', 'Describe un problema que ocurre una y otra vez en nuestro entorno y el núcleo de su solución, de modo que esa solución se pueda usar un millón de veces.'],
-  ['<b>Gamma</b> (GoF)', 'Una descripción de clases y objetos que se comunican entre sí, adaptada para resolver un problema de diseño general en un contexto particular.'],
-  ['<b>MitoCode</b> (video)', 'Una solución estandarizada que agrupa código y componentes para que sean reutilizables y mantenibles a lo largo del tiempo.']
+        min: 6,
+        pp: 'Un <b>patrón de diseño</b> es una solución probada a un problema de diseño que se repite, descripta para poder reutilizarla y con un nombre que la identifica. Sirve para aprovechar la experiencia de otros y para preparar el diseño para el cambio.',
+        obj: ['Decir qué es un patrón de diseño en una frase y dar un ejemplo.', 'Explicar para qué sirven los patrones y qué es «diseñar para el cambio».', 'Nombrar los elementos con que se describe un patrón.'],
+        html: `
+${def('<p><b>Un patrón de diseño es</b> una <b>solución probada</b> a un problema de diseño que <b>se repite</b>. Describe qué clases y objetos usar y cómo se comunican, y tiene un <b>nombre</b> para referirse a ella.</p>')}
+<p>No es código para copiar y pegar: es una idea de diseño que ya funcionó muchas veces y que se <b>adapta</b> a cada caso. Por eso con los patrones se reutilizan <b>diseños</b>, no solo código.</p>
+${ej('Una receta de cocina. «Masa de tarta» no es una tarta concreta: es una forma probada de resolver algo que se repite (hacer la base), que adaptás a cada relleno. Y con decir el nombre, cualquier cocinero sabe de qué hablás. Un patrón es eso, pero para diseñar software.')}
+<h3>De dónde sale la idea</h3>
+<p>La idea viene de la <b>arquitectura</b> de edificios. El arquitecto y urbanista <b>Christopher Alexander</b> (1977) definió un patrón como la descripción de un problema que ocurre <b>una y otra vez</b> y del núcleo de su solución. Así la solución se puede usar <b>un millón de veces</b>, sin aplicarla nunca exactamente igual.</p>
+<p>En software, la referencia es el libro <em>Design Patterns</em> (1995) de Gamma, Helm, Johnson y Vlissides, conocidos como <b>GoF</b> (<em>Gang of Four</em>, «la banda de los cuatro»). Su catálogo tiene <b>23 patrones</b>.</p>
+<h3>Los cuatro rasgos de un patrón</h3>
+${tabla(['Rasgo', 'Qué significa'], [
+  ['Resuelve un problema <b>en un contexto</b>', 'No es una solución universal: sirve para una situación concreta.'],
+  ['Es <b>recurrente</b>', 'El problema aparece una y otra vez; por eso la solución sirve en otros casos.'],
+  ['<b>Enseña</b>', 'Te muestra cómo adaptarlo a la variante del problema que tenés.'],
+  ['Tiene <b>nombre</b>', 'Con una palabra se comunica un diseño entero.']
 ])}
-${ojo('Alexander no era informático: la idea de patrón viene de la arquitectura y el urbanismo. Las fuentes traducen distinto el final de su cita: la EHU dice «sin tener que hacer dos veces lo mismo» y Pavón, más fiel al original, «sin siquiera hacerlo de la misma manera dos veces». La idea de fondo es que la solución se reutiliza, pero cada aplicación es un poco distinta.')}
-<p>Pavón resume qué es un patrón en cuatro rasgos:</p>
-<ul><li>es una <b>solución a un problema en un contexto</b> particular;</li><li>es <b>recurrente</b>: por eso sirve para otras situaciones;</li><li><b>enseña</b>: permite entender cómo adaptarlo a la variante del problema que tenés;</li><li>tiene un <b>nombre</b> para referirse a él.</li></ul>
-${clave('Un patrón no es código para copiar y pegar: es una solución probada a un problema que se repite, que se adapta a cada caso y que tiene nombre. Por eso los patrones permiten reutilizar <b>diseños</b> (Pavón: «diseños y arquitecturas software que han tenido éxito»), no solo código.')}
-${pensa('¿Por qué importa que la solución sea «recurrente»? ¿Sería un patrón una solución ingeniosa que se usó una sola vez?', 'No. Lo que vuelve útil a un patrón es que el problema aparece una y otra vez y la solución ya funcionó en muchos casos. Algo usado una sola vez puede ser una buena idea, pero todavía no es experiencia probada que se pueda enseñar.')}
+${pensa('¿Sería un patrón una solución ingeniosa que alguien usó una sola vez?', 'No. Lo que vuelve útil a un patrón es que el problema aparece una y otra vez y la solución ya funcionó en muchos casos. Algo usado una sola vez puede ser una buena idea, pero todavía no es experiencia probada que se pueda enseñar.')}
 <h3>Para qué sirven</h3>
 <ul>
-<li>Capturan la <b>experiencia</b> y la hacen accesible a quienes no son expertos.</li>
-<li>Sus nombres forman un <b>vocabulario común</b>: decir «acá va un Singleton» comunica un diseño entero en una palabra.</li>
-<li>Un sistema documentado con los patrones que usa <b>se entiende más rápido</b>.</li>
-<li>Pueden ser la base de un <b>manual de ingeniería de software</b>.</li>
+<li>Capturan la <b>experiencia</b> de los expertos y la hacen accesible a quienes no lo son.</li>
+<li>Sus nombres forman un <b>vocabulario común</b>: decir «acá va un Singleton» comunica un diseño entero.</li>
+<li>Un sistema documentado con sus patrones <b>se entiende más rápido</b>.</li>
 <li>Facilitan <b>reestructurar</b> un sistema, haya sido pensado con patrones o no.</li>
-<li>Ayudan a obtener software <b>de calidad</b>: reutilizable y extensible (EHU).</li>
+<li>Ayudan a hacer software <b>de calidad</b>: reutilizable y fácil de extender. Hasta pueden ser la base de un manual de ingeniería de software.</li>
 </ul>
-<p>El video agrega una advertencia: todo patrón tiene <b>ventajas en algunas situaciones y desventajas en otras</b>. No es una receta que siempre mejora el diseño.</p>
+${ojo('Un patrón no mejora siempre el diseño: tiene <b>ventajas en algunas situaciones y desventajas en otras</b>. No es una receta para usar en todos lados.')}
+${pensa('¿Por qué saber programar orientado a objetos (tema 6) no alcanza para diseñar bien?', 'Porque conocer clases, herencia y polimorfismo es conocer las reglas. Para diseñar bien hace falta además la experiencia de cómo se resolvieron problemas parecidos, y eso es lo que traen los patrones.')}
 <h3>Diseñar para el cambio</h3>
-<p>Pavón insiste: <b>el software cambia</b>. Para anticiparse a los cambios en los requisitos hay que diseñar pensando en <b>qué aspectos pueden cambiar</b>, y los patrones de diseño están <b>orientados al cambio</b>. El video lo muestra desde el lado del problema: el código «sin pies ni cabeza», el miedo a mover algo y que todo falle, aparecen cuando el software <b>evoluciona</b>, llegan requisitos nuevos y lo tocan varias personas sin un estándar común.</p>
+${def('<p><b>Diseñar para el cambio es</b> prever <b>qué partes del sistema pueden cambiar</b> y armar el diseño para que ese cambio toque la menor cantidad de código posible.</p>')}
+<p><b>El software cambia</b>: llegan requisitos nuevos y lo tocan varias personas. Los problemas no suelen aparecer al principio, sino cuando el sistema <b>evoluciona</b> y cada uno lo modifica sin un estándar común. Ahí aparece el código «sin pies ni cabeza» que nadie se anima a tocar. Los patrones están <b>orientados al cambio</b>: esa es su razón de ser.</p>
 <h3>Cómo se describe un patrón</h3>
+${tabla(['Elemento', 'Qué dice', 'Ejemplo con Singleton'], [
+  ['<b>Nombre e intención</b>', 'Cómo se llama y qué busca', 'Singleton: que una clase tenga una sola instancia'],
+  ['<b>Problema y contexto</b>', 'Cuándo conviene aplicarlo', 'Un recurso que se maneja desde un solo lugar, como la cola de impresión'],
+  ['<b>Solución</b>', 'La estructura (clases y cómo se relacionan) y un ejemplo de código', 'Constructor privado y un método <code>getInstance()</code>'],
+  ['<b>Consecuencias</b>', 'Lo que se gana y lo que cuesta: tiempo, memoria, flexibilidad, portabilidad…', 'Acceso controlado y sin variables globales'],
+  ['<b>Patrones relacionados</b>', 'Con qué otros patrones se combina o se compara', 'La fachada suele ser un Singleton']
+])}
+${ojo('Las fuentes no dan la misma lista: la EHU da <b>3</b> elementos (nombre, problema y solución); Pavón da <b>5</b> (suma consecuencias y patrones relacionados).')}
+${pensa('¿Qué se pierde si un patrón se describe sin sus consecuencias?', 'Se pierde saber cuándo NO conviene: qué cuesta en memoria o en tiempo, qué flexibilidad da y qué complica. Sin consecuencias no se pueden comparar dos patrones posibles para el mismo problema.')}
+<h3>Resumen</h3>
+${tabla(['Concepto', 'En una frase'], [
+  ['Patrón de diseño', 'Solución probada a un problema de diseño que se repite, con nombre.'],
+  ['Rasgos', 'Resuelve en un contexto, es recurrente, enseña y tiene nombre.'],
+  ['GoF', 'Los cuatro autores de <em>Design Patterns</em> (1995), el catálogo de 23 patrones.'],
+  ['Diseñar para el cambio', 'Prever qué puede cambiar para que el cambio toque poco código.'],
+  ['Descripción', 'Nombre, problema, solución, consecuencias y patrones relacionados.']
+])}
+${extra(`<p><b>Otras definiciones de patrón:</b></p>
+<ul>
+<li><b>Gamma</b> (GoF): «una descripción de clases y objetos que se comunican entre sí, adaptada para resolver un problema de diseño general en un contexto particular».</li>
+<li><b>Video de MitoCode:</b> una solución estandarizada que agrupa código y componentes para que sean reutilizables y mantenibles a lo largo del tiempo.</li>
+</ul>
+<p><b>La cita de Alexander</b> se traduce distinto: la EHU termina «sin tener que hacer dos veces lo mismo» y Pavón, más fiel al original, «sin siquiera hacerlo de la misma manera dos veces». La idea de fondo es la misma: la solución se reutiliza, pero cada aplicación es un poco distinta.</p>
+<p><b>Por qué hacen falta:</b> diseñar software orientado a objetos es difícil, y diseñarlo para que sea <b>reutilizable</b> es todavía más difícil (frase del GoF con la que arrancan las dos fuentes). Un software capaz de evolucionar tiene que ser reutilizable, al menos para sus versiones futuras. Los expertos no arrancan de cero: <b>reutilizan soluciones que funcionaron</b>. Si se miran muchos sistemas orientados a objetos aparecen grupos de clases y objetos que se comunican siempre de la misma manera: esos son los patrones, y hacen el diseño flexible y reusable.</p>
+<p><b>La analogía del ajedrez</b> (Pavón): primero se aprenden las <b>reglas</b> (las piezas, los movimientos), después los <b>principios</b> (el valor de cada pieza, dominar el centro), y para llegar a maestro hay que estudiar las <b>partidas de otros maestros</b>. En software, las reglas son los algoritmos, las estructuras de datos y los lenguajes; los principios, la programación estructurada, modular y orientada a objetos; y los patrones se aprenden estudiando los diseños de otros. «Hay cientos.»</p>
+<p><b>Lenguaje:</b> el video aclara que la teoría de patrones es universal: sirve en cualquier lenguaje orientado a objetos.</p>
+<p><b>Elementos de un patrón según cada fuente:</b></p>
 ${tabla(['EHU (3 elementos)', 'Pavón (5 elementos)'], [
   ['Nombre', 'Nombre e intención'],
   ['Problema: cuándo aplicarlo', 'Problema y contexto: cuándo aplicarlo'],
@@ -128,21 +155,21 @@ ${tabla(['EHU (3 elementos)', 'Pavón (5 elementos)'], [
   ['—', 'Consecuencias positivas y negativas: tiempo, memoria, lenguaje, flexibilidad, extensibilidad, portabilidad'],
   ['—', 'Patrones relacionados']
 ])}
-${pensa('La EHU no incluye las consecuencias entre los elementos. ¿Qué se pierde si un patrón se describe sin ellas?', 'Se pierde saber cuándo NO conviene: qué cuesta en memoria o en tiempo, qué flexibilidad da y qué complica. Sin consecuencias no se pueden comparar dos patrones posibles para el mismo problema.')}
 ${fuera('En el libro del GoF, los elementos esenciales de un patrón son cuatro: nombre, problema, solución y consecuencias. Las fuentes de la materia dan tres (EHU) y cinco (Pavón).')}
-<p>La referencia base es el libro <em>Design Patterns</em> (Addison-Wesley, 1995) de Gamma, Helm, Johnson y Vlissides, conocidos como <b>GoF</b> (<em>Gang of Four</em>, «la banda de los cuatro»). Tiene traducción al castellano (Pearson, 2002).</p>`,
-        mem: ['Alexander (1977): problema que se repite + núcleo de su solución, usable un millón de veces.', 'Gamma: clases y objetos que se comunican para resolver un problema general en un contexto particular.', 'Pavón: un patrón resuelve en un contexto, es recurrente, enseña y tiene nombre.', 'Elementos: la EHU da 3 (nombre, problema, solución); Pavón, 5 (+ consecuencias y patrones relacionados).', 'Los patrones están orientados al cambio. GoF = Gamma, Helm, Johnson, Vlissides (1995).'],
+<p><b>El libro:</b> <em>Design Patterns</em> (Addison-Wesley, 1995). Tiene traducción al castellano (Pearson, 2002).</p>`)}
+`,
+        mem: ['Patrón de diseño = solución probada + problema que se repite + nombre.', 'Rasgos: resuelve en un contexto · es recurrente · enseña · tiene nombre.', 'Idea de Alexander (arquitecto, 1977). Catálogo: GoF (1995), 23 patrones.', 'Patrones = orientados al cambio: que un cambio toque poco código.', 'Descripción: nombre · problema · solución · consecuencias · relacionados (EHU da 3, Pavón 5).'],
         src: 'EHU, diap. 2-7; Pavón (UCM), diap. 2-8 y 15; video MitoCode (introducción)',
         chk: [
-          { id: 'pat1-c1', t: 's', q: '¿Qué es un patrón de diseño según Gamma?',
+          { id: 'pat1-c1', t: 's', q: '¿Qué es un patrón de diseño?',
             o: ['Clases y objetos que se comunican para resolver un problema general en un contexto', 'Un fragmento de código listo para copiar en cualquier sistema orientado a objetos', 'Una aplicación medio acabada de un dominio, que se completa con herencia'],
-            w: 'Gamma lo define como una descripción de clases y objetos que se comunican entre sí, adaptada para resolver un problema de diseño general en un contexto particular.',
-            n: [null, 'Un patrón se adapta a cada caso (Pavón dice que «enseña» cómo hacerlo): no es código para copiar.', 'Eso es un armazón (framework), según Pavón.'],
+            w: 'Un patrón describe qué clases y objetos usar y cómo se comunican para resolver un problema de diseño general en un contexto particular (así lo define Gamma, uno de los autores del GoF).',
+            n: [null, 'Un patrón se adapta a cada caso («enseña» cómo hacerlo): no es código para copiar.', 'Eso es un armazón (framework), que se ve en la lección 2.'],
             src: 'EHU, diap. 4' },
           { id: 'pat1-c2', t: 'vf', q: 'Un patrón es una solución ingeniosa que alguien inventó para un problema que aparece una sola vez.',
             o: ['Falso: un patrón es recurrente, sale de soluciones que ya funcionaron muchas veces', 'Verdadero: cada patrón resuelve un problema único que no vuelve a aparecer', 'Verdadero: basta con que la solución sea ingeniosa y tenga un nombre'],
-            w: 'Alexander habla de un problema que ocurre una y otra vez, y Pavón dice que un patrón es recurrente: por eso la solución sirve para otras situaciones.',
-            n: [null, 'Contradice a Alexander: el problema ocurre «una y otra vez».', 'Tener nombre es uno de los rasgos de Pavón, pero también tiene que ser recurrente: sin repetición no hay experiencia probada.'],
+            w: 'Un patrón es recurrente: el problema ocurre una y otra vez (Alexander) y por eso la solución sirve para otras situaciones.',
+            n: [null, 'Contradice a Alexander: el problema ocurre «una y otra vez».', 'Tener nombre es uno de los rasgos de un patrón, pero también tiene que ser recurrente: sin repetición no hay experiencia probada.'],
             src: 'EHU, diap. 2-3; Pavón (UCM), diap. 6' },
           { id: 'pat1-c3', t: 's', q: '¿Qué elemento de la descripción de un patrón incluye Pavón y no incluye la EHU?',
             o: ['Las consecuencias positivas y negativas', 'El nombre del patrón', 'El problema, o cuándo aplicarlo', 'La solución con sus elementos'],
@@ -154,63 +181,80 @@ ${fuera('En el libro del GoF, los elementos esenciales de un patrón son cuatro:
       /* ───────────── Lección 2 ───────────── */
       { id: 'pat2',
         t: 'Cómo se clasifican los patrones',
-        min: 8,
-        pp: 'Por propósito, los patrones del GoF son de creación, estructurales o de comportamiento; por ámbito, de clase o de objeto. Por nivel hay patrones de arquitectura (como MVC), de diseño e idioms. Un armazón no es un patrón: es una aplicación medio acabada.',
-        obj: ['Clasificar un patrón como de creación, estructural o de comportamiento a partir de lo que resuelve.', 'Distinguir patrones arquitecturales, de diseño e idioms, y ubicar a MVC.', 'Diferenciar un patrón de un armazón (framework) y de una biblioteca según el tipo de reúso.', 'Aplicar los criterios de Pavón para elegir y usar un patrón.'],
-        html: `<h3>Por propósito: las tres categorías</h3>
-${tabla(['Categoría', 'De qué trata (EHU)', 'De qué trata (Pavón y video)', 'Pregunta guía'], [
-  ['<b>De creación</b> (creacionales)', 'El proceso de creación de objetos', 'La inicialización y configuración de clases y objetos', '¿Quién crea qué objeto, y cómo?'],
-  ['<b>Estructurales</b>', 'La composición de clases y objetos', 'Desacoplar (separar) interfaz e implementación', '¿Cómo se arman y se combinan las piezas?'],
-  ['<b>De comportamiento</b>', 'Cómo interactúan y se reparten responsabilidades', 'Las interacciones dinámicas y la comunicación entre objetos', '¿Quién hace qué y cómo se avisan?']
+        min: 7,
+        pp: 'Los patrones se clasifican por <b>propósito</b> en tres familias: de <b>creación</b> (cómo se crean los objetos), <b>estructurales</b> (cómo se arman y conectan) y de <b>comportamiento</b> (cómo se comunican y se reparten las tareas). También se distinguen por ámbito (de clase o de objeto) y por nivel (arquitectura, diseño o idiom).',
+        obj: ['Clasificar un patrón en creación, estructural o comportamiento según lo que resuelve.', 'Distinguir patrón de arquitectura, de diseño e idiom, y ubicar a MVC.', 'Diferenciar un patrón de un armazón (framework) y de una biblioteca.'],
+        html: `
+${def('<p>Los patrones del GoF se clasifican por <b>propósito</b>, es decir, por <b>qué problema resuelven</b>:</p><ul><li><b>De creación:</b> cómo se <b>crean</b> e inicializan los objetos.</li><li><b>Estructurales:</b> cómo se <b>arman y conectan</b> clases y objetos.</li><li><b>De comportamiento:</b> cómo se <b>comunican</b> los objetos y se reparten las tareas.</li></ul>')}
+${tabla(['Familia', 'Pregunta guía', 'Ejemplo cotidiano', 'Patrones'], [
+  ['<b>De creación</b>', '¿Quién crea qué objeto, y cómo?', 'En un bar pedís «un café» y no ves qué máquina lo prepara', 'Singleton, Prototype, Factory Method, Abstract Factory, Builder'],
+  ['<b>Estructurales</b>', '¿Cómo se arman y conectan las piezas?', 'Un adaptador de enchufe hace encajar dos piezas que no encajaban', 'Adapter, Facade, Proxy, Composite, Decorator, Bridge, Flyweight'],
+  ['<b>De comportamiento</b>', '¿Quién hace qué y cómo se avisan?', 'En el grupo de WhatsApp del curso uno publica y todos se enteran', 'Observer, Iterator, Memento, Strategy, Template Method, Command, State…']
 ])}
 ${parcial('Para clasificar un patrón, preguntate qué problema resuelve: si es <b>crear</b> objetos (cuántos, de qué clase, cómo) → creación; si es <b>armar o conectar</b> piezas (envolver, agrupar, simplificar el acceso) → estructural; si es <b>repartir tareas o comunicar</b> objetos (avisar cambios, cambiar un algoritmo, recorrer) → comportamiento.')}
-${pensa('Un patrón resuelve «cómo hacer que varios objetos se enteren cuando otro cambia». ¿A qué categoría pertenece y por qué?', 'De comportamiento: no trata de crear objetos ni de cómo se arman, sino de cómo se comunican y se reparten responsabilidades. Es el caso de Observer.')}
+${pensa('Un patrón resuelve «cómo hacer que varios objetos se enteren cuando otro cambia». ¿A qué familia pertenece y por qué?', 'De comportamiento: no trata de crear objetos ni de cómo se arman, sino de cómo se comunican y se reparten responsabilidades. Es el caso de Observer.')}
 <h3>Por ámbito: de clase o de objeto</h3>
-<p>La tabla del GoF que muestra la EHU cruza el propósito con un segundo eje, el <b>ámbito</b>. Pavón lo explica al presentar los estructurales: los <b>de clase</b> usan <b>herencia</b> y los <b>de objeto</b> usan <b>composición de objetos en tiempo de ejecución</b>.</p>
+<p>El segundo criterio es <b>qué mecanismo usa</b> el patrón:</p>
+<ul>
+<li><b>De clase:</b> usa <b>herencia</b>. La relación se fija al compilar y no cambia.</li>
+<li><b>De objeto:</b> usa <b>composición</b>: un objeto guarda a otro y le delega trabajo. Se puede cambiar mientras el programa corre.</li>
+</ul>
 ${tabla(['Ámbito', 'Creación', 'Estructurales', 'Comportamiento'], [
   ['<b>Clase</b>', 'Factory Method', 'Adapter (de clase)', 'Interpreter, Template Method'],
   ['<b>Objeto</b>', 'Abstract Factory, Builder, Prototype, Singleton', 'Adapter (de objeto), Bridge, Composite, Decorator, Facade, Flyweight, Proxy', 'Chain of Responsibility, Command, Iterator, Mediator, Memento, Observer, State, Strategy, Visitor']
 ])}
-<p>Si se cuentan los de la tabla (las fuentes no dan el número), son 23 patrones: 5 de creación, 7 estructurales y 11 de comportamiento (Adapter aparece en las dos filas porque tiene una variante de clase y otra de objeto). La EHU desarrolla 8: Factory Method, Singleton, Adapter, Composite, Facade, Observer, Strategy e Iterator.</p>
-${ojo('En la diapositiva 23, Pavón pone Factory Method como creacional «de objeto» y Abstract Factory y Builder como «de clase». Está invertido: la tabla del GoF y la propia discusión de Pavón (diap. 52) dicen que Factory Method es el único creacional de clase, porque decide con subclases. Quedate con la tabla del GoF.')}
+<p>En total son <b>23</b>: 5 de creación, 7 estructurales y 11 de comportamiento. Adapter aparece en las dos filas porque tiene una variante de clase y otra de objeto. <b>Factory Method</b> es el <b>único creacional de clase</b>.</p>
+${ojo('Una diapositiva de Pavón (la 23) pone Factory Method como «de objeto» y Abstract Factory y Builder como «de clase»: está invertida. Quedate con la tabla del GoF: Factory Method es <b>de clase</b>.')}
 ${pensa('¿Por qué tiene sentido que Factory Method sea «de clase» y Abstract Factory «de objeto»?', 'Porque en Factory Method la clase concreta que se crea la decide una subclase (herencia, que se fija al compilar). En Abstract Factory la decide el objeto fábrica que se le pasa al cliente (composición, que se puede cambiar en ejecución).')}
-<h3>Por nivel: arquitectura, diseño, idioms</h3>
-${tabla(['Nivel', 'Qué es', 'Ejemplos (Pavón)'], [
-  ['Arquitecturales', 'Un paradigma para estructurar todo el sistema: subsistemas predefinidos y reglas para relacionarlos', 'Jerarquía de capas, tuberías y filtros, cliente/servidor, maestro-esclavo'],
-  ['De diseño', 'Un esquema para estructurar subsistemas y componentes', 'Proxies, factorías, adaptadores, composición, broker'],
-  ['Elementales (idioms)', 'Propios de un lenguaje: cómo implementar partes de un patrón', 'Modularidad, interfaces mínimas, encapsulación, concurrencia']
+<h3>Por nivel: arquitectura, diseño o idiom</h3>
+${tabla(['Nivel', 'Qué abarca', 'Ejemplos'], [
+  ['<b>Arquitectura</b>', 'Todo el sistema: sus subsistemas y las reglas para relacionarlos', 'Capas, cliente/servidor, tuberías y filtros, maestro-esclavo, MVC'],
+  ['<b>Diseño</b>', 'Subsistemas y componentes', 'Los 23 del GoF: proxies, factorías, adaptadores, composición…'],
+  ['<b>Idiom</b> (elemental)', 'Detalles propios de un lenguaje: cómo programar partes de un patrón', 'Modularidad, interfaces mínimas, encapsulación, concurrencia']
 ])}
-<p>El video insiste en no confundir <b>patrón de diseño</b> con <b>patrón de arquitectura</b>. Para arquitectura, la referencia es POSA (<em>Pattern-Oriented Software Architecture</em>, cinco volúmenes). El ejemplo típico es <b>MVC (Modelo-Vista-Controlador)</b>, que reparte responsabilidades: el <b>modelo</b> es la aplicación y sus datos, la <b>vista</b> es lo que se muestra en pantalla y el <b>controlador</b> maneja los eventos. Se usó en Smalltalk (Krasner y Pope, 1988) y en los componentes Swing de Java.</p>
-${ojo('Pavón presenta MVC como «ejemplo de patrón de diseño»; el video aclara que es un patrón <b>de arquitectura</b>, y no es uno de los 23 del GoF. Si te lo preguntan, decí que es de arquitectura y que se apoya en Observer (lo ves en la lección 8).')}
-<h3>Patrones, armazones y bibliotecas</h3>
-<p>Un <b>armazón</b> (framework) es una <b>aplicación medio acabada</b> de un dominio (finanzas, ventanas, bases de datos): se completa heredando de sus clases e instanciando sus componentes. Según Pavón, un patrón se diferencia de un armazón en que es:</p>
-<ul><li><b>más abstracto</b>: no depende del lenguaje, mientras que el armazón ya está programado y se ejecuta;</li><li><b>más chico</b>: un armazón incorpora varios patrones;</li><li><b>menos especializado</b>: el armazón siempre es de un dominio.</li></ul>
-${tabla(['', 'Quién llama a quién', 'Qué se reutiliza'], [
-  ['Biblioteca de clases', 'Tu aplicación llama a la biblioteca', 'Código'],
-  ['Armazón', 'El armazón llama a tu código: invierte el control', 'Diseño y código'],
-  ['Patrón', '— (es una descripción, no código)', 'Diseños y arquitecturas que funcionaron']
+${def('<p><b>MVC (Modelo-Vista-Controlador) es</b> un patrón de <b>arquitectura</b> que divide una aplicación en tres partes: el <b>modelo</b> (los datos), la <b>vista</b> (lo que se ve en pantalla) y el <b>controlador</b> (atiende los eventos, lo que hace el usuario).</p>', 'MVC')}
+${ej('El home banking: el modelo es tu cuenta con su saldo; las vistas son la app del celular y la página web; el controlador es lo que pasa cuando tocás «Transferir». Si el saldo cambia, las dos vistas lo muestran.')}
+<p>MVC <b>no es uno de los 23 del GoF</b> y se apoya en Observer (lección 8).</p>
+${ojo('Pavón presenta MVC como «ejemplo de patrón de diseño»; el video aclara que es de <b>arquitectura</b>. Si te lo preguntan, decí arquitectura.')}
+<h3>Patrón, armazón y biblioteca</h3>
+${def('<p>Un <b>armazón</b> (<em>framework</em>) <b>es</b> una <b>aplicación medio acabada</b> de un dominio (finanzas, ventanas, bases de datos) que vos completás heredando de sus clases. Un <b>patrón</b>, en cambio, es solo una <b>descripción</b>: no está programado.</p>')}
+${tabla(['', 'Qué es', 'Quién llama a quién', 'Qué se reutiliza', 'Ejemplo'], [
+  ['<b>Biblioteca</b>', 'Clases listas para usar', 'Tu programa llama a la biblioteca', 'Código', 'Una librería para generar PDF'],
+  ['<b>Armazón</b>', 'Aplicación medio acabada de un dominio', 'El armazón llama a tu código: <b>invierte el control</b>', 'Diseño y código', 'Un framework web que llama a tus métodos cuando llega un pedido'],
+  ['<b>Patrón</b>', 'Descripción de una solución', '— (no es código)', 'Diseños y arquitecturas que funcionaron', 'Singleton, Observer']
 ])}
+<p>Comparado con un armazón, un patrón es <b>más abstracto</b> (no depende del lenguaje), <b>más chico</b> (un armazón usa varios patrones) y <b>menos especializado</b> (no pertenece a un dominio).</p>
 ${pensa('¿Por qué se dice que un armazón «invierte el control»?', 'Porque el cuerpo principal del programa y la decisión de qué método se llama ante cada evento están en el armazón. Vos escribís el código al que él llama, al revés de una biblioteca, a la que llamás vos.')}
-<h3>Cómo elegir y cómo usar un patrón</h3>
-<p>Para <b>elegir</b> (Pavón): ver cómo los patrones resuelven problemas de diseño, buscar la <b>intención</b> de cada uno, estudiar cómo se relacionan entre sí y cuáles tienen un propósito parecido, examinar <b>qué causó un rediseño</b> y considerar <b>qué debería poder variar</b> en el diseño.</p>
-<p>Para <b>usarlo</b>, siete pasos: 1) leerlo una vez para tener una visión general; 2) estudiar su estructura, participantes y colaboraciones; 3) ver un ejemplo codificado; 4) elegir nombres de participantes que tengan sentido en tu aplicación; 5) definir las clases; 6) nombrar las operaciones según la aplicación; 7) implementarlas.</p>`,
-        mem: ['Propósito: creación (crear), estructurales (componer), comportamiento (interactuar y repartir tareas).', 'Ámbito: de clase = herencia; de objeto = composición en ejecución. Factory Method es el único creacional de clase.', '23 patrones GoF: 5 de creación, 7 estructurales, 11 de comportamiento.', 'MVC es de arquitectura (POSA), no uno de los 23.', 'Biblioteca: reúso de código. Armazón: de diseño y código, e invierte el control.'],
+<h3>Resumen</h3>
+${tabla(['Criterio', 'Opciones', 'Qué las distingue'], [
+  ['Propósito', 'Creación · estructurales · comportamiento', 'Qué problema resuelven: crear, armar o comunicar'],
+  ['Ámbito', 'De clase · de objeto', 'Herencia (fija al compilar) o composición (cambia en ejecución)'],
+  ['Nivel', 'Arquitectura · diseño · idiom', 'Cuánto abarcan: todo el sistema, componentes o un lenguaje'],
+  ['Qué se reutiliza', 'Biblioteca · armazón · patrón', 'Código · diseño y código · solo diseño']
+])}
+${extra(`<p><b>Cómo describe cada fuente las tres familias:</b> para la EHU, los de creación tratan del proceso de creación de objetos; los estructurales, de la composición de clases y objetos; y los de comportamiento, de cómo interactúan y se reparten responsabilidades. Para Pavón y el video, los de creación tratan de la inicialización y configuración de clases y objetos; los estructurales, de desacoplar (separar) interfaz e implementación; y los de comportamiento, de las interacciones dinámicas y la comunicación entre objetos.</p>
+<p><b>El ámbito:</b> la tabla del GoF que muestra la EHU cruza el propósito con el ámbito; Pavón explica ese eje al presentar los estructurales. Las fuentes no dan el número 23: sale de contar la tabla. La EHU desarrolla 8 patrones: Factory Method, Singleton, Adapter, Composite, Facade, Observer, Strategy e Iterator.</p>
+<p><b>Arquitectura:</b> el video insiste en no confundir patrón de diseño con patrón de arquitectura. Para arquitectura, la referencia es POSA (<em>Pattern-Oriented Software Architecture</em>, cinco volúmenes). MVC se usó en Smalltalk (Krasner y Pope, 1988) y en los componentes Swing de Java. Otro ejemplo de patrón de diseño que da Pavón: el broker.</p>
+<p><b>Cómo elegir un patrón</b> (Pavón): ver cómo los patrones resuelven problemas de diseño, buscar la <b>intención</b> de cada uno, estudiar cómo se relacionan entre sí y cuáles tienen un propósito parecido, examinar <b>qué causó un rediseño</b> y considerar <b>qué debería poder variar</b> en el diseño.</p>
+<p><b>Cómo usarlo, en siete pasos</b> (Pavón): 1) leerlo una vez para tener una visión general; 2) estudiar su estructura, participantes y colaboraciones; 3) ver un ejemplo codificado; 4) elegir nombres de participantes que tengan sentido en tu aplicación; 5) definir las clases; 6) nombrar las operaciones según la aplicación; 7) implementarlas.</p>`)}
+`,
+        mem: ['Creación = crear · Estructurales = armar y conectar · Comportamiento = comunicar y repartir tareas.', 'De clase = herencia (fija al compilar) · De objeto = composición (cambia en ejecución). Factory Method: único creacional de clase.', 'GoF: 23 patrones = 5 de creación + 7 estructurales + 11 de comportamiento.', 'MVC = patrón de arquitectura (no es del GoF); se apoya en Observer.', 'Biblioteca: tu código la llama · Armazón: llama a tu código (invierte el control).'],
         src: 'EHU, diap. 8-9; Pavón (UCM), diap. 9-18, 23, 52 y 55; video MitoCode',
         chk: [
           { id: 'pat2-c1', t: 's', q: '¿De qué tratan los patrones de creación?',
             o: ['De cómo se crean e inicializan los objetos', 'De cómo se componen clases y objetos', 'De cómo se comunican y reparten tareas'],
-            w: 'La EHU dice que conciernen al proceso de creación de objetos; Pavón y el video, que tratan de la inicialización y configuración de clases y objetos.',
+            w: 'Los patrones de creación tratan de cómo se crean, inicializan y configuran los objetos.',
             n: [null, 'Eso es lo que tratan los estructurales.', 'Eso es lo que tratan los de comportamiento.'],
             src: 'EHU, diap. 8; Pavón (UCM), diap. 16' },
-          { id: 'pat2-c2', t: 's', q: '¿Qué es MVC según el video de MitoCode?',
+          { id: 'pat2-c2', t: 's', q: '¿Qué tipo de patrón es MVC?',
             o: ['Un patrón de arquitectura', 'Un patrón de creación del GoF', 'Un idiom propio de Java', 'Un armazón para Swing'],
-            w: 'El video aclara que MVC es un patrón de arquitectura (de la línea de POSA), aunque el curso lo trate porque «siempre lo piden».',
+            w: 'MVC es un patrón de arquitectura: organiza toda la aplicación en modelo, vista y controlador. No es uno de los 23 del GoF.',
             n: [null, 'No es uno de los 23 del GoF, y no trata de crear objetos.', 'Los idioms son propios de un lenguaje; MVC se usó en Smalltalk y en Java.', 'Swing usa MVC, pero MVC no es un armazón: es un patrón.'],
             src: 'Video MitoCode; Pavón (UCM), diap. 14' },
           { id: 'pat2-c3', t: 'vf', q: 'Un armazón invierte el control: es el armazón el que llama al código que escribe el programador.',
             o: ['Verdadero: el armazón decide qué métodos se invocan ante cada evento', 'Falso: la aplicación siempre llama al armazón, como a una biblioteca', 'Falso: invertir el control es propio de los patrones, no de los armazones'],
-            w: 'Pavón: el armazón determina qué métodos se invocan en respuesta a eventos; se reutiliza el cuerpo principal y se escribe el código al que llama.',
-            n: [null, 'Eso describe a una biblioteca de clases, no a un armazón.', 'Pavón le atribuye la inversión del control a los armazones (y a Template Method, que los soporta).'],
+            w: 'El armazón determina qué métodos se invocan en respuesta a eventos: se reutiliza su cuerpo principal y el programador escribe el código al que llama.',
+            n: [null, 'Eso describe a una biblioteca de clases, no a un armazón.', 'La inversión del control es propia de los armazones (y de Template Method, que los soporta).'],
             src: 'Pavón (UCM), diap. 12-13' }
         ] },
 
@@ -218,30 +262,36 @@ ${pensa('¿Por qué se dice que un armazón «invierte el control»?', 'Porque e
       { id: 'pat3',
         t: 'Herencia, composición y patrones fundamentales',
         min: 7,
-        pp: 'Muchos patrones prefieren la composición (un objeto que usa a otro y le delega) a la herencia. La EHU suma tres patrones fundamentales que no están en el catálogo del GoF: Delegation, Interface y Marker Interface.',
-        obj: ['Explicar la diferencia entre reutilizar con herencia y reutilizar con composición y delegación.', 'Aplicar Delegation cuando no se puede o no conviene heredar.', 'Justificar por qué declarar un parámetro de un tipo interfaz desacopla el comportamiento de la clase.', 'Reconocer una interfaz marcadora y para qué sirve.'],
-        html: `<p>En el tema 6 viste que la <b>herencia</b> permite reutilizar: la subclase recibe lo que la superclase deja visible y agrega lo suyo. Los patrones muestran otra forma de reutilizar: la <b>composición</b>, en la que un objeto <b>contiene o usa</b> a otro y le <b>delega</b> parte del trabajo.</p>
-<p>Pavón lo plantea en los patrones de creación: se busca que los sistemas dependan <b>más de la composición de objetos que de la herencia de clases</b>, es decir, que el comportamiento salga de combinar unos pocos comportamientos básicos y no de definir por herencia todos los comportamientos posibles.</p>
+        pp: 'La <b>composición</b> es reutilizar haciendo que un objeto <b>use</b> a otro y le <b>delegue</b> trabajo, en vez de heredar de él. Además hay tres patrones fundamentales, que no están en el catálogo del GoF: <b>Delegation</b>, <b>Interface</b> y <b>Marker Interface</b>.',
+        obj: ['Explicar la diferencia entre reutilizar con herencia y con composición.', 'Aplicar Delegation e Interface a un caso concreto.', 'Reconocer una interfaz marcadora y para qué sirve.'],
+        html: `
+${def('<p><b>Herencia es</b> reutilizar diciendo «es un»: la subclase recibe lo que tiene la superclase. <b>Composición es</b> reutilizar diciendo «usa»: un objeto guarda a otro y le <b>delega</b> (le pasa) parte del trabajo.</p>')}
+${ej('Un restaurante que quiere ofrecer postres. Con herencia, el restaurante «sería» una pastelería y cargaría con todo lo de la pastelería. Con composición, le <b>encarga</b> los postres a una pastelería: usa solo lo que necesita y, si mañana cambia de proveedor, cambia de pastelería sin dejar de ser restaurante.')}
+<p>Los patrones prefieren la composición. Buscan que el comportamiento salga de <b>combinar</b> unos pocos objetos básicos, y no de definir por herencia todas las combinaciones posibles.</p>
 ${tabla(['', 'Herencia («es un»)', 'Composición y delegación («usa»)'], [
-  ['Cómo reutiliza', 'La subclase recibe métodos y atributos de la superclase', 'El objeto guarda una referencia a otro y le pasa las peticiones'],
+  ['Cómo reutiliza', 'La subclase recibe métodos y atributos de la superclase', 'El objeto guarda una referencia a otro y le pasa los pedidos'],
   ['Cuándo se fija', 'Al compilar: la relación no cambia', 'En ejecución: se puede cambiar el objeto al que se delega'],
   ['Qué se expone', 'Todo lo visible de la superclase', 'Solo lo que el objeto decide ofrecer'],
+  ['Ejemplo', 'El restaurante «es» una pastelería', 'El restaurante le encarga los postres a una pastelería'],
   ['Patrones que la usan', 'Factory Method, Template Method, Adapter de clase', 'Delegation, Strategy, Decorator, Bridge, Adapter de objeto']
 ])}
-${pensa('Si con la herencia la subclase recibe todo lo visible de la superclase, ¿qué problema puede traer heredar solo para aprovechar un método?', 'Que la subclase queda con métodos que no quiere y que cualquiera puede llamar, y queda atada para siempre a esa superclase. Con delegación se ofrece solo lo necesario.')}
-<h3>DELEGATION (delegación)</h3>
-<p><b>Utilidad:</b> extender y reutilizar la funcionalidad de una clase <b>sin usar herencia</b>. Conviene en lugar de la herencia múltiple, cuando una clase quiere <b>ocultar</b> métodos que heredaría y para compartir código que no se puede heredar.</p>
-<p><b>Problema:</b> la clase C necesita <code>a1()</code> de A y <code>b1()</code> de B. Pero el lenguaje (Java) no permite herencia múltiple, y además C no quiere todos los métodos de B: no quiere <code>b2()</code>.</p>
-<p><b>Solución:</b> C hereda de A y <b>usa</b> un objeto de B. El método <code>b1()</code> se agrega a mano en C y lo único que hace es reenviar la llamada:</p>
+${pensa('Si con la herencia la subclase recibe todo lo visible de la superclase, ¿qué problema trae heredar solo para aprovechar un método?', 'Que la subclase queda con métodos que no quiere y que cualquiera puede llamar, y queda atada para siempre a esa superclase. Con delegación se ofrece solo lo necesario.')}
+<p>Los tres patrones que siguen se llaman <b>fundamentales</b>: no están en el catálogo del GoF, pero son la base de muchos otros.</p>
+<h3>Delegation (delegación)</h3>
+${def('<p><b>Delegation es</b> un patrón que reutiliza lo que hace otra clase <b>sin heredar de ella</b>: la clase guarda un objeto de la otra y le reenvía solo los pedidos que quiere ofrecer.</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> la clase C necesita el método <code>b1()</code> de B. Pero C ya hereda de A, y Java no permite herencia múltiple. Además, C no quiere todos los métodos de B: no quiere <code>b2()</code>.</p>
+<p><b>Cómo lo resuelve:</b> C guarda un objeto B y agrega a mano solo <code>b1()</code>, que reenvía la llamada:</p>
 <pre><code>class C extends A {
     B objB = new B();          // C usa un B
     void b1() { objB.b1(); }   // delega en B; b2() no se ofrece
 }</code></pre>
-${ej('Un <code>Turnero</code> de una clínica ya hereda de <code>Pantalla</code> y necesita mandar recordatorios por SMS, algo que ya resuelve la clase <code>ServicioSms</code>. En lugar de heredar también de <code>ServicioSms</code> (Java no lo permite), el turnero guarda un <code>ServicioSms</code> y su método <code>recordar()</code> le delega el envío.')}
-<h3>INTERFACE</h3>
-<p><b>Utilidad:</b> definir un comportamiento <b>independiente de dónde se vaya a usar</b>. <b>Ventaja:</b> <b>desacopla</b> el comportamiento de la clase concreta que lo implementa; permite escribir clases de utilidades genéricas.</p>
-<p><b>Problema:</b> una clase de utilidades tiene <code>imprimirEstructura(o)</code>, que recorre <code>o</code> llamando a <code>irAlPrimero()</code>, <code>tieneElems()</code> y <code>obtenerSiguiente()</code>. ¿De qué tipo se declara <code>o</code>, si puede ser cualquier estructura?</p>
-<p><b>Solución:</b> declarar el parámetro de un <b>tipo interfaz</b>, <code>Recorrible</code>, que tiene esos tres métodos. Toda clase que quiera usar <code>imprimirEstructura</code> implementa <code>Recorrible</code>.</p>
+<p>Conviene en tres casos: en lugar de la <b>herencia múltiple</b>, para <b>ocultar</b> métodos que se heredarían y para <b>compartir código</b> que no se puede heredar.</p>
+${ej('Un <code>Turnero</code> de una clínica ya hereda de <code>Pantalla</code> y necesita mandar recordatorios por SMS, algo que ya hace la clase <code>ServicioSms</code>. En vez de heredar también de ella (Java no lo permite), el turnero guarda un <code>ServicioSms</code> y su método <code>recordar()</code> le delega el envío.', 'Ejemplo cotidiano')}
+${ojo('<b>La herencia.</b> Con Delegation, C <b>no</b> recibe todos los métodos de B: solo ofrece los que agrega a mano.', 'Se confunde con…')}
+<h3>Interface</h3>
+${def('<p><b>Interface es</b> un patrón que declara los parámetros con un <b>tipo interfaz</b> (una lista de métodos) en lugar de una clase concreta. Así un método sirve para <b>cualquier clase</b> que implemente esa interfaz: el comportamiento queda <b>independiente de dónde se use</b>.</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> un método de utilidades, <code>imprimirEstructura(o)</code>, recorre <code>o</code> llamando a <code>irAlPrimero()</code>, <code>tieneElems()</code> y <code>obtenerSiguiente()</code>. ¿De qué tipo se declara <code>o</code>, si puede ser cualquier estructura?</p>
+<p><b>Cómo lo resuelve:</b> se define la interfaz <code>Recorrible</code> con esos tres métodos y el parámetro se declara de ese tipo. Toda clase que quiera usar el método implementa <code>Recorrible</code>. Así se <b>desacopla</b> (se separa) el comportamiento de la clase concreta.</p>
 <pre><code>interface Recorrible {
     void irAlPrimero();
     boolean tieneElems();
@@ -252,29 +302,42 @@ void imprimirEstructura(Recorrible o) {
     while (o.tieneElems())
         imprimir(o.obtenerSiguiente());
 }</code></pre>
-${ojo('El código de la EHU tiene errores de tipeo: <code>while (o.tieneElems());</code>, con un punto y coma que deja el bucle vacío, y <code>tieneElems() {v.lenght &lt; pos;}</code>, sin <code>return</code> y con la comparación al revés. Arriba está corregido. Lo que importa es la idea: el método depende de la interfaz, no de una clase concreta.')}
+${ej('Un cargador USB-C: le sirve a cualquier celular que tenga esa entrada, sea de la marca que sea. <code>imprimirEstructura</code> es el cargador; cada clase que implementa <code>Recorrible</code>, un celular con USB-C.', 'Ejemplo cotidiano')}
 ${pensa('¿Qué gana <code>imprimirEstructura</code> al recibir un <code>Recorrible</code> en lugar de, por ejemplo, una <code>ListaDeAlumnos</code>?', 'Sirve para cualquier clase que implemente la interfaz, incluso para clases que todavía no existen. Si mañana aparece una ListaDeTurnos, basta con que implemente Recorrible: imprimirEstructura no se toca.')}
-<p>Otro ejemplo de la EHU, con la biblioteca JGL: <code>Counting.countIf(cola, new MayorEdad())</code> cuenta los elementos que cumplen una condición. <code>MayorEdad</code> implementa la interfaz <code>UnaryPredicate</code>, así que <code>countIf</code> funciona con cualquier condición que respete esa interfaz.</p>
-<h3>MARKER INTERFACE (interfaz marcadora)</h3>
-<p><b>Utilidad:</b> indicar <b>atributos semánticos</b> de una clase con una interfaz <b>vacía</b>, sin métodos, que solo la «marca». <b>Ventaja:</b> una clase de utilidades puede preguntar si un objeto tiene esa marca sin saber de qué clase concreta es: <code>if (o instanceof Marker) {…} else {…}</code>.</p>
-${ej('En Java, una clase es «serializable» o «clonable» con solo implementar las interfaces <code>Serializable</code> o <code>Cloneable</code>. <code>Cloneable</code> reaparece en la lección siguiente, en Singleton y en Prototype.')}
-${clave('Los tres patrones fundamentales apuntan a lo mismo: <b>depender de lo mínimo necesario</b>. Delegation ofrece solo los métodos que hacen falta; Interface hace depender de un tipo abstracto y no de una clase; Marker Interface permite decidir por una marca y no por la clase concreta.')}`,
-        mem: ['Composición/delegación: un objeto usa a otro y le reenvía la petición; se puede cambiar en ejecución.', 'Delegation: reutilizar sin heredar (en vez de herencia múltiple, para ocultar métodos heredados).', 'Interface: parámetro de tipo interfaz → desacople entre comportamiento y clase.', 'Marker Interface: interfaz vacía que marca (Serializable, Cloneable); se consulta con instanceof.'],
+<h3>Marker Interface (interfaz marcadora)</h3>
+${def('<p><b>Marker Interface es</b> una interfaz <b>vacía</b>, sin métodos, que solo sirve para <b>marcar</b> una clase con una característica (un atributo semántico: algo que dice qué es o qué permite).</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> un método de utilidades necesita saber si un objeto tiene cierta característica (si se puede guardar, si se puede copiar) sin conocer su clase concreta.</p>
+<p><b>Cómo lo resuelve:</b> la clase implementa la interfaz vacía y el método pregunta con <code>instanceof</code>: <code>if (o instanceof Marker) {…} else {…}</code>.</p>
+${ej('El sello «apto celíacos» de un paquete: no cambia lo que hay adentro, solo avisa una característica. En Java, una clase es «serializable» o «clonable» con solo implementar <code>Serializable</code> o <code>Cloneable</code>. <code>Cloneable</code> reaparece en la lección siguiente, en Singleton y en Prototype.', 'Ejemplo cotidiano')}
+${ojo('<b>El patrón Interface.</b> Interface declara <b>métodos</b> que otro va a usar; la interfaz marcadora <b>no tiene métodos</b>: solo marca.', 'Se confunde con…')}
+${pensa('Si una interfaz marcadora no obliga a implementar nada, ¿para qué sirve?', 'Para la marca en sí: un método puede preguntar con instanceof si el objeto la tiene y actuar distinto, sin conocer su clase concreta.')}
+${clave('Los tres patrones fundamentales apuntan a lo mismo: <b>depender de lo mínimo necesario</b>. Delegation ofrece solo los métodos que hacen falta; Interface hace depender de una interfaz y no de una clase; Marker Interface permite decidir por una marca y no por la clase concreta.')}
+<h3>Resumen</h3>
+${tabla(['Patrón', 'Para qué sirve'], [
+  ['Delegation', 'Reutilizar una clase sin heredar de ella, ofreciendo solo lo necesario.'],
+  ['Interface', 'Que un método sirva para cualquier clase que implemente una interfaz.'],
+  ['Marker Interface', 'Marcar una clase con una característica, sin agregarle métodos.']
+])}
+${extra(`<p><b>De dónde salen:</b> la EHU agrega estos tres patrones fundamentales aunque no estén en la tabla del GoF. La preferencia por la composición la plantea Pavón al presentar los patrones de creación: que los sistemas dependan más de la composición de objetos que de la herencia de clases.</p>
+<p><b>Otro ejemplo de Interface</b> (EHU, biblioteca JGL): <code>Counting.countIf(cola, new MayorEdad())</code> cuenta los elementos que cumplen una condición. <code>MayorEdad</code> implementa la interfaz <code>UnaryPredicate</code>, así que <code>countIf</code> funciona con cualquier condición que respete esa interfaz.</p>
+<p><b>Errores en el código de la EHU:</b> <code>while (o.tieneElems());</code> tiene un punto y coma que deja el bucle vacío, y <code>tieneElems() {v.lenght &lt; pos;}</code> no tiene <code>return</code> y compara al revés. Arriba está corregido. Lo que importa es la idea: el método depende de la interfaz, no de una clase concreta.</p>`)}
+`,
+        mem: ['Herencia = «es un», fija al compilar · Composición = «usa» y delega, cambia en ejecución.', 'Delegation = reutilizar sin heredar; reenvía solo lo que quiere ofrecer (en vez de herencia múltiple).', 'Interface = parámetro de tipo interfaz → sirve para cualquier clase que la implemente (desacopla).', 'Marker Interface = interfaz vacía que marca (Serializable, Cloneable) + instanceof.'],
         src: 'EHU, diap. 10-22; Pavón (UCM), diap. 21; tema 6 (herencia)',
         chk: [
           { id: 'pat3-c1', t: 's', q: '¿Para qué sirve el patrón Delegation?',
             o: ['Para reutilizar la funcionalidad de una clase sin heredar de ella', 'Para que una clase tenga una sola instancia en todo el sistema', 'Para marcar una clase con un atributo semántico, sin métodos'],
-            w: 'La EHU lo define así: extender y reutilizar la funcionalidad de una clase sin usar la herencia, con la relación «usa».',
+            w: 'Delegation extiende y reutiliza la funcionalidad de una clase sin usar la herencia, con la relación «usa».',
             n: [null, 'Eso es Singleton.', 'Eso es Marker Interface.'],
             src: 'EHU, diap. 11' },
           { id: 'pat3-c2', t: 's', q: 'En Java, ¿qué tienen en común <code>Serializable</code> y <code>Cloneable</code>?',
             o: ['Son interfaces marcadoras: no declaran métodos y solo marcan la clase', 'Son clases abstractas de las que hay que heredar para guardar datos', 'Son patrones de creación del GoF que reemplazan al operador new'],
-            w: 'La EHU las da como ejemplo de Marker Interface: basta con implementarlas para que la clase quede marcada como serializable o clonable.',
+            w: 'Son ejemplos de Marker Interface: basta con implementarlas para que la clase quede marcada como serializable o clonable.',
             n: [null, 'Son interfaces, no clases; se implementan, no se heredan.', 'No son patrones del GoF: son interfaces de Java.'],
             src: 'EHU, diap. 22' },
           { id: 'pat3-c3', t: 'vf', q: 'Con Delegation, la clase C ofrece automáticamente todos los métodos de la clase B que usa.',
             o: ['Falso: C agrega a mano solo los métodos que quiere y los reenvía a B', 'Verdadero: usar un objeto de B equivale a heredar todo lo de B', 'Verdadero: por eso Delegation reemplaza a la herencia múltiple'],
-            w: 'En la solución de la EHU, C agrega a mano <code>b1()</code>, que llama a <code>objB.b1()</code>; <code>b2()</code> no queda disponible. Así se ocultan los métodos que no se quieren.',
+            w: 'En la solución, C agrega a mano <code>b1()</code>, que llama a <code>objB.b1()</code>; <code>b2()</code> no queda disponible. Así se ocultan los métodos que no se quieren.',
             n: [null, 'Justamente la diferencia con heredar es que no se recibe todo.', 'Reemplaza a la herencia múltiple, pero porque elige qué reenviar, no porque lo ofrezca todo.'],
             src: 'EHU, diap. 12-14' }
         ] },
@@ -282,16 +345,17 @@ ${clave('Los tres patrones fundamentales apuntan a lo mismo: <b>depender de lo m
       /* ───────────── Lección 4 ───────────── */
       { id: 'pat4',
         t: 'Creacionales I: Singleton y Prototype',
-        min: 8,
-        pp: 'Los patrones de creación ocultan qué clase concreta se instancia y cómo. Singleton garantiza una sola instancia con un punto de acceso global; Prototype crea objetos nuevos copiando (clonando) uno que sirve de modelo.',
-        obj: ['Explicar qué tienen en común los patrones de creación (qué, quién, cómo y cuándo se crea).', 'Implementar un Singleton y explicar por qué el constructor es privado y el método de acceso, estático.', 'Comparar las versiones de Singleton de la EHU y de Pavón (anticipada o perezosa, final o heredable).', 'Reconocer cuándo crear objetos copiando un prototipo, y distinguir el patrón Prototype del modelo de prototipos.'],
-        html: `<h3>Qué tienen en común los patrones de creación</h3>
-<p>En Java un objeto se crea con <code>new</code>: <code>unObjeto = new ClaseObjetos();</code>. El problema es que quien escribe <code>new</code> queda atado a esa clase concreta. Pavón muestra la alternativa: una clase <b>factoría</b> que decide qué clase concreta usar para crear un objeto de cierto tipo.</p>
-<p>Los patrones de creación hacen al sistema <b>independiente de cómo se crean, componen y representan</b> sus objetos. Hay dos temas que se repiten: <b>encapsulan</b> qué clases concretas se usan y <b>ocultan</b> cómo se crean y se juntan; el resto del sistema solo ve interfaces. Así se gana independencia de <b>qué</b> se crea, <b>quién</b> lo crea, <b>cómo</b> y <b>cuándo</b>.</p>
-<h3>SINGLETON</h3>
-<p><b>Intención:</b> asegurar que una clase tenga <b>una sola instancia</b> y dar un <b>punto de acceso global</b> a ella.</p>
-<p><b>Cuándo:</b> cuando una clase tiene que <b>gestionar de forma centralizada un recurso</b>. Los ejemplos de las fuentes: el spooler de impresión (aunque haya varias impresoras), el sistema de archivos, el gestor de ventanas. ¿Por qué no alcanza con una variable global? Porque da acceso, pero <b>no garantiza</b> que nadie cree otra instancia.</p>
-<p><b>Solución</b>, en tres piezas:</p>
+        min: 7,
+        pp: 'Los <b>patrones de creación</b> son los que resuelven cómo se crean los objetos, para que el resto del sistema no dependa de qué clase concreta se instancia. <b>Singleton</b> asegura que una clase tenga una sola instancia; <b>Prototype</b> crea objetos nuevos copiando uno que sirve de modelo.',
+        obj: ['Explicar qué buscan los patrones de creación.', 'Implementar un Singleton y explicar para qué sirve cada pieza.', 'Reconocer cuándo conviene Prototype y no confundirlo con el modelo de prototipos.'],
+        html: `
+${def('<p>Los <b>patrones de creación son</b> los que resuelven <b>cómo se crean</b> los objetos. Ocultan qué clase concreta se usa y cómo se arma el objeto, para que el resto del sistema no dependa de eso.</p>')}
+<p>En Java un objeto se crea con <code>new</code>: <code>unObjeto = new ClaseObjetos();</code>. El problema es que quien escribe <code>new</code> queda <b>atado</b> a esa clase concreta. Los patrones de creación sacan esa decisión a un lugar aparte, por ejemplo a una clase <b>factoría</b>. Así el sistema no depende de <b>qué</b> se crea, <b>quién</b> lo crea, <b>cómo</b> ni <b>cuándo</b>.</p>
+${ej('En un bar no entrás a la cocina a preparar tu café: lo pedís en la barra. No sabés qué cafetera usan ni quién lo hace, y si cambian la máquina, vos lo pedís igual.')}
+<h3>Singleton</h3>
+${def('<p><b>Singleton es</b> un patrón de creación que asegura que una clase tenga <b>una sola instancia</b> y da un <b>punto de acceso global</b> a ella.</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> hay recursos que se tienen que manejar <b>desde un solo lugar</b>: la cola de impresión o <em>spooler</em> (aunque haya varias impresoras), el sistema de archivos, el gestor de ventanas. Si cada parte del programa crea el suyo, aparecen líos, como dos trabajos mezclados en la misma impresora.</p>
+<p><b>Cómo lo resuelve:</b> con tres piezas.</p>
 <ol><li>El <b>constructor es privado</b>: nadie de afuera puede hacer <code>new</code>.</li><li>Un <b>atributo estático</b> guarda la única instancia.</li><li>Un <b>método estático</b> (<code>getInstance()</code>) la devuelve.</li></ol>
 <pre><code>public final class CSingleton {
     private static CSingleton laInstancia = new CSingleton();
@@ -300,39 +364,50 @@ ${clave('Los tres patrones fundamentales apuntan a lo mismo: <b>depender de lo m
         return laInstancia;
     }
 }</code></pre>
+<p>La instancia se puede crear de dos maneras. <b>Anticipada:</b> al cargar la clase, como en el código de arriba. <b>Perezosa:</b> la primera vez que alguien la pide (<code>if (laInstancia == null) laInstancia = new CSingleton();</code>). La perezosa conviene si crearla es caro y puede que nadie la use.</p>
+${ojo('Las fuentes usan versiones distintas: la EHU, <b>anticipada</b> y con la clase <code>final</code> (nadie la hereda); Pavón, <b>perezosa</b> y con constructor <code>protected</code> (se puede heredar). Las dos valen.', 'Dos versiones')}
+${ej('El presidente de un club: hay uno solo, y cualquiera que necesite algo de la presidencia va al mismo lugar. En un sistema, la <b>agenda central</b> de una clínica o la <b>conexión a la base de datos</b>: todas las pantallas tienen que trabajar sobre la misma. El ejemplo de las fuentes es <code>Facultad</code>: una sola facultad, con sus listas de profesores, estudiantes, asignaturas y matrículas, que se obtiene con <code>Facultad.getInstance()</code>.', 'Ejemplo cotidiano')}
 ${pensa('Si el constructor es privado, ¿cómo consigue un cliente el objeto? ¿Y por qué <code>getInstance()</code> tiene que ser estático?', 'Lo pide con CSingleton.getInstance(). Tiene que ser estático porque se llama sobre la clase, sin tener todavía ningún objeto: si fuera un método de instancia, haría falta un objeto para pedir el objeto.')}
-${ej('El ejemplo de la EHU es <code>Facultad</code>: una sola facultad, con constructor privado, que guarda las listas de profesores, estudiantes, asignaturas y matrículas, y se obtiene con <code>Facultad.getInstance()</code>. En un sistema de turnos, la <b>agenda central</b> de la clínica o la <b>conexión a la base de datos</b> son candidatos típicos: todas las pantallas tienen que trabajar sobre la misma.')}
-<h3>Dos versiones: la EHU y Pavón</h3>
+<p><b>Consecuencias:</b> el acceso a la instancia queda <b>controlado</b> por la clase; hay un <b>espacio de nombres reducido</b>, porque no hacen falta variables globales; y es más flexible que una clase con solo métodos estáticos.</p>
+${ojo('<b>Una variable global.</b> Da acceso al objeto, pero <b>no garantiza</b> que nadie cree otro. Singleton controla las dos cosas.', 'Se confunde con…')}
+<h3>Prototype (prototipo)</h3>
+${def('<p><b>Prototype es</b> un patrón de creación que crea objetos nuevos <b>copiando (clonando)</b> un objeto ya armado que sirve de modelo: el <b>prototipo</b>.</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> crear un objeto desde cero y configurarlo lleva muchos pasos, y muchos objetos son casi iguales entre sí.</p>
+<p><b>Cómo lo resuelve:</b> se guarda un objeto modelo ya configurado. Cada objeto nuevo es una <b>copia</b> del modelo, a la que se le cambia lo poco que difiere. En Java, la clase implementa la interfaz marcadora <code>Cloneable</code> y se copia con <code>clone()</code>. Una fábrica puede guardar <b>un prototipo de cada producto</b> y crear los nuevos clonándolo.</p>
+${ej('Una planilla de inscripción ya completada con los datos del colegio: para cada alumno sacás una fotocopia y cambiás solo el nombre. En un comercio, una <code>Promocion</code> modelo (vigencia, sucursales, medios de pago) se clona para cada promoción nueva y se cambia solo el porcentaje.', 'Ejemplo cotidiano')}
+${pensa('¿En qué se diferencian Prototype y Singleton respecto de la cantidad de objetos?', 'Son casi opuestos. Singleton impide que haya más de una instancia; Prototype sirve para producir muchas instancias nuevas, cada una copia de un modelo.')}
+${ojo('<b>El modelo de prototipos</b> del tema 2, que es una forma de organizar el desarrollo mostrándole al cliente una versión preliminar. Comparten la palabra, no la idea.', 'Se confunde con…')}
+<h3>Resumen</h3>
+${tabla(['Patrón', 'Para qué sirve', 'Cuántos objetos'], [
+  ['Singleton', 'Asegurar una sola instancia de una clase, con acceso global.', 'Uno solo'],
+  ['Prototype', 'Crear objetos nuevos copiando un modelo ya armado.', 'Muchos, copias del modelo']
+])}
+${extra(`<p><b>Las dos versiones de Singleton, en detalle:</b></p>
 ${tabla(['', 'EHU', 'Pavón'], [
   ['Cuándo se crea la instancia', 'Al cargar la clase (anticipada): <code>= new CSingleton()</code>', 'La primera vez que se pide (perezosa): <code>if (ejemplar == null) ejemplar = new Singleton();</code>'],
   ['Constructor', '<code>private</code>', '<code>protected</code>'],
   ['¿Se puede heredar?', 'No: la clase se declara <code>final</code>', 'Sí: heredar permite configurar el ejemplar (variables de entorno, registro de singletons)'],
   ['Uso', '<code>CSingleton.getInstance()</code>', '<code>Singleton.getEjemplar().metodo()</code>']
 ])}
-<p>La EHU muestra un inconveniente: una subclase que implemente <code>Cloneable</code> podría sacar <b>copias</b> con <code>clone()</code> y romper la unicidad. Su solución es declarar la clase <code>final</code>, para que nadie la herede.</p>
+<p><b>Por qué la EHU usa <code>final</code>:</b> una subclase que implemente <code>Cloneable</code> podría sacar <b>copias</b> con <code>clone()</code> y romper la unicidad. Declarar la clase <code>final</code> impide heredarla.</p>
 ${fuera('El código de ese inconveniente no compila tal cual en Java: con el constructor <code>private</code>, ninguna clase de afuera puede heredar de <code>CSingleton</code>, y <code>clone()</code> devuelve un <code>Object</code>. El <code>final</code> deja explícita la prohibición. La idea que importa es la de la EHU: que nadie pueda sacar otra instancia, ni con <code>new</code> ni copiándola.')}
-${ojo('Las dos versiones son válidas, pero no las mezcles: en la de la EHU nadie hereda (<code>final</code>, constructor <code>private</code>); en la de Pavón la herencia es una ventaja (constructor <code>protected</code>). Pavón suma además <b>Object Pool</b>: la misma idea, pero con un <b>conjunto determinado</b> de ejemplares en lugar de uno.')}
-<p><b>Consecuencias</b> (Pavón): acceso <b>controlado</b> al ejemplar; <b>espacio de nombres reducido</b>, porque evita las variables globales; se pueden <b>refinar</b> operaciones por herencia; permite un <b>número variable</b> de ejemplares (Object Pool); y es <b>más flexible que usar solo operaciones estáticas</b>, que no dejan pensar en más de un ejemplar. Otros patrones suelen implementarse como singletons: la fábrica concreta de Abstract Factory y la Fachada.</p>
-${fuera('<p>Dos advertencias habituales en la bibliografía, que las fuentes no tratan: la versión perezosa de Pavón <b>no es segura con varios hilos</b> (dos hilos podrían crear dos instancias a la vez), y un Singleton funciona como un estado global que <b>dificulta las pruebas</b>, porque cuesta reemplazarlo por un objeto de prueba.</p>')}
-<h3>PROTOTYPE (prototipo)</h3>
-<p>El material no le dedica una sección propia, pero Pavón lo define en tres lugares:</p>
-<ul><li>es una <b>factoría para clonar nuevos ejemplares copiando de un prototipo</b> (diap. 23);</li><li>una fábrica concreta puede inicializarse con <b>un objeto prototipo de cada producto</b> y crear los nuevos <b>haciendo clones</b> de él (diap. 36);</li><li>«construye un producto copia de otro prototipo»: como Abstract Factory y Builder, crea <b>por composición</b>, y es <b>más flexible que Factory Method pero más complejo</b> de implementar (diap. 52).</li></ul>
-<p>En Java, clonar se apoya en lo visto en la lección anterior: la clase implementa la interfaz marcadora <code>Cloneable</code> y se copia con <code>clone()</code>. La idea: en lugar de crear con <code>new</code> y configurar todo de nuevo, se guarda un objeto ya armado (el <b>prototipo</b>) y cada objeto nuevo es una <b>copia</b> de él, a la que después se le cambia lo que haga falta.</p>
-${ej('Un comercio arma promociones que comparten casi todo (vigencia, sucursales, medios de pago) y cambian en pocos datos. Se guarda una <code>Promocion</code> modelo ya configurada y cada promoción nueva se obtiene clonándola y cambiando solo el porcentaje. Ejemplo propio.')}
-${fuera('<p>Según el GoF, Prototype conviene cuando las clases a crear se conocen recién en ejecución, cuando crear un objeto desde cero es costoso o cuando los objetos tienen pocas combinaciones de estado distintas: es más cómodo clonar un modelo que armarlo cada vez. El GoF también advierte que hay que decidir si la copia es <b>superficial</b> (comparte los objetos internos con el original) o <b>profunda</b> (copia también lo de adentro).</p>')}
-${ojo('El <b>patrón Prototype</b> (clonar objetos) no tiene nada que ver con el <b>modelo de prototipos</b> del tema 2 (una forma de organizar el desarrollo mostrándole al cliente una versión preliminar). Comparten la palabra, no la idea.')}
-${pensa('¿En qué se diferencian Prototype y Singleton respecto de la cantidad de objetos?', 'Son casi opuestos. Singleton impide que haya más de una instancia; Prototype sirve para producir muchas instancias nuevas, cada una copia de un modelo.')}`,
-        mem: ['Creación: independencia de qué, quién, cómo y cuándo se crea.', 'Singleton: constructor privado + atributo static con la instancia + método static getInstance().', 'EHU: creación anticipada y clase final. Pavón: perezosa, constructor protected, heredable.', 'Una variable global no garantiza una sola instancia.', 'Prototype: crear clonando un prototipo (Cloneable, clone()); no es el modelo de prototipos del tema 2.'],
+<p><b>Consecuencias completas</b> (Pavón): acceso <b>controlado</b> al ejemplar; <b>espacio de nombres reducido</b>, porque evita las variables globales; se pueden <b>refinar</b> operaciones por herencia; permite un <b>número variable</b> de ejemplares; y es <b>más flexible que usar solo operaciones estáticas</b>, que no dejan pensar en más de un ejemplar. Otros patrones suelen implementarse como singletons: la fábrica concreta de Abstract Factory y la Fachada.</p>
+<p><b>Object Pool</b> (Pavón): la misma idea que Singleton, pero con un <b>conjunto determinado</b> de ejemplares en lugar de uno solo.</p>
+${fuera('<p>Dos advertencias habituales en la bibliografía, que las fuentes no tratan: la versión perezosa <b>no es segura con varios hilos</b> (dos hilos podrían crear dos instancias a la vez), y un Singleton funciona como un estado global que <b>dificulta las pruebas</b>, porque cuesta reemplazarlo por un objeto de prueba.</p>')}
+<p><b>Prototype en las fuentes:</b> el material no le dedica una sección propia. Pavón lo define en tres lugares: es una factoría para clonar nuevos ejemplares copiando de un prototipo (diap. 23); una fábrica concreta puede inicializarse con un objeto prototipo de cada producto y crear los nuevos haciendo clones (diap. 36); y «construye un producto copia de otro prototipo»: como Abstract Factory y Builder, crea <b>por composición</b>, y es más flexible que Factory Method pero más complejo de implementar (diap. 52).</p>
+${fuera('<p>Según el GoF, Prototype conviene cuando las clases a crear se conocen recién en ejecución, cuando crear un objeto desde cero es costoso o cuando los objetos tienen pocas combinaciones de estado distintas: es más cómodo clonar un modelo que armarlo cada vez. El GoF también advierte que hay que decidir si la copia es <b>superficial</b> (comparte los objetos internos con el original) o <b>profunda</b> (copia también lo de adentro).</p>')}`)}
+`,
+        mem: ['Creación = independencia de qué, quién, cómo y cuándo se crea.', 'Singleton = constructor privado + atributo static con la instancia + getInstance() static.', 'Anticipada (al cargar la clase; EHU, final) vs. perezosa (la primera vez que se pide; Pavón, protected).', 'Variable global ≠ Singleton: da acceso pero no garantiza una sola instancia.', 'Prototype = crear clonando un modelo (Cloneable, clone()) ≠ modelo de prototipos del tema 2.'],
         src: 'EHU, diap. 22 y 24-28; Pavón (UCM), diap. 20-23, 36 y 46-52; video MitoCode (temario)',
         chk: [
           { id: 'pat4-c1', t: 's', q: '¿Cuál es la intención de Singleton?',
             o: ['Asegurar una sola instancia de una clase y un punto de acceso global', 'Crear objetos nuevos copiando uno que sirve de modelo', 'Crear familias de objetos relacionados sin nombrar sus clases'],
-            w: 'Las dos fuentes lo definen igual: asegurar que una clase tiene una sola instancia y proporcionar un punto de acceso global a ella.',
+            w: 'Singleton asegura que una clase tenga una sola instancia y da un punto de acceso global a ella.',
             n: [null, 'Eso es Prototype.', 'Eso es Abstract Factory.'],
             src: 'EHU, diap. 24; Pavón (UCM), diap. 46' },
-          { id: 'pat4-c2', t: 'comp', q: 'En el Singleton de la EHU, el constructor se declara ___ para que nadie de afuera pueda crear otra instancia con new.',
+          { id: 'pat4-c2', t: 'comp', q: 'En un Singleton, el constructor se declara ___ para que nadie de afuera pueda crear otra instancia con new.',
             o: ['privado', 'estático', 'público', 'abstracto'],
-            w: 'La EHU lo destaca en mayúsculas: el constructor de la clase debe ser privado. La instancia se obtiene con el método estático getInstance(). (Pavón lo declara protected, para que el Singleton se pueda heredar.)',
+            w: 'El constructor tiene que ser privado; la instancia se obtiene con el método estático getInstance(). (Pavón lo declara protected, para que el Singleton se pueda heredar.)',
             n: [null, 'Lo estático son el atributo que guarda la instancia y el método que la devuelve, no el constructor.', 'Si fuera público, cualquiera podría hacer new y habría varias instancias.', 'Una clase abstracta no se puede instanciar: no habría ni siquiera una instancia.'],
             src: 'EHU, diap. 25-26' },
           { id: 'pat4-c3', t: 'vf', q: 'El patrón Prototype es lo mismo que el modelo de prototipos del tema 2.',
@@ -345,69 +420,96 @@ ${pensa('¿En qué se diferencian Prototype y Singleton respecto de la cantidad 
       /* ───────────── Lección 5 ───────────── */
       { id: 'pat5',
         t: 'Creacionales II: Factory Method, Abstract Factory y Builder',
-        min: 9,
-        pp: 'Factory Method saca el new del cliente: una fábrica (o una subclase) decide qué clase concreta crear. Abstract Factory crea familias enteras de objetos que tienen que ir juntos. Builder arma un objeto complejo paso a paso.',
-        obj: ['Explicar el problema que resuelve Factory Method y sus dos versiones en las fuentes.', 'Distinguir cuándo conviene Abstract Factory (familias) y cuándo Builder (paso a paso).', 'Elegir entre los patrones de creación según si se parametriza por herencia o por composición.'],
-        html: `<h3>FACTORY METHOD (método factoría)</h3>
-<p><b>Problema</b> (EHU): dos programas crean objetos de las subclases A' y A'' con el mismo <code>if</code>: «si el tipo es 1, crear A'; si no, crear A''». ¿Qué pasa si aparece A'''? Hay que tocar <b>todos</b> los programas que tienen ese <code>if</code>.</p>
-<p>Una primera idea es un método estático <code>A.create(tipo)</code> en la superclase. La EHU la descarta: obliga a <b>recompilar</b> las clases que heredan de A, y puede que ni siquiera tengamos el código de A.</p>
-<p><b>Solución final</b> (EHU): <b>separar la clase que crea</b> de la jerarquía de objetos a crear. A pasa a ser una interfaz (A1 y A2 la implementan) y una clase aparte, la fábrica, concentra el <code>if</code>:</p>
-<pre><code>class CFactory {
+        min: 8,
+        pp: '<b>Factory Method</b> es un patrón de creación en el que un método fábrica decide qué clase concreta crear, para que el cliente no haga <code>new</code>. <b>Abstract Factory</b> crea familias de objetos que tienen que ir juntos, y <b>Builder</b> arma un objeto complejo paso a paso.',
+        obj: ['Explicar qué problema resuelve Factory Method y sus dos formas.', 'Distinguir cuándo conviene Abstract Factory (familias) y cuándo Builder (paso a paso).', 'Elegir el patrón de creación adecuado para un caso.'],
+        html: `
+<h3>Factory Method (método factoría)</h3>
+${def('<p><b>Factory Method es</b> un patrón de creación que pone la creación de objetos en un <b>método aparte</b> (el método factoría): el cliente pide un objeto y ese método decide <b>qué clase concreta</b> crear.</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> varios programas crean objetos con el mismo <code>if</code>: «si el tipo es 1, creá A1; si no, creá A2». Si aparece A3, hay que tocar <b>todos</b> los programas que tienen ese <code>if</code>.</p>
+<p><b>Cómo lo resuelve:</b> se saca la creación a un solo lugar. Hay dos formas:</p>
+<ul>
+<li><b>Con una clase fábrica</b> (variante <b>parametrizada</b>): la clase <code>CFactory</code> tiene <code>create(tipo)</code> y concentra el <code>if</code>. La aplicación ya no hace <code>new A1()</code> ni <code>new A2()</code>.</li>
+<li><b>Con subclases</b> (la versión clásica del GoF): la superclase declara el método factoría y cada <b>subclase lo redefine</b> para crear su producto. Se dice que la clase <b>difiere la instanciación a sus subclases</b>.</li>
+</ul>
+<pre><code>// Con una clase fábrica
+class CFactory {
     A create(String tipo) {
         if ("TIPO 1".equals(tipo)) return new A1();
         else if ("TIPO 2".equals(tipo)) return new A2();
         return null;
     }
 }
-// en la aplicación no hay ningún new A1() ni new A2():
-A miA = new CFactory().create("TIPO 2");</code></pre>
-<p>Para agregar A3 alcanza con crear la clase y tocar <b>solo CFactory</b>. Ventajas: creación <b>centralizada</b>, <b>facilita la escalabilidad</b> del sistema y el usuario <b>se abstrae</b> de qué clase concreta se instancia.</p>
+A miA = new CFactory().create("TIPO 2");
+
+// Con subclases
+abstract class Aplicacion {
+    void nuevoDocumento() {
+        Documento doc = crearDocumento();   // el método factoría
+        doc.abrir();
+    }
+    abstract Documento crearDocumento();
+}
+class MiProcesadorTextos extends Aplicacion {
+    Documento crearDocumento() { return new DocumentoTextual(); }
+}</code></pre>
+${ojo('Las fuentes muestran formas distintas con el mismo nombre: la EHU, la <b>clase fábrica con <code>create(tipo)</code></b>; Pavón, la de <b>subclases</b> (la del GoF, por eso Factory Method es «de clase»). Para definirlo, usá la de subclases.', 'Dos versiones')}
+${ej('Una pizzería: el mozo pide «una napolitana» y la cocina decide cómo hacerla. Si se agrega una pizza nueva a la carta, cambia la cocina, no los mozos. Con <code>CFactory</code> pasa lo mismo: para agregar A3 alcanza con crear la clase y tocar <b>solo la fábrica</b>.', 'Ejemplo cotidiano')}
 ${pensa('Con CFactory, para agregar un tipo nuevo igual hay que modificar un <code>if</code>. ¿Qué se ganó entonces?', 'Que el cambio queda en un solo lugar. Antes el if estaba repetido en cada programa que creaba objetos; ahora todos le piden a la fábrica, y solo ella conoce las clases concretas.')}
-<p><b>La versión de Pavón (la del GoF):</b> el propósito es que una clase <b>difiera la instanciación a sus subclases</b>: son ellas las que deciden qué clase crear. La motivación es un <b>armazón</b>, que maneja clases abstractas pero no conoce las clases concretas de cada aplicación. Ejemplo: <code>Aplicacion.nuevoDocumento()</code> hace <code>doc = crearDocumento(); doc.abrir();</code>, y la subclase <code>MiProcesadorTextos</code> redefine <code>crearDocumento()</code> para devolver <code>new DocumentoTextual()</code>.</p>
-${tabla(['Participante', 'Qué hace'], [
-  ['Product', 'Interfaz de los objetos que se crean (Documento)'],
-  ['ConcreteProduct', 'Clase concreta que la implementa (DocumentoTextual)'],
-  ['Creator', 'Declara el método factoría; puede tener una implementación por defecto (Aplicacion)'],
-  ['ConcreteCreator', 'Redefine el método factoría para crear el producto concreto (MiProcesadorTextos)']
-])}
-${ojo('Las fuentes no muestran lo mismo bajo el nombre «Factory Method». La EHU muestra una <b>clase fábrica con <code>create(tipo)</code> y un if</b>; Pavón da la versión del GoF, en la que <b>las subclases redefinen</b> el método. La de la EHU coincide con lo que Pavón llama «método factoría <b>parametrizado</b>» (<code>create(ProductId)</code>). Para definirlo, usá la de Pavón; el ejemplo de la EHU es esa variante parametrizada.')}
-<p><b>Consecuencias</b> (Pavón): el código no queda <b>atado a clases concretas</b> de la aplicación; es <b>más flexible</b> que crear directamente (el método puede dar un comportamiento por defecto, como mostrar un diálogo para abrir un archivo existente); conecta jerarquías de clases paralelas. En contra: <b>hace falta una subclase nueva por cada tipo de producto</b>.</p>
-<h3>ABSTRACT FACTORY (factoría abstracta, kit)</h3>
-<p><b>Propósito:</b> dar una interfaz para crear <b>familias de objetos relacionados</b> sin especificar sus clases concretas.</p>
-<p><b>Motivación:</b> una interfaz gráfica con varias apariencias (<em>Look &amp; Feel</em> de Java, Motif o Windows). Una fábrica de componentes declara «crear ventana» y «crear barra de desplazamiento»; cada apariencia tiene su fábrica concreta, que crea la ventana y la barra <b>de su familia</b>. El cliente solo conoce la fábrica abstracta y los productos abstractos (ventana, barra).</p>
-<p><b>Cuándo:</b> el sistema tiene que ser independiente de cómo se crean sus productos; tiene que poder configurarse con <b>una de varias familias</b>; hay que <b>obligar a usar juntos</b> los objetos de una familia; o se quiere ofrecer una biblioteca mostrando solo interfaces.</p>
-<p><b>Consecuencias:</b> oculta las clases concretas; permite <b>cambiar toda la familia de una vez</b> cambiando la fábrica concreta; da <b>consistencia</b> entre productos. En contra: <b>cuesta agregar un tipo de producto nuevo</b>, porque hay que extender la interfaz de la fábrica. Las fábricas concretas suelen ser <b>singletons</b> y pueden crear sus productos con un método factoría por producto o clonando <b>prototipos</b>.</p>
-${ej('Swing usa este patrón: <code>LookAndFeel</code> es la fábrica abstracta, <code>UIManager</code> elige la concreta (<code>UIManager.setLookAndFeel(…)</code>) y <code>ComponentUI</code> es el producto abstracto. En un sistema de facturación que trabaja con dos proveedores de factura electrónica, cada proveedor sería una familia: su conexión, su formato de comprobante y su validador tienen que ir juntos (ejemplo propio).')}
+<p><b>Ventajas:</b> la creación queda <b>centralizada</b>, el sistema crece fácil (<b>escalabilidad</b>) y el cliente <b>no queda atado</b> a clases concretas. <b>Desventaja</b> de la versión con subclases: hace falta <b>una subclase por cada tipo de producto</b>.</p>
+<h3>Abstract Factory (factoría abstracta, kit)</h3>
+${def('<p><b>Abstract Factory es</b> un patrón de creación que da una interfaz para crear <b>familias de objetos relacionados</b> sin nombrar sus clases concretas.</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> hay objetos que tienen que <b>ir juntos</b> y no se pueden mezclar. Por ejemplo, una interfaz gráfica con varias apariencias (Windows, Motif): la ventana y la barra de desplazamiento tienen que ser del mismo estilo.</p>
+<p><b>Cómo lo resuelve:</b> una <b>fábrica abstracta</b> declara «crear ventana» y «crear barra». Cada apariencia tiene su <b>fábrica concreta</b>, que crea toda su familia. El cliente solo conoce la fábrica abstracta y los productos abstractos. Cambiar de apariencia es cambiar de fábrica.</p>
+${ej('Los muebles de una misma línea: si elegís la línea «roble», todas las piezas (puertas, cajones, manijas) vienen en roble; no te mandan una manija de otra línea. En Java, Swing lo usa para la apariencia (<em>Look &amp; Feel</em>): <code>LookAndFeel</code> es la fábrica abstracta y <code>UIManager.setLookAndFeel(…)</code> elige la concreta.', 'Ejemplo cotidiano')}
+<p><b>Ventajas:</b> oculta las clases concretas, permite <b>cambiar la familia entera de una vez</b> y asegura <b>consistencia</b> entre los productos. <b>Desventaja:</b> <b>cuesta agregar un tipo de producto nuevo</b>, porque hay que cambiar la interfaz de la fábrica y todas las fábricas concretas.</p>
 ${pensa('Si a la fábrica de apariencias hay que agregarle un producto nuevo (un menú), ¿qué se toca? ¿Y si hay que agregar una apariencia nueva?', 'Un producto nuevo obliga a cambiar la interfaz de la fábrica y todas las fábricas concretas: es la desventaja del patrón. Una apariencia nueva es barata: una fábrica concreta más, con sus productos, sin tocar al cliente.')}
-<h3>BUILDER</h3>
-<p><b>Propósito:</b> que un cliente construya un <b>objeto complejo</b> indicando solo su tipo y contenido, sin ver los detalles de cómo se arma.</p>
-<p><b>Motivación:</b> un lector de RTF (el <b>director</b>) recorre un documento y, cada vez que reconoce un elemento (un carácter, un cambio de fuente, un párrafo), le pide al <b>conversor</b> (el <b>builder</b>) que lo convierta. Hay un conversor por formato: a texto ASCII, a TeX, a un componente de texto en pantalla. Así se separa <b>interpretar</b> el formato de <b>cómo se representa</b> el resultado.</p>
+${ojo('<b>Factory Method.</b> Factory Method decide <b>una clase</b> por vez (y usa herencia); Abstract Factory crea <b>familias</b> de objetos que van juntos (con un objeto fábrica).', 'Se confunde con…')}
+<h3>Builder (constructor)</h3>
+${def('<p><b>Builder es</b> un patrón de creación que arma un <b>objeto complejo paso a paso</b> y separa el <b>proceso</b> de construcción de la <b>representación</b> final. Así el mismo proceso puede dar resultados distintos.</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> un lector de documentos RTF tiene que convertir el texto a varios formatos: texto ASCII, TeX o un componente de texto en pantalla. Los pasos de lectura son siempre los mismos; lo que cambia es cómo se arma el resultado.</p>
+<p><b>Cómo lo resuelve:</b> el <b>director</b> (el lector) recorre el documento. Cada vez que reconoce un elemento (un carácter, un cambio de fuente, un párrafo), le pide al <b>builder</b> que lo convierta. Hay un builder concreto por formato. Al final, el cliente le pide el resultado <b>al builder</b>.</p>
 ${tabla(['Participante', 'Qué hace'], [
   ['Director', 'Dirige la construcción paso a paso usando la interfaz del builder (el lector de RTF)'],
   ['Builder', 'Interfaz con una operación por parte (convertir carácter, fuente, párrafo)'],
   ['ConcreteBuilder', 'Construye y junta las partes de un producto concreto (el conversor a ASCII)'],
   ['Producto', 'El objeto complejo que se arma (el texto ASCII)']
 ])}
-<p>Cómo colaboran: el cliente crea el builder concreto y se lo pasa al director; el director llama a las operaciones de construcción parte por parte; al final, el cliente le pide el resultado <b>al builder</b>. Consecuencias: se puede <b>variar la representación</b> con otro builder; se separa el código de <b>construcción</b> del de <b>representación</b>; y hay <b>más control</b>, porque se arma paso a paso y el producto se recupera recién cuando está terminado.</p>
+${ej('Una casa con el mismo plano: el maestro mayor de obra (director) sigue siempre los mismos pasos —cimientos, paredes, techo—, pero la casa sale de ladrillo o de madera según la cuadrilla que la construye (builder).', 'Ejemplo cotidiano')}
+<p><b>Ventajas:</b> se puede <b>variar la representación</b> cambiando de builder; se separa el código de <b>construcción</b> del de <b>representación</b>; y hay <b>más control</b>, porque se arma paso a paso y el producto se entrega recién terminado.</p>
 ${pensa('Un sistema arma el resumen mensual de un socio en PDF, en HTML o en texto plano, siempre con los mismos pasos (encabezado, movimientos, saldo). ¿Por qué encaja Builder?', 'Porque el proceso (el director) es el mismo y lo que cambia es la representación: un builder por formato, cada uno con su forma de armar encabezado, movimientos y saldo. Agregar un formato es sumar un builder sin tocar el director.')}
-<h3>Cómo elegir entre los creacionales</h3>
-${tabla(['Patrón', 'Qué resuelve', 'Cómo parametriza (Pavón, diap. 52)'], [
-  ['Factory Method', 'Qué clase concreta crear', 'Herencia: una subclase por producto'],
-  ['Abstract Factory', 'Familias de objetos que van juntos', 'Composición: un objeto fábrica'],
-  ['Builder', 'Un objeto complejo, paso a paso', 'Composición: director + builder'],
-  ['Prototype', 'Objetos nuevos copiando un modelo', 'Composición: clonar un prototipo'],
-  ['Singleton', 'Una sola instancia con acceso global', '—']
+${ojo('<b>Abstract Factory.</b> Con los dos se pueden armar objetos complejos, pero Builder pone el acento en el <b>paso a paso</b> y Abstract Factory en las <b>familias</b>.', 'Se confunde con…')}
+<h3>Resumen: cómo elegir entre los creacionales</h3>
+${tabla(['Patrón', 'Para qué sirve', 'Cómo trabaja'], [
+  ['Factory Method', 'Decidir qué clase concreta crear, sin que el cliente haga new', 'Herencia: una subclase por producto'],
+  ['Abstract Factory', 'Crear familias de objetos que van juntos', 'Composición: un objeto fábrica'],
+  ['Builder', 'Armar un objeto complejo paso a paso', 'Composición: director + builder'],
+  ['Prototype', 'Crear objetos copiando un modelo', 'Composición: clonar un prototipo'],
+  ['Singleton', 'Tener una sola instancia con acceso global', '—']
 ])}
-<p>Los que trabajan por composición son <b>más flexibles</b> que Factory Method, pero <b>más complejos</b> de implementar. Builder y Abstract Factory se parecen (los dos pueden armar objetos complejos), pero Builder pone el acento en el <b>paso a paso</b> y Abstract Factory en las <b>familias</b>. El producto de un Builder suele ser un Composite (lección 7).</p>`,
-        mem: ['Factory Method (Pavón/GoF): las subclases deciden qué clase crear. Versión EHU: CFactory.create(tipo).', 'Factory Method: el cliente no hace new; un tipo nuevo toca solo la fábrica. Contra: una subclase por producto.', 'Abstract Factory: familias (Look & Feel). Pro: cambiar la familia entera. Contra: cuesta agregar productos.', 'Builder: director + builder; objeto complejo paso a paso (RTF → ASCII, TeX).', 'Por herencia: Factory Method. Por composición: Abstract Factory, Builder, Prototype.'],
+<p>Los que trabajan por composición son <b>más flexibles</b> que Factory Method, pero <b>más complejos</b> de implementar. El producto de un Builder suele ser un Composite (lección 7).</p>
+${extra(`<p><b>Otros nombres:</b> a Factory Method también se lo llama <em>Virtual Constructor</em>; a Abstract Factory, <em>Kit</em>.</p>
+<p><b>El camino de la EHU hasta la fábrica:</b> una primera idea es un método estático <code>A.create(tipo)</code> en la superclase. La EHU la descarta: obliga a <b>recompilar</b> las clases que heredan de A, y puede que ni siquiera tengamos el código de A. La solución final es <b>separar la clase que crea</b> de la jerarquía de objetos a crear: A pasa a ser una interfaz (A1 y A2 la implementan) y la fábrica concentra el <code>if</code>. La EHU resume sus ventajas: creación centralizada, facilita la escalabilidad y el usuario se abstrae de la clase concreta. Lo que la EHU muestra coincide con lo que Pavón llama «método factoría <b>parametrizado</b>» (<code>create(ProductId)</code>).</p>
+<p><b>La versión de Pavón (la del GoF):</b> la motivación es un <b>armazón</b>, que maneja clases abstractas pero no conoce las clases concretas de cada aplicación.</p>
+${tabla(['Participante', 'Qué hace'], [
+  ['Product', 'Interfaz de los objetos que se crean (Documento)'],
+  ['ConcreteProduct', 'Clase concreta que la implementa (DocumentoTextual)'],
+  ['Creator', 'Declara el método factoría; puede tener una implementación por defecto (Aplicacion)'],
+  ['ConcreteCreator', 'Redefine el método factoría para crear el producto concreto (MiProcesadorTextos)']
+])}
+<p><b>Consecuencias de Factory Method</b> (Pavón): el código no queda atado a clases concretas; es más flexible que crear directamente (el método puede dar un comportamiento por defecto, como mostrar un diálogo para abrir un archivo existente); conecta jerarquías de clases paralelas. En contra: hace falta una subclase nueva por cada tipo de producto.</p>
+<p><b>Cuándo usar Abstract Factory</b> (Pavón): el sistema tiene que ser independiente de cómo se crean sus productos; tiene que poder configurarse con una de varias familias; hay que obligar a usar juntos los objetos de una familia; o se quiere ofrecer una biblioteca mostrando solo interfaces. Las fábricas concretas suelen ser <b>singletons</b> y pueden crear sus productos con un método factoría por producto o clonando <b>prototipos</b>. En Swing, <code>ComponentUI</code> es el producto abstracto. Ejemplo propio: un sistema de facturación con dos proveedores de factura electrónica; cada proveedor es una familia (su conexión, su formato de comprobante y su validador van juntos).</p>
+<p><b>Cómo colaboran en Builder:</b> el cliente crea el builder concreto y se lo pasa al director; el director llama a las operaciones de construcción parte por parte; al final, el cliente le pide el resultado al builder.</p>`)}
+`,
+        mem: ['Factory Method = un método fábrica decide qué clase crear; el cliente no hace new.', 'Dos formas: clase fábrica con create(tipo) (EHU, parametrizada) · subclases que redefinen el método (GoF, Pavón).', 'Abstract Factory = familias que van juntas. Pro: cambiar la familia entera. Contra: cuesta sumar productos.', 'Builder = director + builder: mismo proceso, distintas representaciones.', 'Por herencia: Factory Method · Por composición: Abstract Factory, Builder, Prototype.'],
         src: 'EHU, diap. 29-34; Pavón (UCM), diap. 24-45 y 52; video MitoCode (temario)',
         chk: [
-          { id: 'pat5-c1', t: 's', q: 'Según Pavón (versión del GoF), en Factory Method, ¿quién decide qué clase concreta se crea?',
+          { id: 'pat5-c1', t: 's', q: 'En la versión clásica de Factory Method (la del GoF), ¿quién decide qué clase concreta se crea?',
             o: ['Las subclases, que redefinen el método factoría', 'El cliente, que escribe el new en su propio código', 'Un director, que llama a cada parte paso a paso'],
             w: 'El propósito es que una clase difiera la instanciación a sus subclases: son ellas las que deciden qué clase instanciar.',
             n: [null, 'Justamente el patrón saca el new del código del cliente.', 'El director es un participante de Builder.'],
             src: 'Pavón (UCM), diap. 24-27' },
-          { id: 'pat5-c2', t: 's', q: '¿Cuál es la principal desventaja de Abstract Factory, según Pavón?',
+          { id: 'pat5-c2', t: 's', q: '¿Cuál es la principal desventaja de Abstract Factory?',
             o: ['Cuesta agregar un tipo de producto nuevo', 'No deja cambiar la familia entera de golpe', 'Mezcla productos de familias distintas', 'Obliga al cliente a conocer las clases concretas'],
             w: 'Si se agrega un tipo de producto hay que extender la interfaz de la fábrica abstracta y todas sus implementaciones.',
             n: [null, 'Es al revés: cambiar la familia entera es su ventaja.', 'Es al revés: da consistencia, porque obliga a usar juntos los productos de una familia.', 'Es al revés: oculta las clases concretas; el cliente usa interfaces.'],
@@ -422,14 +524,16 @@ ${tabla(['Patrón', 'Qué resuelve', 'Cómo parametriza (Pavón, diap. 52)'], [
       /* ───────────── Lección 6 ───────────── */
       { id: 'pat6',
         t: 'Estructurales I: Adapter, Facade y Proxy',
-        min: 9,
-        pp: 'Adapter convierte una interfaz en la que el cliente espera. Facade da una sola puerta de entrada a un subsistema complicado. Proxy es un sustituto con la misma interfaz que controla el acceso al objeto real.',
-        obj: ['Explicar qué tienen en común los patrones estructurales.', 'Aplicar Adapter para reutilizar una clase con una interfaz incompatible, y distinguir la variante de clase de la de objeto.', 'Explicar cómo Facade disminuye el acoplamiento entre un subsistema y sus clientes.', 'Reconocer los cuatro tipos de Proxy y diferenciar Proxy de Adapter.'],
-        html: `<p>En los estructurales, dice Pavón, lo central son las <b>relaciones de uso</b> entre objetos, que quedan determinadas por las <b>interfaces</b> que ofrecen. Se busca que un <b>cambio en los requisitos no obligue a cambiar esas relaciones</b>. Los de <b>clase</b> combinan por herencia (el Adapter de clase); los de <b>objeto</b> combinan objetos en ejecución (todos los demás).</p>
-<h3>ADAPTER (adaptador, wrapper)</h3>
-<p><b>Intención:</b> <b>convertir la interfaz</b> de una clase en otra que esperan los clientes, para que clases con interfaces incompatibles trabajen juntas.</p>
-<p><b>Cuándo:</b> querés usar una clase <b>que ya existe</b> (por ejemplo, de una biblioteca) y su interfaz no es la que necesitás; querés envolver código no orientado a objetos con forma de clase; querés una clase reutilizable que coopere con clases imprevistas; o necesitás agregar algo que la clase reutilizada no tiene.</p>
-<p><b>Problema</b> (EHU): <code>A.ejec(C c)</code> espera un objeto con la interfaz C (<code>m1()</code>, <code>m2()</code>), pero lo que tenemos es un objeto B, con <code>b1()</code> y <code>b2()</code>, que no la implementa. <b>Solución:</b> una clase adaptadora que implementa C, guarda un B y traduce cada llamada:</p>
+        min: 8,
+        pp: 'Los <b>patrones estructurales</b> son los que resuelven cómo se conectan clases y objetos. <b>Adapter</b> convierte una interfaz en la que el cliente espera, <b>Facade</b> da una sola puerta de entrada a un subsistema y <b>Proxy</b> es un sustituto con la misma interfaz que controla el acceso al objeto real.',
+        obj: ['Explicar qué buscan los patrones estructurales.', 'Aplicar Adapter, Facade y Proxy a casos concretos.', 'Distinguir los tres por la interfaz que le muestran al cliente.'],
+        html: `
+${def('<p>Los <b>patrones estructurales son</b> los que resuelven <b>cómo se conectan</b> clases y objetos a través de sus <b>interfaces</b> (los métodos que ofrecen). Buscan que un cambio en los requisitos no obligue a cambiar esas conexiones.</p>')}
+<p>Los de <b>clase</b> combinan por herencia (solo el Adapter de clase); los de <b>objeto</b> combinan objetos en ejecución (todos los demás).</p>
+<h3>Adapter (adaptador, wrapper)</h3>
+${def('<p><b>Adapter es</b> un patrón estructural que <b>convierte la interfaz</b> de una clase en otra que el cliente espera, para que dos clases incompatibles trabajen juntas.</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> querés usar una clase <b>que ya existe</b> (de una biblioteca, de un proveedor), pero sus métodos no son los que tu sistema espera. Y no podés (o no querés) modificarla.</p>
+<p><b>Cómo lo resuelve:</b> una clase adaptadora implementa la interfaz que el cliente espera, guarda el objeto existente y <b>traduce</b> cada llamada. Por ejemplo, <code>A.ejec(C c)</code> espera un objeto con la interfaz C (<code>m1()</code>, <code>m2()</code>), pero lo que hay es un B, con <code>b1()</code> y <code>b2()</code>:</p>
 <pre><code>class AdapterB implements C {
     private B b;
     AdapterB(B b) { this.b = b; }
@@ -437,12 +541,14 @@ ${tabla(['Patrón', 'Qué resuelve', 'Cómo parametriza (Pavón, diap. 52)'], [
     public void m2() { b.b2(); }   // traduce m2 a b2
 }
 a.ejec(new AdapterB(objetoB));</code></pre>
-${ej('Un sistema de turnos espera un <code>Notificador</code> con <code>enviar(destino, texto)</code>. La empresa compra una librería de mensajería cuya clase tiene <code>sendMessage(phone, body, priority)</code>. Un <code>AdaptadorMensajeria</code> implementa <code>Notificador</code> y, en su <code>enviar()</code>, llama a <code>sendMessage()</code> con prioridad normal: ni el sistema ni la librería cambian (ejemplo propio). La EHU da un caso real: la biblioteca JGL trae <code>IntArray</code>, que adapta un <code>int[]</code> de Java para poder ordenarlo con <code>Sorting.sort()</code>.')}
-<p><b>Dos variantes</b> (Pavón): el adaptador <b>de clase</b> hereda de la clase adaptada e implementa la interfaz esperada; el adaptador <b>de objeto</b> contiene un objeto adaptado y le delega, como el código de arriba. El de objeto sirve para la clase adaptada <b>y todas sus subclases</b> con un solo adaptador; el de clase no, pero puede redefinir métodos de la adaptada. La adaptación va desde <b>renombrar</b> métodos hasta <b>agregar operaciones</b> nuevas.</p>
+${ej('El adaptador de enchufe que llevás de viaje: tu cargador tiene patas planas y la pared, agujeros redondos. El adaptador no cambia ni el cargador ni la pared: hace que encajen. En software: un sistema de turnos espera un <code>Notificador</code> con <code>enviar(destino, texto)</code> y se compra una librería con <code>sendMessage(phone, body, priority)</code>. Un <code>AdaptadorMensajeria</code> implementa <code>Notificador</code> y traduce la llamada.', 'Ejemplo cotidiano')}
+<p>Hay dos variantes. El adaptador <b>de objeto</b> guarda el objeto adaptado y le delega, como el código de arriba; sirve para la clase adaptada <b>y todas sus subclases</b>. El adaptador <b>de clase</b> hereda de la clase adaptada: no sirve para sus subclases, pero puede redefinir sus métodos.</p>
 ${pensa('¿Por qué Adapter es una forma de reúso?', 'Porque permite aprovechar una clase que ya existe y funciona, aunque su interfaz no encaje, sin modificarla ni reescribirla: solo se agrega una clase chica que traduce.')}
-<h3>FACADE (fachada)</h3>
-<p><b>Intención:</b> <b>simplificar el acceso</b> a un conjunto de clases (un subsistema) con <b>una única clase</b> que usan todos los clientes.</p>
-<p><b>Problema</b> (EHU): cada cliente tiene que saber qué clase le da cada servicio: <code>b1()</code> es de B, <code>c1()</code> de C, <code>d1()</code> de D. Y hay muchos clientes, así que aparecen dependencias cruzadas por todos lados. <b>Solución:</b></p>
+${ojo('<b>Proxy y Decorator</b>, que también envuelven a otro objeto. Adapter es el único de los tres que <b>cambia la interfaz</b>.', 'Se confunde con…')}
+<h3>Facade (fachada)</h3>
+${def('<p><b>Facade es</b> un patrón estructural que da <b>una sola clase de entrada</b>, más simple, a un conjunto de clases (un subsistema).</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> cada cliente tiene que saber qué clase le da cada servicio: <code>b1()</code> es de B, <code>c1()</code> de C, <code>d1()</code> de D. Con muchos clientes aparecen dependencias cruzadas por todos lados, y cualquier cambio interno los afecta.</p>
+<p><b>Cómo lo resuelve:</b> una clase <code>Facade</code> conoce las clases del subsistema y ofrece sus servicios. Los clientes hablan solo con ella.</p>
 <pre><code>public class Facade {
     B objB = new B();  C objC = new C();  D objD = new D();
     void b1() { objB.b1(); }
@@ -450,12 +556,15 @@ ${pensa('¿Por qué Adapter es una forma de reúso?', 'Porque permite aprovechar
     void d1() { objD.d1(); }
 }</code></pre>
 ${figsvg(svgFachada, 'Sin fachada, cada cliente depende de varias clases del subsistema; con fachada, de una sola. Esquema propio sobre el ejemplo de la EHU.')}
-<p>El ejemplo de las dos fuentes es un <b>compilador</b>: la clase <code>Compilador</code> ofrece <code>Compilar()</code> y por detrás usa el analizador léxico, el sintáctico, la tabla de símbolos y el generador de código.</p>
-<p><b>Consecuencias</b> (Pavón): oculta los componentes del subsistema; <b>disminuye el acoplamiento</b> entre el subsistema y sus clientes («un menor acoplamiento facilita el cambio de los componentes del subsistema sin afectar a sus clientes»); permite <b>estructurar en capas</b>, con una fachada como punto de entrada de cada nivel; mejora la independencia de los subsistemas y la <b>portabilidad</b>. Ojo: <b>no impide</b> que quien lo necesite use las clases internas. Como suele hacer falta una sola, la fachada normalmente es un <b>Singleton</b>.</p>
+${ej('La mesa de entradas de una facultad: no vas oficina por oficina (alumnos, tesorería, bedelía); dejás el trámite en un solo lugar y ellos se arreglan por dentro. El ejemplo de las fuentes es un <b>compilador</b>: la clase <code>Compilador</code> ofrece <code>Compilar()</code> y por detrás usa el analizador léxico, el sintáctico, la tabla de símbolos y el generador de código.', 'Ejemplo cotidiano')}
+<p><b>Ventajas:</b> oculta las clases internas y <b>disminuye el acoplamiento</b> (la dependencia) entre el subsistema y sus clientes: se pueden cambiar las clases de adentro sin afectar a los clientes. Permite ordenar el sistema en <b>capas</b>, con una fachada como entrada de cada capa, y mejora la <b>portabilidad</b>. Como suele hacer falta una sola, la fachada normalmente es un <b>Singleton</b>.</p>
+${ojo('La fachada <b>no impide</b> que quien lo necesite use directamente las clases del subsistema: simplifica el acceso, no lo prohíbe.')}
 ${pensa('Un cliente usa la fachada de un subsistema de facturación. Si se reemplaza la clase que calcula impuestos por otra, ¿qué hay que cambiar en el cliente?', 'Nada: el cliente solo conoce la fachada. El cambio se absorbe dentro de la fachada, y esa es justamente la ventaja de disminuir el acoplamiento.')}
-<h3>PROXY (sustituto, surrogate)</h3>
-<p><b>Propósito:</b> dar un <b>sustituto</b> de otro objeto para <b>controlar el acceso</b> a él. El proxy ofrece <b>la misma interfaz</b> que el objeto real y le pasa las peticiones cuando corresponde.</p>
-<p><b>Motivación</b> (Pavón): a veces conviene <b>postergar el costo de crear</b> un objeto hasta que haga falta. Un documento tiene imágenes pesadas: al abrirlo, el editor no carga cada imagen, sino un proxy que solo guarda el nombre del archivo y el tamaño. Cuando hay que dibujarla, el proxy la carga (si todavía no lo hizo) y le pasa el pedido. Adaptado a Java:</p>
+${ojo('<b>Adapter.</b> Adapter hace encajar <b>una</b> clase con otra interfaz que ya se espera; Facade crea una interfaz nueva y más simple para <b>muchas</b> clases.', 'Se confunde con…')}
+<h3>Proxy (sustituto, surrogate)</h3>
+${def('<p><b>Proxy es</b> un patrón estructural que pone un <b>sustituto</b> en lugar de un objeto para <b>controlar el acceso</b> a él. El proxy tiene <b>la misma interfaz</b> que el objeto real y le pasa los pedidos cuando corresponde.</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> a veces no conviene darle al cliente el objeto real de entrada: porque es caro de crear, porque está en otra máquina o porque no todos tienen permiso para usarlo.</p>
+<p><b>Cómo lo resuelve:</b> el cliente le habla al proxy como si fuera el objeto real. Por ejemplo, un documento con imágenes pesadas: al abrirlo, el editor no carga cada imagen, sino un proxy que solo guarda el nombre del archivo y el tamaño. Cuando hay que dibujarla, el proxy la carga (si todavía no lo hizo) y le pasa el pedido.</p>
 <pre><code>class ImageProxy implements Grafico {         // misma interfaz que Image
     private Image imagen;                      // al principio, null
     private String archivo;
@@ -469,38 +578,44 @@ ${pensa('Un cliente usa la fachada de un subsistema de facturación. Si se reemp
     }
 }</code></pre>
 ${figsvg(svgProxy, 'El editor le habla al proxy como si fuera la imagen real: los dos implementan la misma interfaz. Esquema propio sobre el ejemplo de Pavón.')}
-${pensa('En el ejemplo de la imagen, ¿por qué <code>getTamanio()</code> no carga la imagen?', 'Porque el proxy ya guarda el tamaño, y con eso alcanza, por ejemplo, para armar el diseño de la página. Cargar el archivo solo para saber cuánto mide arruinaría la ventaja del proxy virtual: postergar el costo hasta que de verdad haya que dibujar.')}
+${ej('Las miniaturas de la galería del celular: ves todas las fotos chiquitas, pero la foto en alta resolución se carga recién cuando tocás una. O un recepcionista: atiende en nombre del médico y decide quién pasa.', 'Ejemplo cotidiano')}
+${pensa('En el ejemplo de la imagen, ¿por qué <code>getTamanio()</code> no carga la imagen?', 'Porque el proxy ya guarda el tamaño, y con eso alcanza, por ejemplo, para armar el diseño de la página. Cargar el archivo solo para saber cuánto mide arruinaría la ventaja del proxy: postergar el costo hasta que de verdad haya que dibujar.')}
 ${tabla(['Tipo de proxy', 'Para qué', 'Ejemplo'], [
-  ['<b>Remoto</b>', 'Representa un objeto que está en otro espacio de memoria o proceso', 'Stubs de RPC y CORBA'],
+  ['<b>Remoto</b>', 'Representa un objeto que está en otro espacio de memoria o proceso (otra máquina)', 'Stubs de RPC y CORBA'],
   ['<b>Virtual</b>', 'Posterga crear objetos caros hasta que se necesitan', 'Imágenes en un documento'],
-  ['<b>De protección</b>', 'Controla el acceso al objeto original según derechos distintos', 'Solo ciertos usuarios pueden modificar'],
+  ['<b>De protección</b>', 'Controla el acceso al objeto original según los permisos de cada uno', 'Solo ciertos usuarios pueden modificar'],
   ['<b>Referencia inteligente</b>', 'Hace algo extra al acceder', 'Contar referencias para liberar el objeto, cargar un objeto persistente la primera vez, sincronizar con un cerrojo']
 ])}
-<p><b>Participantes:</b> <b>Sujeto</b> (la interfaz común), <b>SujetoReal</b> (el objeto de verdad) y <b>Proxy</b> (guarda una referencia al real, controla el acceso y puede encargarse de crearlo y destruirlo). <b>Consecuencias:</b> introduce un <b>nivel de indirección</b>, con usos distintos según el tipo (ocultar dónde está el objeto, crearlo bajo demanda, hacer tareas internas), y permite implementar <b>copy-on-write</b>: copiar un objeto costoso solo si se modifica.</p>
-${clave('Adapter, Facade y Proxy', tabla(['', 'Interfaz que ve el cliente', 'Para qué'], [
-  ['Adapter', '<b>Otra</b>: la que el cliente espera', 'Hacer encajar una clase incompatible'],
-  ['Facade', '<b>Una nueva y más simple</b>', 'Simplificar el acceso a un subsistema entero'],
-  ['Proxy', '<b>La misma</b> del objeto real (o un subconjunto)', 'Controlar el acceso al objeto']
-]))}
-${ojo('Proxy y Decorator se programan parecido (los dos envuelven a un objeto con su misma interfaz), pero el propósito cambia: el proxy <b>solo controla el acceso</b>; el decorador <b>agrega responsabilidades</b>. Pavón también dice que Proxy es un caso particular de Bridge: tiene una sola implementación.')}`,
-        mem: ['Adapter: convierte una interfaz en la que espera el cliente; de clase (herencia) o de objeto (composición).', 'Facade: una clase de entrada a un subsistema; disminuye el acoplamiento; suele ser Singleton.', 'Proxy: sustituto con la misma interfaz que controla el acceso.', 'Tipos de proxy: remoto, virtual, de protección, referencia inteligente.', 'Adapter cambia la interfaz; Proxy la mantiene; Facade la simplifica.'],
+${ojo('<b>Decorator.</b> Se programan igual (los dos envuelven un objeto con su misma interfaz), pero el proxy <b>controla el acceso</b> y el decorador <b>agrega responsabilidades</b>.', 'Se confunde con…')}
+<h3>Resumen</h3>
+${tabla(['Patrón', 'Para qué sirve', 'Interfaz que ve el cliente'], [
+  ['Adapter', 'Hacer encajar una clase existente que tiene otra interfaz', '<b>Otra</b>: la que el cliente espera'],
+  ['Facade', 'Simplificar el acceso a un subsistema entero', '<b>Una nueva y más simple</b>'],
+  ['Proxy', 'Controlar el acceso a un objeto (postergarlo, protegerlo, ubicarlo)', '<b>La misma</b> del objeto real (o un subconjunto)']
+])}
+${extra(`<p><b>Qué buscan los estructurales</b> (Pavón): lo central son las relaciones de uso entre objetos, que quedan determinadas por las interfaces que ofrecen. Se busca que un cambio en los requisitos no obligue a cambiar esas relaciones.</p>
+<p><b>Cuándo usar Adapter:</b> querés usar una clase que ya existe y su interfaz no es la que necesitás; querés envolver código no orientado a objetos con forma de clase; querés una clase reutilizable que coopere con clases imprevistas; o necesitás agregar algo que la clase reutilizada no tiene. La adaptación va desde <b>renombrar</b> métodos hasta <b>agregar operaciones</b> nuevas. La EHU da un caso real: la biblioteca JGL trae <code>IntArray</code>, que adapta un <code>int[]</code> de Java para poder ordenarlo con <code>Sorting.sort()</code>.</p>
+<p><b>Consecuencias de Facade</b> (Pavón): «un menor acoplamiento facilita el cambio de los componentes del subsistema sin afectar a sus clientes»; reduce las dependencias de compilación; mejora la independencia de los subsistemas y la portabilidad. Como no impide usar las clases internas, se puede elegir entre facilidad de uso y generalidad.</p>
+<p><b>Participantes de Proxy:</b> <b>Sujeto</b> (la interfaz común), <b>SujetoReal</b> (el objeto de verdad) y <b>Proxy</b> (guarda una referencia al real, controla el acceso y puede encargarse de crearlo y destruirlo). <b>Consecuencias:</b> introduce un <b>nivel de indirección</b>, con usos distintos según el tipo (ocultar dónde está el objeto, crearlo bajo demanda, hacer tareas internas), y permite implementar <b>copy-on-write</b>: copiar un objeto costoso solo si se modifica. Pavón también dice que Proxy es un caso particular de Bridge: tiene una sola implementación.</p>`)}
+`,
+        mem: ['Estructurales = cómo se conectan clases y objetos por sus interfaces.', 'Adapter = otra interfaz (hace encajar lo que ya existe). De objeto (delega) o de clase (hereda).', 'Facade = una puerta de entrada a un subsistema → baja el acoplamiento; suele ser Singleton.', 'Proxy = misma interfaz + controla el acceso. Tipos: remoto · virtual · de protección · referencia inteligente.', 'Adapter cambia la interfaz · Proxy la mantiene · Facade la simplifica.'],
         src: 'EHU, diap. 36-43 y 52-56; Pavón (UCM), diap. 54-61, 68-74 y 87-92',
         chk: [
           { id: 'pat6-c1', t: 's', q: '¿Qué hace un Adapter?',
             o: ['Convierte la interfaz de una clase en la que el cliente espera', 'Controla el acceso a un objeto manteniendo su misma interfaz', 'Ofrece una única clase de entrada a todo un subsistema'],
-            w: 'Las dos fuentes lo definen así: convertir la interfaz de una clase en otra interfaz que esperan los clientes, para que clases incompatibles trabajen juntas.',
+            w: 'Adapter convierte la interfaz de una clase en otra interfaz que esperan los clientes, para que clases incompatibles trabajen juntas.',
             n: [null, 'Eso es Proxy.', 'Eso es Facade.'],
             src: 'EHU, diap. 36; Pavón (UCM), diap. 56' },
-          { id: 'pat6-c2', t: 'm', q: 'Marcá todos los tipos de proxy que describe Pavón.',
+          { id: 'pat6-c2', t: 'm', q: 'Marcá todos los tipos de proxy.',
             o: ['Remoto', 'Virtual', 'De protección', 'Referencia inteligente', 'De familia', 'Paso a paso'],
             c: [0, 1, 2, 3],
-            w: 'Pavón da cuatro: remoto (objeto en otro proceso), virtual (posterga crear algo caro), de protección (derechos de acceso) y referencias inteligentes (acciones extra al acceder).',
+            w: 'Son cuatro: remoto (objeto en otro proceso), virtual (posterga crear algo caro), de protección (derechos de acceso) y referencia inteligente (acciones extra al acceder).',
             n: [null, null, null, null, 'Las familias de objetos son de Abstract Factory.', 'Construir paso a paso es lo propio de Builder.'],
             src: 'Pavón (UCM), diap. 70' },
           { id: 'pat6-c3', t: 'vf', q: 'Una fachada impide que los clientes usen directamente las clases del subsistema.',
             o: ['Falso: simplifica el acceso, pero quien lo necesite puede usar las clases internas', 'Verdadero: las clases del subsistema quedan privadas y solo la fachada las ve', 'Verdadero: si no lo impidiera, no disminuiría el acoplamiento'],
-            w: 'Pavón lo marca como consecuencia: la fachada no evita que las aplicaciones usen las clases del subsistema si lo necesitan; se puede elegir entre facilidad de uso y generalidad.',
-            n: [null, 'Pavón dice explícitamente que no lo impide.', 'Disminuye el acoplamiento de los clientes que la usan; no hace falta prohibir el acceso directo.'],
+            w: 'La fachada no evita que las aplicaciones usen las clases del subsistema si lo necesitan; se puede elegir entre facilidad de uso y generalidad.',
+            n: [null, 'Las fuentes dicen explícitamente que no lo impide.', 'Disminuye el acoplamiento de los clientes que la usan; no hace falta prohibir el acceso directo.'],
             src: 'Pavón (UCM), diap. 89 y 91' }
         ] },
 
@@ -508,18 +623,13 @@ ${ojo('Proxy y Decorator se programan parecido (los dos envuelven a un objeto co
       { id: 'pat7',
         t: 'Estructurales II: Composite, Decorator y Bridge',
         min: 8,
-        pp: 'Composite arma árboles todo-parte donde una pieza simple y un grupo se usan igual. Decorator agrega responsabilidades a un objeto en ejecución, envolviéndolo. Bridge separa una abstracción de su implementación para que cambien por separado.',
-        obj: ['Explicar Composite con un árbol todo-parte y por qué el cliente queda más simple.', 'Aplicar Decorator como alternativa a la herencia cuando las combinaciones se multiplican.', 'Distinguir Bridge de Adapter, y Composite de Decorator, por su propósito.'],
-        html: `<h3>COMPOSITE</h3>
-<p><b>Intención:</b> componer objetos en <b>jerarquías todo-parte</b> (con forma de árbol) y que los clientes traten <b>igual</b> a los objetos simples y a los compuestos.</p>
-<p><b>Problema</b> (la EHU lo titula «la escalabilidad»): un documento tiene páginas; las páginas, columnas; las columnas, líneas de texto; las líneas, caracteres. Además las páginas y columnas pueden tener marcos, los marcos columnas, y casi todo puede tener imágenes. Modelar cada relación por separado se vuelve inmanejable.</p>
-<p><b>Solución:</b> una clase común, <code>ElementoDeDocumento</code>. Las <b>hojas</b> (Carácter, Imagen) no tienen hijos; el <b>compuesto</b> (Documento, Página, Columna, Marco, Línea) guarda una lista de elementos, que pueden ser hojas u otros compuestos.</p>
-${tabla(['Participante', 'Qué hace'], [
-  ['Componente', 'Interfaz común de simples y compuestos (por ejemplo, <code>dibujar()</code>)'],
-  ['Hoja (simple)', 'Objeto sin hijos: hace la operación él mismo'],
-  ['Compuesto', 'Guarda sus hijos (agregar, quitar, recorrer) y, para cada hijo, llama a la misma operación'],
-  ['Cliente', 'Usa todo a través de la interfaz Componente']
-])}
+        pp: '<b>Composite</b> es un patrón estructural que arma árboles todo-parte donde una pieza simple y un grupo se usan igual. <b>Decorator</b> le agrega responsabilidades a un objeto en ejecución, envolviéndolo, y <b>Bridge</b> separa una abstracción de su implementación para que cambien por separado.',
+        obj: ['Explicar Composite con un árbol todo-parte.', 'Aplicar Decorator cuando las combinaciones de subclases se multiplican.', 'Distinguir Bridge de Adapter y Composite de Decorator por su propósito.'],
+        html: `
+<h3>Composite</h3>
+${def('<p><b>Composite es</b> un patrón estructural que arma objetos en <b>árboles todo-parte</b> y permite que el cliente trate <b>igual</b> a un objeto simple y a un grupo de objetos.</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> un documento tiene páginas; las páginas, columnas; las columnas, líneas; las líneas, caracteres. Además casi todo puede tener marcos o imágenes. Modelar cada relación por separado se vuelve inmanejable, y cada pieza nueva obliga a tocar todo.</p>
+<p><b>Cómo lo resuelve:</b> todas las piezas comparten una interfaz común (el <b>componente</b>). Las <b>hojas</b> (un carácter, una imagen) no tienen hijos y hacen la operación ellas mismas. Los <b>compuestos</b> (una página, una columna) guardan una lista de hijos y, para cada uno, llaman a la misma operación.</p>
 <pre><code>class Grupo implements Grafico {             // el compuesto
     private List&lt;Grafico&gt; hijos = new ArrayList&lt;&gt;();
     void agregar(Grafico g) { hijos.add(g); }
@@ -527,52 +637,67 @@ ${tabla(['Participante', 'Qué hace'], [
         for (Grafico g : hijos) g.dibujar();   // la misma operación, a cada hijo
     }
 }</code></pre>
-${ej('Las fuentes usan AWT y Swing de Java: todo <code>Container</code> es un <code>Component</code>, así que una ventana puede contener botones y también un panel que contiene casillas. Ejemplos cercanos: el <b>menú de un sistema</b>, donde un ítem puede ser una opción (hoja) o un submenú con más ítems (compuesto); o el <b>organigrama</b> de una empresa, donde el costo salarial de un área suma el de sus empleados y el de sus subáreas.')}
+${ej('Una caja de mudanza que adentro tiene objetos sueltos y otras cajas más chicas. Para saber cuánto pesa, no importa si adentro hay un libro o una caja: cada cosa «dice su peso» y la caja suma lo de adentro. En un sistema: el <b>menú</b>, donde un ítem puede ser una opción (hoja) o un submenú (compuesto); o el <b>organigrama</b>, donde el costo de un área suma el de sus empleados y el de sus subáreas. Las fuentes usan AWT y Swing de Java: todo <code>Container</code> es un <code>Component</code>.', 'Ejemplo cotidiano')}
 ${pensa('En el organigrama, ¿por qué el cliente que pide el costo de la Gerencia Comercial no necesita saber si adentro hay empleados sueltos o subáreas?', 'Porque todos responden a la misma operación: el empleado devuelve su sueldo y el área suma lo que le devuelven sus hijos, sean empleados o áreas. Eso es tratar igual a simples y compuestos.')}
-<p><b>Ventajas:</b> tratamiento uniforme y composición recursiva; <b>cliente más simple</b>; se pueden <b>agregar componentes nuevos sin afectar a los clientes</b>. <b>Inconvenientes:</b> es difícil <b>restringir qué tipos de hijos</b> acepta un compuesto (hay que comprobarlo en ejecución: el diseño puede quedar «demasiado general»), y las operaciones de manejo de hijos en los objetos simples plantean un dilema de <b>seguridad frente a flexibilidad</b>.</p>
-${ojo('La EHU muestra el «diseño francamente malo» que evita Composite: una clase <code>Frame</code> con <code>addButton()</code>, <code>addCheckBox()</code>, <code>addTextField()</code>… Para cada componente nuevo hay que cambiar <code>Frame</code> y agregarle un método: nada extensible. Con Composite alcanza con un único <code>add()</code> que recibe cualquier componente.')}
-<h3>DECORATOR (decorador, wrapper)</h3>
-<p><b>Propósito:</b> agregar <b>responsabilidades a un objeto dinámicamente</b> (en ejecución), como alternativa a crear subclases.</p>
-<p><b>Motivación</b> (Pavón): a <b>una</b> ventana, no a toda la clase, se le quiere agregar un borde o barras de desplazamiento. Se la <b>envuelve</b> con decoradores: uno de borde que envuelve a uno de desplazamiento, que envuelve a la vista de texto. Cada decorador tiene la <b>misma interfaz</b> que lo que envuelve, le pasa el pedido y agrega lo suyo antes o después.</p>
+<p><b>Ventajas:</b> el cliente queda <b>más simple</b> y se <b>agregan componentes nuevos sin afectarlo</b>. <b>Desventajas:</b> es difícil <b>restringir qué tipos de hijos</b> acepta un compuesto (hay que comprobarlo en ejecución). Además, los métodos para manejar hijos en las hojas plantean un dilema de <b>seguridad frente a flexibilidad</b>.</p>
+<p>Sin Composite se llega a un diseño «francamente malo»: un <code>Frame</code> con <code>addButton()</code>, <code>addCheckBox()</code>, <code>addTextField()</code>… Cada componente nuevo obliga a cambiar <code>Frame</code> y agregarle un método: nada extensible. Con Composite alcanza con un único <code>add()</code> que recibe cualquier componente.</p>
+${ojo('<b>Decorator.</b> Los dos meten objetos dentro de objetos (composición recursiva), pero Composite <b>trata a muchos como uno</b> y Decorator <b>le agrega responsabilidades a uno</b>. Son complementarios y se usan juntos.', 'Se confunde con…')}
+<h3>Decorator (decorador, wrapper)</h3>
+${def('<p><b>Decorator es</b> un patrón estructural que le <b>agrega responsabilidades a un objeto</b> mientras el programa corre, <b>envolviéndolo</b> con otro objeto de la misma interfaz. Es una alternativa a crear subclases.</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> querés agregarle algo (un borde, barras de desplazamiento) a <b>un</b> objeto y no a toda la clase. O las combinaciones posibles son tantas que con subclases aparece una <b>explosión de clases</b>.</p>
+<p><b>Cómo lo resuelve:</b> cada agregado es un decorador con la misma interfaz que lo que envuelve. Le pasa el pedido al objeto de adentro y agrega lo suyo antes o después. Los decoradores se encadenan:</p>
 <pre><code>class ConBorde implements ComponenteVisual {
     private ComponenteVisual interior;
     ConBorde(ComponenteVisual c) { interior = c; }
     public void dibujar() { interior.dibujar(); dibujarBorde(); }
 }
 ComponenteVisual v = new ConBorde(new ConScroll(new VistaTexto()));</code></pre>
-<p><b>Cuándo:</b> para agregar responsabilidades a objetos individuales de forma transparente; para responsabilidades que se pueden <b>quitar</b>; cuando la herencia provocaría una <b>explosión de clases</b> o no se tiene la definición de la clase.</p>
-<p><b>Consecuencias:</b> es <b>más flexible que la herencia</b> (se agrega y se quita en ejecución, evita la explosión de clases y hasta permite agregar algo dos veces, como un doble borde); se arman objetos potentes combinando piezas simples, y «solo se incorpora lo que se usa». En contra: el sistema se llena de <b>objetos chicos</b>, difíciles de entender y de depurar.</p>
-${pensa('Una cafetería vende café al que se le puede agregar leche, crema, chocolate y caramelo, en cualquier combinación. ¿Qué pasa si se resuelve con subclases y qué cambia con Decorator?', 'Con subclases harían falta CafeConLeche, CafeConLecheYCrema, CafeConCremaYChocolate… una por combinación: explosión de clases. Con Decorator hay un decorador por agregado, y cada pedido se arma envolviendo el café con los que pidió (incluso dos veces el mismo); cada uno suma su precio.')}
-<h3>BRIDGE (handle/body)</h3>
-<p><b>Propósito:</b> <b>desacoplar una abstracción de su implementación</b> para que las dos puedan <b>evolucionar por separado</b>.</p>
-<p><b>Motivación:</b> con herencia, la implementación se fija al compilar. Si hay varias abstracciones (ventana, ventana de ícono, ventana transitoria) y varias plataformas, combinar todo por herencia multiplica las clases. Bridge separa dos jerarquías: la ventana guarda una referencia a un objeto de <b>implementación</b> (uno por plataforma) y le delega el trabajo de bajo nivel; por ejemplo, dibujar un rectángulo se resuelve con cuatro llamadas a «dibujar línea» de la implementación.</p>
-<p><b>Cuándo:</b> para poder cambiar la implementación en ejecución; cuando abstracciones e implementaciones se van a extender por separado (y para <b>reducir la proliferación de clases</b>); para que cambiar la implementación no obligue a recompilar a los clientes; para compartir una implementación entre varios objetos. Pavón agrega que una <b>Abstract Factory</b> puede crear y configurar la implementación adecuada.</p>
-${ej('Un sistema de avisos tiene tipos de aviso (recordatorio de turno, alerta de deuda, promoción) y canales de envío (correo, SMS, WhatsApp). Con herencia harían falta 3 × 3 = 9 clases; con Bridge, cada aviso guarda un <code>Canal</code> y le delega el envío: 3 + 3 clases, y un canal nuevo no toca los avisos. Ejemplo propio.')}
+${ej('Un café en una cafetería: le agregás leche, crema o caramelo, en cualquier combinación y hasta dos veces lo mismo. Cada agregado «envuelve» al café y suma su precio. Sin decoradores harían falta <code>CafeConLeche</code>, <code>CafeConLecheYCrema</code>, <code>CafeConCremaYCaramelo</code>… una clase por combinación.', 'Ejemplo cotidiano')}
+<p><b>Ventajas:</b> es <b>más flexible que la herencia</b>: las responsabilidades se agregan y se <b>quitan</b> en ejecución, se evita la explosión de clases y hasta se puede agregar algo dos veces (un doble borde). «Solo se incorpora lo que se usa». <b>Desventaja:</b> el sistema se llena de <b>objetos chicos</b>, difíciles de entender y de depurar.</p>
+${pensa('Con cuatro agregados posibles para el café, ¿cuántas clases hacen falta con subclases y cuántas con Decorator?', 'Con subclases, una por cada combinación posible: hasta 15 (y más si se permite repetir). Con Decorator, cuatro decoradores más el café, y cada pedido se arma envolviendo en ejecución. Eso es «evitar la explosión de clases».')}
+${ojo('<b>Proxy</b> (misma estructura, pero el proxy solo controla el acceso) y <b>Adapter</b> (que cambia la interfaz; el decorador la mantiene).', 'Se confunde con…')}
+<h3>Bridge (puente, handle/body)</h3>
+${def('<p><b>Bridge es</b> un patrón estructural que <b>separa una abstracción de su implementación</b> en dos jerarquías, para que cada una pueda crecer <b>por separado</b>.</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> hay varias abstracciones (ventana, ventana de ícono, ventana transitoria) y varias plataformas. Si se combinan con herencia, hace falta una clase por cada par, y la implementación queda fija al compilar.</p>
+<p><b>Cómo lo resuelve:</b> la abstracción guarda una referencia a un objeto de <b>implementación</b> (uno por plataforma) y le delega el trabajo de bajo nivel. Por ejemplo, la ventana dibuja un rectángulo con cuatro llamadas a «dibujar línea» de su implementación.</p>
+${ej('Un control remoto universal y los televisores: el control (abstracción) tiene botones —subir volumen, cambiar de canal— y cada marca de tele (implementación) los ejecuta a su manera. Podés sacar un control nuevo sin tocar las teles, y una tele nueva sin tocar los controles. En un sistema de avisos con 3 tipos (turno, deuda, promoción) y 3 canales (correo, SMS, WhatsApp), la herencia daría 3 × 3 = 9 clases; con Bridge, cada aviso guarda un <code>Canal</code> y le delega el envío: 3 + 3.', 'Ejemplo cotidiano')}
+<p>Conviene cuando abstracciones e implementaciones se van a extender por separado. Así se <b>reduce la proliferación de clases</b>, se puede cambiar la implementación en ejecución y se puede compartir entre varios objetos.</p>
+${pensa('En el sistema de avisos con Bridge, ¿qué hay que tocar para sumar un canal nuevo, como Telegram?', 'Solo agregar una clase de implementación para ese canal. Los tipos de aviso no cambian, porque le delegan el envío a cualquier Canal. Con herencia habría que crear una clase nueva por cada tipo de aviso.')}
+${ojo('<b>Adapter.</b> Los dos reenvían pedidos a otro objeto, pero Adapter arregla incompatibilidades de clases <b>que ya existen</b> y Bridge se planifica <b>al empezar el diseño</b>.', 'Se confunde con…')}
 <h3>Se parecen, pero el propósito es otro</h3>
-<p>Pavón cierra los estructurales con una advertencia: muchos se parecen en el esquema; <b>la diferencia está en el propósito</b>.</p>
 ${tabla(['Par', 'En qué se parecen', 'En qué se diferencian'], [
   ['Adapter / Bridge', 'Los dos reenvían pedidos a un objeto con otra interfaz', 'Adapter arregla incompatibilidades de clases <b>que ya existen</b>; Bridge se planifica <b>al empezar el diseño</b>'],
-  ['Composite / Decorator', 'Los dos usan composición recursiva', 'Composite trata a muchos como uno; Decorator agrega responsabilidades. Son complementarios y se usan juntos'],
+  ['Composite / Decorator', 'Los dos usan composición recursiva', 'Composite trata a muchos como uno; Decorator agrega responsabilidades. Son complementarios'],
   ['Proxy / Decorator', 'Misma estructura: envuelven un objeto con su misma interfaz', 'Proxy controla el acceso; Decorator agrega responsabilidades'],
   ['Decorator / Adapter', 'Los dos envuelven un objeto', 'Decorator cambia responsabilidades, no la interfaz; Adapter cambia la interfaz']
 ])}
-${fuera('Flyweight, el séptimo estructural del GoF, solo aparece nombrado en las fuentes. En el GoF sirve para compartir muchos objetos chicos iguales y ahorrar memoria (por ejemplo, un objeto por letra del alfabeto en lugar de uno por cada carácter de un documento).')}`,
-        mem: ['Composite: árbol todo-parte; hoja y compuesto con la misma interfaz; el compuesto reenvía a cada hijo.', 'Composite: cliente simple, agregar componentes fácil; contra: difícil restringir los hijos.', 'Decorator: agrega responsabilidades en ejecución envolviendo; evita la explosión de clases; contra: muchos objetos chicos.', 'Bridge: abstracción e implementación separadas, evolucionan por separado.', 'Adapter: para lo que ya existe. Bridge: desde el inicio del diseño.'],
+<h3>Resumen</h3>
+${tabla(['Patrón', 'Para qué sirve', 'Ejemplo cotidiano'], [
+  ['Composite', 'Tratar igual a una pieza simple y a un grupo, en un árbol todo-parte', 'Cajas dentro de cajas'],
+  ['Decorator', 'Agregarle responsabilidades a un objeto en ejecución, envolviéndolo', 'El café con agregados'],
+  ['Bridge', 'Separar abstracción e implementación para que crezcan por separado', 'El control remoto y las teles']
+])}
+${extra(`<p><b>Participantes de Composite:</b> <b>Componente</b> (la interfaz común de simples y compuestos, por ejemplo <code>dibujar()</code>), <b>Hoja</b> (objeto sin hijos, que hace la operación él mismo), <b>Compuesto</b> (guarda sus hijos, con operaciones para agregar, quitar y recorrer, y para cada hijo llama a la misma operación) y <b>Cliente</b> (usa todo a través de la interfaz Componente). En la EHU, la clase común es <code>ElementoDeDocumento</code>; las hojas, Carácter e Imagen; los compuestos, Documento, Página, Columna, Marco y Línea. La EHU titula este problema «la escalabilidad», y advierte que restringir los hijos puede dejar el diseño «demasiado general».</p>
+<p><b>Motivación de Decorator</b> (Pavón): a <b>una</b> ventana, no a toda la clase, se le quiere agregar un borde o barras de desplazamiento. Se la envuelve con decoradores: uno de borde que envuelve a uno de desplazamiento, que envuelve a la vista de texto. <b>Cuándo usarlo:</b> para agregar responsabilidades a objetos individuales de forma transparente; para responsabilidades que se pueden quitar; cuando la herencia provocaría una explosión de clases o no se tiene la definición de la clase. Se arman objetos potentes combinando piezas simples.</p>
+<p><b>Bridge, más detalle</b> (Pavón): también conviene para que cambiar la implementación no obligue a recompilar a los clientes. Una <b>Abstract Factory</b> puede crear y configurar la implementación adecuada. Pavón cierra los estructurales con una advertencia: muchos se parecen en el esquema; <b>la diferencia está en el propósito</b>.</p>
+${fuera('Flyweight, el séptimo estructural del GoF, solo aparece nombrado en las fuentes. En el GoF sirve para compartir muchos objetos chicos iguales y ahorrar memoria (por ejemplo, un objeto por letra del alfabeto en lugar de uno por cada carácter de un documento).')}`)}
+`,
+        mem: ['Composite = árbol todo-parte; hoja y compuesto con la misma interfaz; el compuesto reenvía a cada hijo.', 'Composite: cliente simple, agregar componentes fácil; contra: difícil restringir los hijos.', 'Decorator = agrega responsabilidades en ejecución envolviendo; evita la explosión de clases; contra: muchos objetos chicos.', 'Bridge = abstracción e implementación separadas, crecen por separado (3 + 3 en vez de 3 × 3).', 'Adapter: para lo que ya existe · Bridge: desde el inicio del diseño.'],
         src: 'EHU, diap. 44-51; Pavón (UCM), diap. 62-67, 75-86 y 93-94',
         chk: [
           { id: 'pat7-c1', t: 's', q: '¿Cuál es la intención de Composite?',
             o: ['Tratar igual a objetos simples y compuestos en un árbol todo-parte', 'Agregar responsabilidades a un objeto en tiempo de ejecución', 'Separar una abstracción de su implementación para que cambien aparte'],
-            w: 'La EHU lo define como componer objetos en jerarquías todo-parte y permitir a los clientes tratar objetos simples y compuestos de manera uniforme.',
+            w: 'Composite compone objetos en jerarquías todo-parte y permite a los clientes tratar objetos simples y compuestos de manera uniforme.',
             n: [null, 'Eso es Decorator.', 'Eso es Bridge.'],
             src: 'EHU, diap. 44; Pavón (UCM), diap. 75-77' },
           { id: 'pat7-c2', t: 'vf', q: 'Decorator es más flexible que la herencia porque las responsabilidades se agregan y se quitan en ejecución.',
             o: ['Verdadero: además evita la explosión de clases por combinación', 'Falso: Decorator usa herencia y fija todo al compilar', 'Falso: un decorador no puede quitarse una vez agregado'],
-            w: 'Pavón lo da como la primera consecuencia: más flexibilidad que la herencia estática, porque las responsabilidades se añaden y quitan dinámicamente, y se evita la explosión de clases.',
-            n: [null, 'El decorador envuelve objetos en ejecución; la herencia es justo lo que reemplaza.', 'Pavón dice que sirve para responsabilidades que pueden ser suprimidas.'],
+            w: 'Es su primera consecuencia: más flexibilidad que la herencia estática, porque las responsabilidades se añaden y quitan dinámicamente, y se evita la explosión de clases.',
+            n: [null, 'El decorador envuelve objetos en ejecución; la herencia es justo lo que reemplaza.', 'Sirve justamente para responsabilidades que se pueden quitar.'],
             src: 'Pavón (UCM), diap. 83 y 85' },
-          { id: 'pat7-c3', t: 's', q: 'Según Pavón, ¿qué distingue a Bridge de Adapter?',
+          { id: 'pat7-c3', t: 's', q: '¿Qué distingue a Bridge de Adapter?',
             o: ['Bridge se planifica al empezar; Adapter se aplica a clases que ya existen', 'Bridge cambia la interfaz del objeto; Adapter mantiene la misma interfaz', 'Bridge crea familias de objetos; Adapter arma objetos paso a paso'],
-            w: 'Los dos reenvían a un objeto de otra interfaz, pero el Adapter resuelve incompatibilidades de clases ya desarrolladas, y el Bridge el diseñador lo prevé al principio del ciclo de vida.',
+            w: 'Los dos reenvían a un objeto de otra interfaz, pero el Adapter resuelve incompatibilidades de clases ya desarrolladas, y el Bridge el diseñador lo prevé al principio del diseño.',
             n: [null, 'El que cambia la interfaz es Adapter; Bridge da a los clientes una interfaz estable.', 'Familias es Abstract Factory; paso a paso es Builder.'],
             src: 'Pavón (UCM), diap. 67 y 93' }
         ] },
@@ -581,19 +706,20 @@ ${fuera('Flyweight, el séptimo estructural del GoF, solo aparece nombrado en la
       { id: 'pat8',
         t: 'Comportamiento I: Observer, Iterator y Memento',
         min: 8,
-        pp: 'Los patrones de comportamiento reparten responsabilidades y organizan la comunicación entre objetos. Observer avisa a muchos objetos cuando uno cambia; Iterator recorre una colección sin mostrar cómo está hecha; Memento guarda el estado de un objeto para restaurarlo después.',
-        obj: ['Explicar de qué tratan los patrones de comportamiento y reconocer los del GoF por su definición.', 'Aplicar Observer a una situación con varias vistas de los mismos datos y explicar su relación con MVC.', 'Explicar qué ventaja le da Iterator al cliente que recorre una colección.', 'Describir Memento a partir de su definición y reconocer cuándo conviene.'],
-        html: `<p>Según Pavón, los patrones de comportamiento tratan de los <b>algoritmos</b>, de la <b>asignación de responsabilidades</b> entre objetos y de cómo se <b>comunican</b>. Reparten el comportamiento de tres maneras:</p>
-${tabla(['Cómo', 'Patrones'], [
+        pp: 'Los <b>patrones de comportamiento</b> son los que resuelven cómo se comunican los objetos y cómo se reparten las tareas. <b>Observer</b> avisa a muchos objetos cuando uno cambia, <b>Iterator</b> recorre una colección sin mostrar cómo está guardada y <b>Memento</b> guarda el estado de un objeto para restaurarlo después.',
+        obj: ['Explicar qué buscan los patrones de comportamiento.', 'Aplicar Observer a un caso con varias vistas de los mismos datos y relacionarlo con MVC.', 'Explicar qué ganan Iterator y Memento.'],
+        html: `
+${def('<p>Los <b>patrones de comportamiento son</b> los que resuelven <b>cómo se comunican</b> los objetos, cómo se <b>reparten las responsabilidades</b> y cómo se organizan los <b>algoritmos</b>.</p>')}
+${tabla(['Cómo reparten el comportamiento', 'Patrones'], [
   ['Por herencia', 'Template Method, Interpreter'],
-  ['Por composición', 'Mediator, Chain of Responsibility, Observer'],
+  ['Por composición', 'Observer, Mediator, Chain of Responsibility'],
   ['Encapsulando algo en un objeto', 'Strategy (un algoritmo), Command (una petición), State (el estado), Visitor (un comportamiento), Iterator (el recorrido)']
 ])}
-<h3>OBSERVER (observador)</h3>
-<p><b>Intención:</b> definir una dependencia <b>uno a muchos</b>: cuando el objeto observado (el <b>sujeto</b>) cambia de estado, los <b>observadores</b> son <b>notificados y se actualizan automáticamente</b>.</p>
-<p><b>Motivación:</b> en una interfaz gráfica, separar los objetos de <b>datos</b> de los de <b>presentación</b> (las vistas), para tener <b>varias vistas sincronizadas</b> de los mismos datos. El ejemplo de la EHU: un sujeto guarda a = 50 %, b = 30 %, c = 20 %, y tres observadores lo muestran como planilla, como gráfico de barras y como gráfico de torta. Si cambia un valor, las tres vistas se actualizan solas. La EHU también lo llama «editor-suscriptor».</p>
+<h3>Observer (observador)</h3>
+${def('<p><b>Observer es</b> un patrón de comportamiento que define una dependencia <b>uno a muchos</b>: cuando un objeto (el <b>sujeto</b>) cambia, todos los que lo observan (los <b>observadores</b>) reciben un aviso y <b>se actualizan solos</b>.</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> los mismos datos se muestran de varias formas y todas tienen que estar sincronizadas. Por ejemplo, a = 50 %, b = 30 % y c = 20 % se ven en una planilla, en un gráfico de barras y en uno de torta. Si cambia un valor, las tres vistas tienen que actualizarse, pero los datos no deberían depender de cómo se ve cada una.</p>
 ${figsvg(svgObserver, 'Un sujeto y tres observadores: cuando cambian los datos, el sujeto avisa y cada vista pide los valores nuevos. Esquema propio sobre el ejemplo de la EHU.')}
-<p><b>Cómo funciona:</b></p>
+<p><b>Cómo lo resuelve:</b></p>
 <ol><li>Cada observador se <b>registra</b> en el sujeto (<code>addObserver</code>).</li><li>Cambia un dato del sujeto (por ejemplo, con un <code>set</code>).</li><li>El sujeto se marca como modificado (<code>setChanged</code>) y <b>notifica</b> a todos (<code>notifyObservers</code>).</li><li>Se llama al <code>update()</code> de cada observador, que <b>le pide al sujeto los valores nuevos</b> (<code>get</code>) y se actualiza.</li></ol>
 <pre><code>public class Observado extends java.util.Observable {
     private double temperaturaF = 32.0;
@@ -611,51 +737,64 @@ public class Observador implements java.util.Observer {
         System.out.println("La temperatura cambió: " + modelo.getF());
     }
 }</code></pre>
-<p>La EHU muestra además por qué el diseño se adapta bien. Para <b>sumar un observador</b> nuevo (uno que escriba 1, 2 o 3 según el color elegido, en lugar de pintar) alcanza con <b>una clase nueva</b>. Y si se <b>cambia el sujeto</b> (casillas en lugar de una lista desplegable), solo se toca el sujeto, que sigue notificando igual. Los demás no se enteran.</p>
+${ej('Un canal de YouTube: te suscribís una vez y cada vez que sube un video te llega el aviso; el canal no sabe si lo mirás en el celular o en la tele. Por eso también se lo llama «editor-suscriptor». En una clínica, la <b>agenda del día</b> es el sujeto; la pantalla de la sala de espera, la del consultorio y el tablero de recepción son observadores: si se cancela un turno, las tres se actualizan.', 'Ejemplo cotidiano')}
+<p>Para <b>sumar una vista nueva</b> alcanza con una clase observadora nueva que se registre: el sujeto no cambia. Y si se cambia el sujeto, los observadores no se enteran mientras siga notificando igual.</p>
 ${pensa('¿Por qué el sujeto no necesita conocer la clase concreta de cada observador?', 'Porque solo los guarda como Observer y les llama update(). Cada observador decide qué hacer con el aviso. Por eso se pueden agregar vistas nuevas sin tocar el sujeto.')}
-<p><b>Relación con MVC:</b> el <b>modelo</b> es el sujeto y las <b>vistas</b> son observadores. Pavón lo anota así: «Observador (MVC)».</p>
-${ej('En el sistema de turnos de una clínica, la <b>agenda del día</b> es el sujeto. La pantalla de la sala de espera, la del consultorio y el tablero de la recepción son observadores: cuando se cancela o se agrega un turno, las tres se actualizan sin que la agenda sepa cómo se ve cada una.')}
-${ojo('El código de Observer de la EHU tiene varios errores: mezcla el <code>update(Observable, Object)</code> de Java con un <code>update()</code> y un <code>notificar()</code> propios, escribe <code>notityObservers</code>, muestra la salida de un <code>Observador2</code> que nunca define y nombra <code>removeObserver</code> en una diapositiva y <code>deleteObserver</code> en otra (el de Java es <code>deleteObserver</code>). Quedate con la idea: registrarse, notificar, actualizarse.')}
-<h3>ITERATOR (iterador)</h3>
-<p><b>Intención:</b> recorrer <b>secuencialmente</b> los elementos de una colección <b>sin revelar su representación interna</b>. <b>Ventaja:</b> quien recorre depende solo de la interfaz del iterador, no de la clase que implementa la colección.</p>
+${ojo('<b>MVC.</b> MVC es un patrón de arquitectura que <b>usa</b> Observer: el <b>modelo</b> es el sujeto y las <b>vistas</b> son observadores.', 'Se confunde con…')}
+<h3>Iterator (iterador)</h3>
+${def('<p><b>Iterator es</b> un patrón de comportamiento que permite <b>recorrer uno por uno</b> los elementos de una colección <b>sin saber cómo está guardada</b> por dentro.</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> si el código que recorre una colección depende de cómo está hecha (vector, tabla hash, árbol), hay que reescribirlo cada vez que cambia la estructura.</p>
+<p><b>Cómo lo resuelve:</b> cada colección da un <b>iterador</b> que responde dos cosas: «¿hay siguiente?» y «dame el siguiente». Quien recorre depende solo de esa interfaz, no de la clase de la colección.</p>
+<pre><code>Enumeration lista = alumnos.elements();   // alumnos es un Vector
+while (lista.hasMoreElements())
+    System.out.println(lista.nextElement());</code></pre>
+${ej('El botón «canal siguiente» del control remoto: pasa al próximo canal sin que sepas cómo están guardados en el aparato. En Java, el mismo <code>while</code> sirve para las claves de una <code>Hashtable</code> (<code>tabla.keys()</code>): el cliente no sabe ni le importa cómo está guardado cada uno.', 'Ejemplo cotidiano')}
+${pensa('Si mañana la lista de pacientes pasa de un Vector a una tabla hash, ¿qué cambia en el código que la recorre con un iterador?', 'Nada, o casi nada: sigue preguntando si hay siguiente y pidiendo el siguiente. Cambian la colección y el iterador concreto que ella devuelve, no el cliente.')}
+<p>Los iteradores también sirven para recorrer composites (lección 7).</p>
+<h3>Memento</h3>
+${def('<p><b>Memento es</b> un patrón de comportamiento que <b>captura el estado de un objeto</b> (una «foto») para <b>restaurarlo después</b>.</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> poder <b>volver atrás</b>, a un estado anterior del objeto. El material solo da la definición; cómo se resuelve está en el recuadro de abajo, que no sale del material.</p>
+${ej('El «guardar partida» de un videojuego: en cada punto de control se guarda cómo estabas (nivel, vidas, puntaje) y, si perdés, volvés a ese momento.', 'Ejemplo cotidiano')}
+${fuera('<p>Así lo desarrolla el GoF. <b>Intención:</b> sin violar el encapsulamiento, capturar y sacar afuera el estado interno de un objeto para poder devolverlo a ese estado más adelante. <b>Participantes:</b></p><ul><li><b>Originador</b>: el objeto cuyo estado se guarda. Crea el memento con una foto de su estado y sabe restaurarse a partir de él.</li><li><b>Memento</b>: guarda esa foto. Solo el originador puede leer su contenido.</li><li><b>Cuidador</b> (<em>caretaker</em>): guarda los mementos y los devuelve cuando hace falta, pero no los abre ni los modifica.</li></ul><p><b>Uso típico:</b> deshacer (<em>undo</em>) y puntos de restauración. <b>Consecuencias:</b> mantiene el encapsulamiento (nadie más que el originador ve el estado) y simplifica al originador; en contra, guardar muchos estados puede <b>costar mucha memoria</b>.</p><p><b>Ejemplo propio:</b> en una farmacia, antes de aplicar un descuento manual a una venta en curso, la <code>Venta</code> (originador) entrega un memento con sus ítems y totales, y la pantalla (cuidador) lo guarda. Si el supervisor rechaza el descuento, la venta se restaura desde el memento.</p>')}
+${ojo('<b>Prototype.</b> Los dos «copian», pero Prototype copia un modelo para <b>crear objetos nuevos</b>; Memento guarda el estado de un objeto <b>que ya existe</b> para volver atrás.', 'Se confunde con…')}
+<h3>Resumen</h3>
+${tabla(['Patrón', 'Para qué sirve'], [
+  ['<b>Observer</b>', 'Avisar a muchos objetos cuando uno cambia, para que se actualicen solos.'],
+  ['<b>Iterator</b>', 'Recorrer una colección sin saber cómo está guardada.'],
+  ['<b>Memento</b>', 'Guardar el estado de un objeto para restaurarlo después.'],
+  ['Chain of Responsibility (solo se nombra)', 'Pasar una petición de objeto en objeto hasta el responsable de atenderla.'],
+  ['Command (solo se nombra)', 'Encapsular una petición como un objeto.'],
+  ['Interpreter (solo se nombra)', 'Interpretar un lenguaje con una gramática sencilla.'],
+  ['Mediator (solo se nombra)', 'Coordinar las interacciones entre varios objetos, para desacoplarlos.'],
+  ['State (solo se nombra)', 'Que el comportamiento dependa del estado: el objeto parece cambiar de clase.'],
+  ['Visitor (solo se nombra)', 'Aplicar operaciones a los elementos de una estructura de objetos de distintos tipos.']
+])}
+${extra(`<p><b>Cómo se adapta Observer</b> (EHU): para sumar un observador nuevo (uno que escriba 1, 2 o 3 según el color elegido, en lugar de pintar) alcanza con una clase nueva. Y si se cambia el sujeto (casillas en lugar de una lista desplegable), solo se toca el sujeto, que sigue notificando igual. La EHU muestra la clase observada como «Modelo» y las observadoras como «Vistas»; Pavón anota «Observador (MVC)».</p>
+<p><b>Errores en el código de Observer de la EHU:</b> mezcla el <code>update(Observable, Object)</code> de Java con un <code>update()</code> y un <code>notificar()</code> propios, escribe <code>notityObservers</code>, muestra la salida de un <code>Observador2</code> que nunca define y nombra <code>removeObserver</code> en una diapositiva y <code>deleteObserver</code> en otra (el de Java es <code>deleteObserver</code>). Quedate con la idea: registrarse, notificar, actualizarse.</p>
+<p><b>Participantes de Iterator:</b></p>
 ${tabla(['Participante', 'Qué hace'], [
   ['Iterador', 'Interfaz para recorrer: ¿hay siguiente?, dame el siguiente'],
   ['IteradorConcreto', 'La implementa y guarda la posición actual del recorrido'],
   ['Agregado', 'Interfaz de la colección, con una operación para crear su iterador'],
   ['AgregadoConcreto', 'La colección real: devuelve el iterador concreto que sabe recorrerla']
 ])}
-<pre><code>Enumeration lista = alumnos.elements();   // alumnos es un Vector
-while (lista.hasMoreElements())
-    System.out.println(lista.nextElement());</code></pre>
-<p>El mismo <code>while</code> sirve para las claves de una <code>Hashtable</code> (<code>tabla.keys()</code>): el cliente no sabe ni le importa cómo está guardado cada uno. Pavón agrega que los iteradores sirven para recorrer composites.</p>
-${pensa('Si mañana la lista de pacientes pasa de un Vector a una tabla hash, ¿qué cambia en el código que la recorre con un iterador?', 'Nada, o casi nada: sigue preguntando si hay siguiente y pidiendo el siguiente. Cambian la colección y el iterador concreto que ella devuelve, no el cliente.')}
-<h3>MEMENTO</h3>
-<p>El material solo da su definición (Pavón): Memento <b>captura el estado de un objeto y lo restaura posteriormente</b>. La EHU lo ubica en la tabla del GoF como patrón de comportamiento de ámbito de objeto. No hay problema, solución ni ejemplo en las fuentes.</p>
-${fuera('<p>Así lo desarrolla el GoF. <b>Intención:</b> sin violar el encapsulamiento, capturar y sacar afuera el estado interno de un objeto para poder devolverlo a ese estado más adelante. <b>Participantes:</b></p><ul><li><b>Originador</b>: el objeto cuyo estado se guarda. Crea el memento con una foto de su estado y sabe restaurarse a partir de él.</li><li><b>Memento</b>: guarda esa foto. Solo el originador puede leer su contenido.</li><li><b>Cuidador</b> (<em>caretaker</em>): guarda los mementos y los devuelve cuando hace falta, pero no los abre ni los modifica.</li></ul><p><b>Uso típico:</b> deshacer (<em>undo</em>) y puntos de restauración. <b>Consecuencias:</b> mantiene el encapsulamiento (nadie más que el originador ve el estado) y simplifica al originador; en contra, guardar muchos estados puede <b>costar mucha memoria</b>.</p><p><b>Ejemplo propio:</b> en una farmacia, antes de aplicar un descuento manual a una venta en curso, la <code>Venta</code> (originador) entrega un memento con sus ítems y totales, y la pantalla (cuidador) lo guarda. Si el supervisor rechaza el descuento, la venta se restaura desde el memento.</p>')}
-<h3>Los demás, en una línea</h3>
-${tabla(['Patrón', 'Qué hace (Pavón)'], [
-  ['Chain of Responsibility', 'Delega una petición hasta el proveedor de servicio responsable'],
-  ['Command', 'Encapsula una petición como un objeto'],
-  ['Interpreter', 'Intérprete de un lenguaje para una gramática sencilla'],
-  ['Mediator', 'Coordina las interacciones entre sus asociados, para desacoplarlos'],
-  ['State', 'El comportamiento depende del estado: el objeto parece cambiar de clase'],
-  ['Visitor', 'Operaciones aplicadas a los elementos de una estructura de objetos heterogénea']
-])}`,
-        mem: ['Comportamiento: algoritmos, responsabilidades y comunicación entre objetos.', 'Observer: 1 a n; registrarse → notificar → update() → get(). Modelo = sujeto, vistas = observadores (MVC).', 'Iterator: recorrer sin revelar la representación (hasMoreElements / nextElement).', 'Memento (Pavón): captura el estado de un objeto y lo restaura después.'],
+<p><b>Memento en las fuentes:</b> Pavón da solo la definición («captura el estado de un objeto y lo restaura posteriormente») y la EHU lo ubica en la tabla del GoF como patrón de comportamiento de ámbito de objeto. No hay problema, solución ni ejemplo en el material.</p>`)}
+`,
+        mem: ['Comportamiento = comunicación, responsabilidades y algoritmos.', 'Observer = 1 a n: registrarse → cambio → notificar → update() → get(). Modelo = sujeto, vistas = observadores (MVC).', 'Iterator = recorrer sin saber cómo está guardado (hasMoreElements / nextElement).', 'Memento = foto del estado para restaurarlo después (volver atrás).'],
         src: 'EHU, diap. 58-74 y 80-82; Pavón (UCM), diap. 96-98; Memento ampliado con el GoF (fuera del material)',
         chk: [
           { id: 'pat8-c1', t: 's', q: '¿Cuál es la intención de Observer?',
             o: ['Que varios objetos se actualicen solos cuando cambia el que observan', 'Recorrer una colección sin revelar cómo está guardada por dentro', 'Capturar el estado de un objeto para restaurarlo más adelante'],
-            w: 'La EHU lo define como una dependencia 1:n: cuando el objeto observado cambia su estado, los n observadores son notificados y se actualizan automáticamente.',
+            w: 'Observer define una dependencia 1:n: cuando el objeto observado cambia su estado, los n observadores son notificados y se actualizan automáticamente.',
             n: [null, 'Eso es Iterator.', 'Eso es Memento.'],
             src: 'EHU, diap. 58' },
           { id: 'pat8-c2', t: 'ord', q: 'Ordená lo que pasa en Observer, desde que un observador se suma hasta que se actualiza.',
             o: ['El observador se registra en el sujeto', 'Cambia un dato del sujeto', 'El sujeto notifica a todos los registrados', 'Se llama al update() de cada observador', 'Cada observador le pide al sujeto los valores nuevos'],
-            w: 'Es la secuencia del diagrama de interacción de la EHU: addObserver, set, setChanged y notifyObservers, update() en cada observador, y get() para leer los valores nuevos.',
+            w: 'Es la secuencia: addObserver, set, setChanged y notifyObservers, update() en cada observador, y get() para leer los valores nuevos.',
             src: 'EHU, diap. 60-61' },
-          { id: 'pat8-c3', t: 's', q: 'Según el material de la materia, ¿qué hace Memento?',
+          { id: 'pat8-c3', t: 's', q: '¿Qué hace Memento?',
             o: ['Captura el estado de un objeto y lo restaura después', 'Encapsula una petición como un objeto', 'Coordina las interacciones entre objetos asociados', 'Hace que el objeto parezca cambiar de clase'],
-            w: 'Pavón lo define en una línea: «captura el estado de un objeto y lo restaura posteriormente».',
+            w: 'Memento «captura el estado de un objeto y lo restaura posteriormente»: es la definición que da el material.',
             n: [null, 'Eso es Command.', 'Eso es Mediator.', 'Eso es State.'],
             src: 'Pavón (UCM), diap. 97' }
         ] },
@@ -664,33 +803,30 @@ ${tabla(['Patrón', 'Qué hace (Pavón)'], [
       { id: 'pat9',
         t: 'Comportamiento II: Strategy y Template Method',
         min: 7,
-        pp: 'Strategy pone cada variante de un algoritmo en su propia clase y el objeto elige cuál usar, incluso en ejecución. Template Method fija el esqueleto del algoritmo en la superclase y deja que las subclases completen los pasos.',
-        obj: ['Aplicar Strategy para reemplazar condicionales que eligen un algoritmo.', 'Explicar Template Method y su relación con los armazones (inversión del control).', 'Comparar Strategy y Template Method: delegación o herencia, todo el algoritmo o una parte.'],
-        html: `<h3>STRATEGY (estrategia, policy)</h3>
-<p><b>Intención:</b> definir una <b>familia de algoritmos</b>, encapsular cada uno en una clase y hacerlos <b>intercambiables</b>. El algoritmo se elige según el objeto.</p>
-<p><b>El problema que evita</b> (EHU): un cliente que elige el algoritmo con condicionales.</p>
+        pp: '<b>Strategy</b> es un patrón de comportamiento que pone cada variante de un algoritmo en su propia clase, para elegir cuál usar e incluso cambiarla en ejecución. <b>Template Method</b> fija el esqueleto del algoritmo en una superclase y deja que las subclases completen algunos pasos.',
+        obj: ['Aplicar Strategy para reemplazar condicionales que eligen un algoritmo.', 'Explicar Template Method y por qué invierte el control.', 'Elegir entre Strategy y Template Method en un caso.'],
+        html: `
+<h3>Strategy (estrategia, policy)</h3>
+${def('<p><b>Strategy es</b> un patrón de comportamiento que define una <b>familia de algoritmos</b>, pone cada uno en su propia clase y los hace <b>intercambiables</b>.</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> un cliente elige el algoritmo con una cadena de condicionales. Cada forma nueva obliga a abrir y modificar ese código, con riesgo de romper las que ya andaban.</p>
 <pre><code>if (cond1) operac1();
 else if (cond2) operac2();
 else ...                    // una forma nueva obliga a tocar el Cliente</code></pre>
-<p><b>Solución:</b> una interfaz <code>Strategy</code> con la operación, una clase por algoritmo, y un cliente (el <b>contexto</b>) que guarda una estrategia y siempre la llama igual:</p>
+<p><b>Cómo lo resuelve:</b> una interfaz <code>Strategy</code> con la operación, una clase por algoritmo y un cliente (el <b>contexto</b>) que guarda una estrategia y siempre la llama igual, sin <code>if</code>. La estrategia se elige al crear el contexto o se cambia después.</p>
 <pre><code>class Cliente {
     Strategy s;
     Cliente(Strategy str) { s = str; }   // se elige al crear (o se cambia después)
     void hacer() { s.operac(); }         // siempre igual, sin if
 }
 Cliente c = new Cliente(new StrConcr1());</code></pre>
-${tabla(['Participante', 'Qué hace'], [
-  ['Contexto', 'Guarda una referencia a una estrategia y le delega el algoritmo; le pasa los datos necesarios o una referencia a sí mismo'],
-  ['Strategy', 'Interfaz común a todos los algoritmos'],
-  ['Estrategias concretas', 'Cada una implementa una variante del algoritmo']
-])}
-<p>Ejemplos de las fuentes: un <code>SistemaLineal</code> que delega <code>Resolver()</code> en el método de resolución elegido (EHU), y un procesador de textos donde la composición del texto delega en un «compositor» el corte de líneas: por líneas, por párrafos o cada N caracteres (Pavón).</p>
-${ej('Un comercio calcula el envío de distinta forma según el tipo: retiro en sucursal (gratis), moto en el día (tarifa fija por zona) o correo (según el peso). El <code>Pedido</code> guarda un <code>CalculoEnvio</code> y llama <code>costo(pedido)</code>; cada forma es una estrategia. Si el cliente cambia de idea antes de confirmar, se le cambia la estrategia al pedido en ejecución. Ejemplo propio.')}
-<p><b>Cuándo</b> (Pavón): hay muchas clases que solo difieren en un comportamiento; se necesitan variantes de un algoritmo; se quiere ocultar las estructuras de datos que usa el algoritmo; o hay muchos condicionales para elegir el comportamiento. <b>Consecuencias:</b> organiza familias de algoritmos (se saca factor común), <b>elimina condicionales</b>, permite varias implementaciones del mismo comportamiento y <b>cambiar el algoritmo en ejecución</b>. En contra: <b>el cliente tiene que conocer las estrategias</b> para elegir la adecuada.</p>
+${ej('Ir al trabajo: podés ir en colectivo, en bici o en auto. El objetivo es el mismo, cambia la forma, y podés elegir otra cada día. En un comercio: el <code>Pedido</code> guarda un <code>CalculoEnvio</code> (retiro gratis, moto con tarifa por zona o correo según el peso) y llama <code>costo(pedido)</code>; si el cliente cambia de idea antes de confirmar, se le cambia la estrategia en ejecución.', 'Ejemplo cotidiano')}
+<p><b>Ventajas:</b> <b>elimina los condicionales</b>, ordena familias de algoritmos (se saca factor común) y permite <b>cambiar el algoritmo en ejecución</b>. <b>Desventaja:</b> el cliente tiene que <b>conocer las estrategias</b> para elegir la adecuada.</p>
 ${pensa('Con Strategy, ¿qué hay que tocar para agregar una forma de envío nueva («drone»)? ¿Y con la versión llena de if?', 'Con Strategy, solo se agrega una clase EnvioDrone; el Pedido no cambia. Con los if, hay que abrir y modificar el método que calcula, con el riesgo de romper las formas que ya andaban.')}
-<h3>TEMPLATE METHOD (método template)</h3>
-<p><b>Propósito:</b> definir el <b>esqueleto de un algoritmo</b> en una superclase y dejar los <b>detalles a las subclases</b>.</p>
-<p>La clase abstracta tiene el <b>método template</b>, que fija el orden de los pasos y llama a operaciones <b>primitivas</b>; las subclases concretas implementan esas primitivas.</p>
+${ojo('<b>Decorator.</b> El decorador actúa <b>antes o después</b> de llamar al objeto que envuelve; para cambiar <b>lo que se hace en el medio</b> (el algoritmo mismo) se usa Strategy.', 'Se confunde con…')}
+<h3>Template Method (método plantilla)</h3>
+${def('<p><b>Template Method es</b> un patrón de comportamiento que fija el <b>esqueleto de un algoritmo</b> (el orden de los pasos) en una superclase. Las <b>subclases completan</b> algunos de esos pasos.</p>', 'Qué es')}
+<p><b>Problema que resuelve:</b> varias clases hacen lo mismo en el mismo orden y solo difieren en algunos pasos. Si cada una escribe todo, el código común queda repetido.</p>
+<p><b>Cómo lo resuelve:</b> la superclase abstracta tiene el <b>método template</b>, que fija el orden de los pasos y llama a operaciones <b>primitivas</b>. Las subclases concretas implementan esas primitivas. Lo fijo se escribe <b>una sola vez</b>.</p>
 <pre><code>abstract class Liquidacion {
     public final double liquidar() {        // el método template: orden fijo
         double bruto = calcularBruto();     // paso que varía
@@ -703,30 +839,41 @@ ${pensa('Con Strategy, ¿qué hay que tocar para agregar una forma de envío nue
 }
 class LiquidacionMensual extends Liquidacion { ... }   // completa los pasos
 class LiquidacionPorHora extends Liquidacion { ... }</code></pre>
-<p><b>Cuándo</b> (Pavón): para escribir <b>una sola vez</b> las partes fijas de un algoritmo; para <b>refactorizar</b> (identificar las diferencias en el código existente, separarlas en operaciones nuevas y reemplazar el código repetido por un método template que las llama); y para definir los <b>puntos de extensión</b> de un framework.</p>
-<p><b>Consecuencias:</b> ayuda a la <b>reutilización de código</b>; <b>invierte el control</b>, porque es el framework el que llama a los métodos que implementás (como los armazones de la lección 2); el método template puede llamar a operaciones concretas, primitivas, <b>métodos factoría</b> y operaciones <b>hook</b>, que por defecto no hacen nada y las subclases pueden extender.</p>
+${ej('Una receta de torta: siempre se mezcla, se hornea y se decora, en ese orden. Lo que cambia según la torta es qué se mezcla y cómo se decora. La receta (superclase) fija los pasos; cada torta (subclase) completa los suyos.', 'Ejemplo cotidiano')}
+<p>También sirve para <b>refactorizar</b>: se buscan las diferencias en código repetido, se separan en operaciones nuevas y se reemplaza lo repetido por un método template que las llama.</p>
+<p><b>Ventajas:</b> ayuda a <b>reutilizar código</b> e <b>invierte el control</b>: es la superclase (o el framework) la que llama a los métodos que implementás, como en los armazones de la lección 2.</p>
 ${pensa('En el ejemplo de la liquidación, ¿quién llama a <code>calcularBruto()</code>: la subclase o la superclase? ¿Qué tiene que ver eso con los armazones?', 'La superclase: liquidar() la llama en el momento que corresponde, y la subclase solo la implementa. Es la misma inversión del control de un armazón: no llamás vos, te llaman.')}
+${ojo('<b>Strategy.</b> Los dos permiten variar un algoritmo, pero Template Method usa <b>herencia</b> y cambia <b>una parte</b>; Strategy usa <b>delegación</b> y cambia <b>todo</b>. Mirá la tabla de abajo.', 'Se confunde con…')}
 <h3>Strategy frente a Template Method</h3>
 ${tabla(['', 'Template Method', 'Strategy'], [
   ['Mecanismo', '<b>Herencia</b>: la subclase completa pasos', '<b>Delegación</b>: el contexto usa un objeto estrategia'],
   ['Qué varía', '<b>Una parte</b> del algoritmo', '<b>Todo</b> el algoritmo'],
   ['Cuándo se decide', 'Al elegir la subclase (al compilar)', 'Al darle la estrategia al contexto; se puede cambiar en ejecución'],
-  ['Ámbito en el GoF', 'De clase', 'De objeto']
+  ['Ámbito en el GoF', 'De clase', 'De objeto'],
+  ['Ejemplo', 'La receta de torta con pasos fijos', 'Elegir colectivo, bici o auto']
 ])}
-<p>Pavón agrega que los métodos template suelen llamar a métodos factoría: los dos patrones se combinan.</p>
-${ojo('Decorator también se confunde con Strategy. Pavón los distingue así: el decorador actúa <b>antes o después</b> de llamar al objeto que envuelve; para cambiar <b>lo que se hace en el medio</b> (el algoritmo mismo), se usa Strategy.')}
-${parcial('Si te piden elegir entre los dos: ¿el algoritmo tiene un <b>orden fijo</b> y solo cambian algunos pasos? → Template Method. ¿Cambia el algoritmo <b>entero</b>, o hay que poder <b>cambiarlo mientras el programa corre</b>? → Strategy.')}`,
-        mem: ['Strategy: familia de algoritmos intercambiables; contexto + interfaz Strategy + estrategias concretas.', 'Strategy elimina condicionales y permite cambiar en ejecución; contra: el cliente debe conocer las estrategias.', 'Template Method: esqueleto en la superclase, pasos en las subclases; invierte el control.', 'Template = herencia, varía una parte. Strategy = delegación, varía todo.'],
+${parcial('Si te piden elegir entre los dos: ¿el algoritmo tiene un <b>orden fijo</b> y solo cambian algunos pasos? → Template Method. ¿Cambia el algoritmo <b>entero</b>, o hay que poder <b>cambiarlo mientras el programa corre</b>? → Strategy.')}
+<h3>Resumen</h3>
+${tabla(['Patrón', 'Para qué sirve'], [
+  ['Strategy', 'Tener varios algoritmos intercambiables y elegir uno sin condicionales, incluso en ejecución.'],
+  ['Template Method', 'Escribir una vez el orden fijo de un algoritmo y dejar que las subclases completen los pasos que cambian.']
+])}
+${extra(`<p><b>Participantes de Strategy:</b> el <b>contexto</b> guarda una referencia a una estrategia y le delega el algoritmo (le pasa los datos necesarios o una referencia a sí mismo); <b>Strategy</b> es la interfaz común a todos los algoritmos; las <b>estrategias concretas</b> implementan cada variante.</p>
+<p><b>Ejemplos de las fuentes:</b> un <code>SistemaLineal</code> que delega <code>Resolver()</code> en el método de resolución elegido (EHU), y un procesador de textos donde la composición del texto delega en un «compositor» el corte de líneas: por líneas, por párrafos o cada N caracteres (Pavón).</p>
+<p><b>Cuándo usar Strategy</b> (Pavón): hay muchas clases que solo difieren en un comportamiento; se necesitan variantes de un algoritmo; se quiere ocultar las estructuras de datos que usa el algoritmo; o hay muchos condicionales para elegir el comportamiento. También permite varias implementaciones del mismo comportamiento.</p>
+<p><b>Template Method, más detalle</b> (Pavón): sirve para definir los <b>puntos de extensión</b> de un framework. El método template puede llamar a operaciones concretas, primitivas, <b>métodos factoría</b> y operaciones <b>hook</b>, que por defecto no hacen nada y las subclases pueden extender. Por eso Template Method y Factory Method se combinan seguido.</p>`)}
+`,
+        mem: ['Strategy = algoritmos intercambiables: contexto + interfaz Strategy + estrategias concretas.', 'Strategy elimina if y cambia en ejecución; contra: el cliente tiene que conocer las estrategias.', 'Template Method = esqueleto fijo en la superclase + pasos en las subclases; invierte el control.', 'Template = herencia, varía una parte · Strategy = delegación, varía todo.'],
         src: 'EHU, diap. 75-79; Pavón (UCM), diap. 86 y 99-106',
         chk: [
-          { id: 'pat9-c1', t: 's', q: '¿Qué ventaja de Strategy destacan las dos fuentes?',
+          { id: 'pat9-c1', t: 's', q: '¿Cuál es la principal ventaja de Strategy?',
             o: ['Elimina los condicionales que eligen el algoritmo', 'Garantiza que exista una sola estrategia en el sistema', 'Evita que el cliente tenga que conocer las estrategias'],
-            w: 'La EHU y Pavón coinciden: Strategy elimina las sentencias condicionales para seleccionar el algoritmo. La EHU agrega que permite cambiarlo dinámicamente.',
-            n: [null, 'Eso es Singleton; Strategy justamente tiene varias estrategias intercambiables.', 'Es al revés: Pavón marca como inconveniente que el cliente tiene que conocerlas para elegir.'],
+            w: 'Strategy elimina las sentencias condicionales para seleccionar el algoritmo, y además permite cambiarlo en ejecución.',
+            n: [null, 'Eso es Singleton; Strategy justamente tiene varias estrategias intercambiables.', 'Es al revés: su desventaja es que el cliente tiene que conocerlas para elegir.'],
             src: 'EHU, diap. 75; Pavón (UCM), diap. 105' },
           { id: 'pat9-c2', t: 'comp', q: 'Template Method usa ___ para variar una parte del algoritmo; Strategy usa delegación para variarlo entero.',
             o: ['herencia', 'composición', 'clonación', 'notificación'],
-            w: 'Pavón lo resume así: el método template utiliza herencia para variar parte de un algoritmo; la estrategia, delegación para variar todo el algoritmo.',
+            w: 'El método template usa herencia para variar parte de un algoritmo; la estrategia, delegación para variar todo el algoritmo.',
             n: [null, 'La composición (delegación) es lo que usa Strategy.', 'Clonar es lo propio de Prototype.', 'Notificar es lo propio de Observer.'],
             src: 'Pavón (UCM), diap. 106' },
           { id: 'pat9-c3', t: 'vf', q: 'En Template Method, las subclases deciden el orden de los pasos del algoritmo.',
@@ -739,39 +886,60 @@ ${parcial('Si te piden elegir entre los dos: ¿el algoritmo tiene un <b>orden fi
       /* ───────────── Lección 10 ───────────── */
       { id: 'pat10',
         t: 'Antipatrones y atributos de un buen diseño',
-        min: 9,
-        pp: 'Un antipatrón es una mala práctica típica, lo contrario de un patrón. Los patrones apuntan a un diseño reutilizable, flexible, escalable, portable, bien descompuesto, con bajo acoplamiento, alta cohesión y fácil de probar. Varias de estas ideas el material solo las nombra: acá se completan con definiciones estándar, marcadas como fuera del material.',
-        obj: ['Explicar qué es un antipatrón y reconocer un mal diseño.', 'Definir acoplamiento y cohesión y explicar con un ejemplo por qué se busca bajo acoplamiento y alta cohesión.', 'Relacionar cada atributo de diseño (reúso, flexibilidad, escalabilidad, portabilidad, descomposición, testeabilidad) con patrones concretos.', 'Separar lo que dice el material de las definiciones generales al responder sobre estos atributos.'],
-        html: `<h3>Antipatrones</h3>
-<p>El único lugar del material que habla de antipatrones es el video de MitoCode: son <b>malas prácticas</b>, escenarios muy comunes que se clasifican como <b>lo contrario a una solución estandarizada</b>, es decir, lo contrario de un patrón. Un patrón dice «este problema se resuelve bien así»; un antipatrón, «esto se hace seguido y sale mal».</p>
-<p>La EHU no usa la palabra, pero muestra un caso que encaja con esa idea: el <code>Frame</code> con <code>addButton()</code>, <code>addCheckBox()</code>, <code>addTextField()</code>… («un diseño francamente malo»), donde cada componente nuevo obliga a modificar la clase. Composite es la solución bien hecha del mismo problema.</p>
-${fuera('<p>En la bibliografía se catalogan antipatrones con nombre. Algunos clásicos:</p><ul><li><b>Objeto Dios</b> (<em>God Object</em> o <em>Blob</em>): una clase que sabe y hace de todo, y concentra responsabilidades que deberían estar repartidas.</li><li><b>Código espagueti</b>: lógica enredada, sin estructura clara, donde seguir un flujo obliga a saltar por todo el programa.</li><li><b>Copiar y pegar</b>: el mismo código repetido en varios lugares; cada corrección hay que hacerla en todos.</li><li><b>Martillo de oro</b> (<em>Golden Hammer</em>): usar siempre la misma solución conocida (incluso un patrón) para cualquier problema.</li></ul><p>El último sirve de advertencia: forzar un patrón donde no hace falta también es un mal diseño. El video lo dice a su manera: todo patrón tiene ventajas en unas situaciones y desventajas en otras.</p>')}
-${ojo('El «patrón del mal» que menciona el video (bugs, variables sin usar, requisitos que cambian) es un <b>chiste</b>, no un patrón ni un antipatrón con nombre.')}
+        min: 8,
+        pp: 'Un <b>antipatrón</b> es una mala práctica muy común: lo contrario de un patrón. Un buen diseño, en cambio, tiene <b>bajo acoplamiento</b> y <b>alta cohesión</b>, y es reutilizable, flexible, escalable, portable, bien descompuesto y fácil de probar.',
+        obj: ['Explicar qué es un antipatrón y reconocer un mal diseño.', 'Definir acoplamiento y cohesión y explicar por qué se busca bajo acoplamiento y alta cohesión.', 'Relacionar cada atributo de un buen diseño con patrones concretos, separando lo que dice el material de las definiciones generales.'],
+        html: `
+<h3>Antipatrones</h3>
+${def('<p><b>Un antipatrón es</b> una <b>mala práctica</b> muy común: una forma de resolver algo que se repite seguido y <b>sale mal</b>. Es lo contrario de un patrón, es decir, de una solución estandarizada.</p>')}
+<p>Un patrón dice «este problema se resuelve bien así»; un antipatrón, «esto se hace seguido y sale mal».</p>
+${ej('El cajón de los cables: tirar todo ahí «porque es rápido» funciona el primer día; a los meses, sacar un cargador es desenredar todo. En código: el <code>Frame</code> con <code>addButton()</code>, <code>addCheckBox()</code>, <code>addTextField()</code>… («un diseño francamente malo»), donde cada componente nuevo obliga a modificar la clase. Composite es la versión bien hecha del mismo problema.')}
 ${pensa('¿Por qué un método de cobro con un if por cada obra social (el problema que resuelve Strategy, lección 9) se puede considerar un mal diseño y no solo «código largo»?', 'Porque cada obra social nueva obliga a abrir y modificar el mismo método, con riesgo de romper las que ya andaban. Es lo contrario de diseñar para el cambio; Strategy es la versión bien hecha.')}
+${fuera('<p>En la bibliografía se catalogan antipatrones con nombre. Algunos clásicos:</p><ul><li><b>Objeto Dios</b> (<em>God Object</em> o <em>Blob</em>): una clase que sabe y hace de todo, y concentra responsabilidades que deberían estar repartidas.</li><li><b>Código espagueti</b>: lógica enredada, sin estructura clara, donde seguir un flujo obliga a saltar por todo el programa.</li><li><b>Copiar y pegar</b>: el mismo código repetido en varios lugares; cada corrección hay que hacerla en todos.</li><li><b>Martillo de oro</b> (<em>Golden Hammer</em>): usar siempre la misma solución conocida (incluso un patrón) para cualquier problema.</li></ul><p>El último sirve de advertencia: forzar un patrón donde no hace falta también es un mal diseño. Todo patrón tiene ventajas en unas situaciones y desventajas en otras.</p>')}
+${ojo('El «patrón del mal» que menciona el video (bugs, variables sin usar, requisitos que cambian) es un <b>chiste</b>, no un patrón ni un antipatrón con nombre.')}
 <h3>Acoplamiento y cohesión</h3>
-<p>El material usa la palabra <b>acoplamiento</b> en un solo lugar, la Fachada: «disminuye el acoplamiento entre un subsistema y sus clientes», y explica por qué importa: «un menor acoplamiento facilita el cambio de los componentes del subsistema sin afectar a sus clientes». También habla de <b>desacoplar</b>: Bridge desacopla abstracción e implementación, Interface desacopla comportamiento y clase, Mediator coordina objetos «para desacoplarlos», y los estructurales tratan de desacoplar interfaz e implementación. <b>Cohesión</b> no aparece en ninguna fuente.</p>
-${fuera('<p><b>Definiciones estándar</b> (Pressman, independencia funcional): un buen diseño busca módulos con <b>alta cohesión</b> y <b>bajo acoplamiento</b>.</p><ul><li><b>Acoplamiento</b>: cuánto depende un módulo (o una clase) de otros. Acoplamiento alto = para cambiar uno hay que cambiar los otros.</li><li><b>Cohesión</b>: qué tan enfocado está un módulo en una sola tarea. Cohesión alta = todo lo que hay adentro trabaja para lo mismo.</li></ul><p>Un módulo con independencia funcional hace una sola cosa bien (cohesión alta) y se comunica poco, y por interfaces simples, con el resto (acoplamiento bajo). Así es más fácil de entender, de probar y de cambiar, y un error queda acotado.</p>')}
+${fuera('<p><b>Acoplamiento es</b> cuánto depende un módulo (o una clase) de otros. Acoplamiento alto = para cambiar uno hay que cambiar los otros.</p><p><b>Cohesión es</b> qué tan enfocado está un módulo en una sola tarea. Cohesión alta = todo lo que hay adentro trabaja para lo mismo.</p><p>Un buen diseño busca <b>bajo acoplamiento y alta cohesión</b> (es la idea de independencia funcional de Pressman): cada módulo hace una sola cosa bien y se comunica poco, y por interfaces simples, con el resto. Así es más fácil de entender, de probar y de cambiar, y un error queda acotado.</p>')}
+${tabla(['', 'Bien', 'Mal', 'Ejemplo de lo malo'], [
+  ['<b>Acoplamiento</b>', 'Bajo: cada módulo depende poco de los demás', 'Alto: tocar uno rompe otros', 'Todas las pantallas llaman directo a la misma clase'],
+  ['<b>Cohesión</b>', 'Alta: el módulo hace una sola cosa', 'Baja: mezcla tareas que no tienen que ver', 'Una clase que da turnos, factura y manda correos']
+])}
+<p>En el material, la palabra <b>acoplamiento</b> aparece en la Fachada: «disminuye el acoplamiento entre un subsistema y sus clientes», y así se pueden cambiar las clases de adentro sin afectar a los clientes. También se habla de <b>desacoplar</b>: Bridge desacopla abstracción e implementación, Interface desacopla comportamiento y clase, Mediator coordina objetos «para desacoplarlos». <b>Cohesión</b> no aparece en ninguna fuente.</p>
 ${ej('Una clase <code>GestorClinica</code> que da turnos, factura, manda correos y arma estadísticas tiene <b>baja cohesión</b>: hace cuatro cosas distintas. Si además cada pantalla la llama directamente, el <b>acoplamiento es alto</b>: tocar la facturación puede romper los turnos. Separarla en <code>Agenda</code>, <code>Facturacion</code>, <code>Notificador</code> y <code>Estadisticas</code> sube la cohesión; poner una fachada o interfaces entre las pantallas y esas clases baja el acoplamiento. Ejemplo propio, con las definiciones de arriba.')}
 ${pensa('¿Por qué Observer baja el acoplamiento entre el modelo y las vistas?', 'Porque el sujeto no conoce las clases concretas de las vistas: solo sabe que son Observer y les llama update(). Se pueden agregar o cambiar vistas sin tocar el modelo.')}
-<h3>Los demás atributos y dónde aparecen</h3>
+<h3>Los demás atributos de un buen diseño</h3>
+<p>Casi todos apuntan a lo mismo: <b>diseñar para el cambio</b> (lección 1). El material los nombra, pero casi no los define:</p>
+${fuera('<ul><li><b>Flexibilidad:</b> facilidad para adaptar el sistema a usos o requisitos nuevos sin rehacerlo.</li><li><b>Escalabilidad:</b> capacidad de crecer (más usuarios, datos o funciones) sin rediseñar.</li><li><b>Descomposición</b> (modularidad): dividir un sistema en partes más chicas (subsistemas, módulos, clases) que se puedan entender, construir y cambiar por separado.</li><li><b>Testeabilidad:</b> qué tan fácil es probar el software. Mejora con bajo acoplamiento y con interfaces: si una clase recibe una interfaz (como en Strategy o en el patrón Interface), en una prueba se le puede pasar un objeto falso. Empeora con el estado global, como el de un Singleton.</li></ul>')}
+<h3>Resumen: atributos y patrones que los favorecen</h3>
 ${tabla(['Atributo', 'Qué dice el material', 'Patrones que lo favorecen'], [
-  ['<b>Reúso</b>', 'Es el tema de fondo: la EHU se titula «Reutilización del software». Los patrones reutilizan <b>diseños</b> y arquitecturas; los armazones, diseño y código; las bibliotecas, solo código.', 'Delegation y Adapter (aprovechar clases que ya existen), Template Method (código común escrito una vez)'],
-  ['<b>Flexibilidad</b>', 'Sin definición: aparece como consecuencia. Los patrones hacen el diseño «flexible y reusable» (EHU); Decorator es más flexible que la herencia; Factory Method, más que crear directamente.', 'Decorator, Strategy, Factory Method'],
-  ['<b>Escalabilidad</b>', 'Sin definición: Factory Method «facilita la escalabilidad» y el problema de Composite es «la escalabilidad» (EHU). En ese uso: crecer agregando tipos nuevos sin tocar lo que ya existe.', 'Factory Method, Composite, Observer'],
-  ['<b>Portabilidad</b>', 'Es una de las consecuencias a evaluar (Pavón); la Fachada «mejora la independencia de subsistemas y la portabilidad». En los temas 4 y 7: poder funcionar en distintas plataformas.', 'Facade; Bridge y Abstract Factory (varias plataformas o apariencias)'],
-  ['<b>Descomposición</b>', 'No aparece con esa palabra: subsistemas y capas (Fachada), jerarquías todo-parte (Composite), programación modular y modularidad (Pavón).', 'Facade (una por capa), Composite'],
-  ['<b>Testeabilidad</b>', 'No aparece en ninguna fuente.', 'Ver el recuadro de abajo']
+  ['<b>Bajo acoplamiento</b>', 'La Fachada «disminuye el acoplamiento» con los clientes.', 'Facade, Observer, Interface, Bridge'],
+  ['<b>Reúso</b>', 'Es el tema de fondo. Los patrones reutilizan <b>diseños</b>; los armazones, diseño y código; las bibliotecas, solo código.', 'Delegation, Adapter (aprovechar clases que ya existen), Template Method (código común una vez)'],
+  ['<b>Flexibilidad</b>', 'Aparece como ventaja: Decorator es más flexible que la herencia; Factory Method, más que crear directamente.', 'Decorator, Strategy, Factory Method'],
+  ['<b>Escalabilidad</b>', 'La EHU la usa en Factory Method y Composite: crecer agregando tipos nuevos sin tocar lo que ya existe.', 'Factory Method, Composite, Observer'],
+  ['<b>Portabilidad</b>', 'Poder funcionar en distintas plataformas (temas 4 y 7). La Fachada la mejora.', 'Facade; Bridge y Abstract Factory (varias plataformas o apariencias)'],
+  ['<b>Descomposición</b>', 'No aparece con esa palabra: subsistemas y capas (Fachada), jerarquías todo-parte (Composite), programación modular.', 'Facade (una por capa), Composite'],
+  ['<b>Testeabilidad</b>', 'No aparece en ninguna fuente.', 'Interface y Strategy (permiten pasar objetos falsos)']
 ])}
-${fuera('<p><b>Definiciones estándar</b> para lo que el material solo nombra:</p><ul><li><b>Flexibilidad</b>: facilidad para adaptar el sistema a usos o requisitos nuevos sin rehacerlo.</li><li><b>Escalabilidad</b>: capacidad de crecer (más usuarios, datos o funciones) sin rediseñar. La EHU la usa en el sentido de crecer en funciones: agregar tipos nuevos tocando lo mínimo.</li><li><b>Descomposición</b> (modularidad): dividir un sistema en partes más chicas (subsistemas, módulos, clases) que se puedan entender, construir y cambiar por separado.</li><li><b>Testeabilidad</b>: qué tan fácil es probar el software. Mejora con bajo acoplamiento y con interfaces: si una clase recibe una interfaz (como en Strategy o en el patrón Interface), en una prueba se le puede pasar un objeto falso. Empeora con el estado global, como el de un Singleton.</li></ul>')}
-${clave('Casi todos estos atributos apuntan a lo que Pavón llama <b>diseñar para el cambio</b>: que agregar o cambiar algo toque <b>la menor cantidad posible de código</b>. Los patrones son formas probadas de lograrlo; los antipatrones, formas conocidas de perderlo.')}
-${parcial('En una pregunta sobre estos atributos, separá lo que dice el material de la definición general. Por ejemplo: «La Fachada disminuye el acoplamiento entre un subsistema y sus clientes (Pavón); en general, el acoplamiento mide cuánto depende un módulo de otros».')}`,
-        mem: ['Antipatrón (video): mala práctica típica, lo contrario a una solución estandarizada.', 'La Fachada disminuye el acoplamiento: se cambia el subsistema sin afectar a los clientes (Pavón).', 'Buen diseño: bajo acoplamiento y alta cohesión (definición estándar, fuera del material).', 'Reúso: patrones = diseño; armazones = diseño y código; bibliotecas = código.', 'Cohesión y testeabilidad no aparecen en las fuentes.'],
+${clave('Los patrones son formas probadas de que agregar o cambiar algo toque <b>la menor cantidad posible de código</b>; los antipatrones, formas conocidas de perderlo.')}
+${parcial('En una pregunta sobre estos atributos, separá lo que dice el material de la definición general. Por ejemplo: «La Fachada disminuye el acoplamiento entre un subsistema y sus clientes (Pavón); en general, el acoplamiento mide cuánto depende un módulo de otros».')}
+${extra(`<p><b>De dónde sale cada cosa:</b> el único lugar del material que habla de antipatrones es el video de MitoCode («malas prácticas», escenarios muy comunes que se clasifican como lo contrario a una solución estandarizada). La EHU no usa la palabra, pero el <code>Frame</code> con un <code>addX()</code> por componente encaja con la idea.</p>
+<p><b>Acoplamiento en el material:</b> Pavón, al hablar de la Fachada: «un menor acoplamiento facilita el cambio de los componentes del subsistema sin afectar a sus clientes». Los estructurales, según Pavón y el video, tratan de desacoplar interfaz e implementación. Las definiciones de acoplamiento y cohesión de arriba son de Pressman (independencia funcional), fuera del material.</p>
+<p><b>Los atributos, fuente por fuente:</b></p>
+<ul>
+<li><b>Reúso:</b> la EHU se titula «Reutilización del software». Pavón: los patrones «facilitan la reutilización de diseños y arquitecturas software»; los armazones, del diseño y del código; una biblioteca de clases, del código.</li>
+<li><b>Flexibilidad:</b> sin definición. Los patrones hacen el diseño «flexible y reusable» (EHU); Decorator da más flexibilidad que la herencia estática; Factory Method es más flexible que crear directamente (Pavón).</li>
+<li><b>Escalabilidad:</b> sin definición. Factory Method «facilita la escalabilidad» (con CFactory se suma A3 sin tocar la aplicación) y el problema de Composite se titula «la escalabilidad» (la EHU lo llama «una solución extensible»).</li>
+<li><b>Portabilidad:</b> es una de las consecuencias que hay que evaluar al describir un patrón (Pavón); la Fachada «mejora la independencia de subsistemas y la portabilidad».</li>
+<li><b>Descomposición:</b> no aparece con esa palabra. Están los subsistemas y las capas (la fachada como punto de entrada de cada nivel), las jerarquías todo-parte (Composite) y la programación modular y la modularidad (Pavón).</li>
+<li><b>Testeabilidad y cohesión:</b> no aparecen en ninguna fuente.</li>
+</ul>`)}
+`,
+        mem: ['Antipatrón = mala práctica típica, lo contrario de un patrón (solución estandarizada).', 'Acoplamiento = cuánto depende un módulo de otros · Cohesión = qué tan enfocado está en una tarea (def. general).', 'Buen diseño = bajo acoplamiento + alta cohesión. La Fachada baja el acoplamiento (material).', 'Reúso: patrones = diseño · armazones = diseño y código · bibliotecas = código.', 'Cohesión y testeabilidad no aparecen en las fuentes.'],
         src: 'Video MitoCode; EHU, diap. 2, 29, 45 y 50; Pavón (UCM), diap. 5, 8, 10, 15 y 89-92; definiciones estándar fuera del material (Pressman, GoF)',
         chk: [
-          { id: 'pat10-c1', t: 's', q: '¿Qué es un antipatrón según el video de MitoCode?',
+          { id: 'pat10-c1', t: 's', q: '¿Qué es un antipatrón?',
             o: ['Una mala práctica típica, lo contrario a una solución estandarizada', 'Un patrón de arquitectura que se opone a uno de diseño', 'Un patrón que todavía no fue publicado por el GoF'],
-            w: 'El video los describe como malas prácticas, escenarios muy comunes que se clasifican como lo contrario a una solución estandarizada, que son los patrones.',
-            n: [null, 'El video distingue diseño y arquitectura, pero eso no tiene que ver con los antipatrones.', 'No se trata de patrones nuevos: son prácticas que salen mal.'],
+            w: 'Los antipatrones son malas prácticas, escenarios muy comunes que se clasifican como lo contrario a una solución estandarizada, que son los patrones.',
+            n: [null, 'Patrón de diseño y de arquitectura son niveles distintos, pero eso no tiene que ver con los antipatrones.', 'No se trata de patrones nuevos: son prácticas que salen mal.'],
             src: 'Video MitoCode (~8:39)' },
           { id: 'pat10-c2', t: 's', fuera: true, q: 'En un buen diseño, ¿cómo se busca que sean el acoplamiento y la cohesión?',
             o: ['Acoplamiento bajo y cohesión alta', 'Acoplamiento alto y cohesión alta', 'Acoplamiento bajo y cohesión baja', 'Acoplamiento alto y cohesión baja'],
@@ -789,13 +957,13 @@ ${parcial('En una pregunta sobre estos atributos, separá lo que dice el materia
     preguntas: [
       /* ── pat1: qué es un patrón ── */
       { id: 'pat-01', l: 'pat1', t: 's', dif: 1,
-        q: '¿Quién era Christopher Alexander, autor de la primera definición de patrón que citan las fuentes?',
+        q: '¿Quién era Christopher Alexander, de quien viene la idea de patrón?',
         o: ['Un arquitecto y urbanista', 'Uno de los cuatro autores del GoF', 'El creador del lenguaje Smalltalk', 'Un profesor de la Universidad Complutense'],
-        w: 'La EHU lo presenta como arquitecto y urbanista; Pavón da el año, 1977. La idea de patrón viene de la arquitectura de edificios y ciudades.',
+        w: 'Alexander era arquitecto y urbanista (1977): la idea de patrón viene de la arquitectura de edificios y ciudades.',
         n: [null, 'El GoF son Gamma, Helm, Johnson y Vlissides (1995); Alexander es anterior.', 'Smalltalk aparece en el material por MVC (Krasner y Pope), no por Alexander.', 'El profesor de la UCM es Juan Pavón, autor de una de las fuentes.'],
         src: 'EHU, diap. 3; Pavón (UCM), diap. 6' },
       { id: 'pat-02', l: 'pat1', t: 'm', dif: 1,
-        q: 'Marcá todas las utilidades de los patrones que mencionan las fuentes.',
+        q: 'Marcá todas las utilidades de los patrones.',
         o: ['Capturan la experiencia y la hacen accesible', 'Dan un vocabulario común para comunicarse', 'Ayudan a entender un sistema más rápido', 'Facilitan reestructurar un sistema', 'Garantizan que el programa no tenga errores', 'Evitan tener que relevar los requisitos'],
         c: [0, 1, 2, 3],
         w: 'Pavón (diap. 7-8) da esas cuatro, además de la reutilización y de servir de base a un manual de ingeniería de software. La EHU (diap. 5) coincide en capturar la experiencia y en el lenguaje común.',
@@ -808,30 +976,30 @@ ${parcial('En una pregunta sobre estos atributos, separá lo que dice el materia
         n: [null, 'No se está reestructurando nada: se está comunicando una idea de diseño.', 'Nada en la escena habla de memoria; lo que se gana es comunicación.', 'La inversión de control es una característica de los armazones, no de un nombre compartido.'],
         src: 'Pavón (UCM), diap. 7; EHU, diap. 5' },
       { id: 'pat-04', l: 'pat1', t: 'vf', dif: 2,
-        q: 'Según Pavón, los patrones de diseño están orientados al cambio.',
+        q: 'Los patrones de diseño están orientados al cambio.',
         o: ['Verdadero: hay que diseñar pensando en qué aspectos pueden cambiar', 'Falso: un patrón sirve para congelar el diseño y que no cambie más', 'Falso: los patrones solo sirven en sistemas que ya no van a cambiar'],
         w: 'Pavón: el software cambia; para anticiparse a los cambios en los requisitos hay que diseñar pensando en qué aspectos pueden cambiar, y los patrones de diseño están orientados al cambio.',
         n: [null, 'Es al revés: buscan que el diseño soporte cambios tocando lo mínimo.', 'Pavón y el video dicen lo contrario: los problemas aparecen justamente cuando el software evoluciona.'],
         src: 'Pavón (UCM), diap. 3 y 8' },
       { id: 'pat-05', l: 'pat1', t: 'par', dif: 1,
-        q: 'Uní cada elemento de la descripción de un patrón, según Pavón, con lo que dice.',
+        q: 'Uní cada elemento de la descripción de un patrón con lo que dice.',
         o: [['Nombre e intención', 'Cómo se lo llama y qué busca'], ['Problema y contexto', 'Cuándo conviene aplicarlo'], ['Solución', 'Estructura y un ejemplo de código'], ['Consecuencias', 'Lo que se gana y lo que cuesta'], ['Patrones relacionados', 'Con qué otros patrones se conecta']],
         w: 'Son los cinco elementos de Pavón. Las consecuencias incluyen tiempo, memoria, lenguaje, flexibilidad, extensibilidad y portabilidad.',
         src: 'Pavón (UCM), diap. 15' },
       { id: 'pat-06', l: 'pat1', t: 'caso', dif: 2,
-        q: 'Un equipo heredó un sistema de ventas que nadie quiere tocar: cada cambio rompe algo en otra parte. Cuando se lanzó, hace seis años, funcionaba bien. Según el video de MitoCode, ¿cuándo suelen aparecer estos problemas?',
+        q: 'Un equipo heredó un sistema de ventas que nadie quiere tocar: cada cambio rompe algo en otra parte. Cuando se lanzó, hace seis años, funcionaba bien. ¿Cuándo suelen aparecer estos problemas?',
         o: ['Cuando evoluciona y lo tocan varias personas sin un estándar común', 'Cuando el software recién se crea y todavía tiene pocos usuarios', 'Cuando el equipo usa demasiados patrones desde el primer diseño', 'Cuando el sistema se programa en Java en lugar de otro lenguaje'],
         w: 'El video dice que los problemas no vienen al principio, sino cuando el software evoluciona, necesita implementaciones nuevas y lo tocan más personas que no respetan un estándar de trabajo.',
         n: [null, 'El video dice lo contrario: al principio no suelen aparecer; vienen después.', 'El video atribuye el problema a no haber diseñado con patrones, no a usarlos.', 'El video aclara que la teoría de patrones es universal y sirve en cualquier lenguaje.'],
         src: 'Video MitoCode (0:24-0:56)' },
       { id: 'pat-07', l: 'pat1', t: 's', dif: 2,
-        q: '¿Por qué Pavón dice que un patrón «enseña»?',
+        q: '¿Por qué se dice que un patrón «enseña»?',
         o: ['Porque permite entender cómo adaptarlo a la variante del problema que se tiene', 'Porque trae un curso con ejercicios para aprender a programar en Java', 'Porque obliga a documentar todo el sistema antes de programarlo', 'Porque reemplaza la experiencia del diseñador por una regla fija'],
         w: 'Uno de sus cuatro rasgos: un patrón «enseña», es decir, permite entender cómo adaptarlo a la variante particular del problema donde se quiere aplicar.',
         n: [null, 'No es un curso: es una descripción de una solución de diseño.', 'Documentar con patrones ayuda a entender un sistema, pero no es eso lo que significa «enseña».', 'Es al revés: captura la experiencia para que se pueda adaptar, no es una regla fija.'],
         src: 'Pavón (UCM), diap. 6' },
       { id: 'pat-08', l: 'pat1', t: 's', dif: 2,
-        q: 'La cita de Alexander termina, en la versión de Pavón, «sin siquiera hacerlo de la misma manera dos veces». ¿Qué idea transmite ese final?',
+        q: 'La definición de Alexander dice que la solución se puede usar un millón de veces «sin siquiera hacerlo de la misma manera dos veces». ¿Qué idea transmite ese final?',
         o: ['La solución se reutiliza, pero cada aplicación se adapta al caso', 'La solución se copia siempre idéntica, sin cambiar nada', 'La solución sirve una sola vez y después hay que inventar otra', 'La solución depende del lenguaje en que se programe'],
         w: 'El núcleo de la solución se puede usar un millón de veces, pero cada vez se aplica de una forma un poco distinta, adaptada al contexto.',
         n: [null, 'Contradice la cita: no se hace de la misma manera dos veces.', 'Contradice la cita: la solución se puede usar un millón de veces.', 'Alexander hablaba de arquitectura; además, los patrones son independientes del lenguaje.'],
@@ -875,12 +1043,12 @@ ${parcial('En una pregunta sobre estos atributos, separá lo que dice el materia
         n: [null, 'Avisar cambios no es componer piezas, y una sola instancia no es comunicación.', 'Está invertido: el primero es comunicación y el segundo, creación.', 'Controlar cuántas instancias hay es un problema de creación, no de composición.'],
         src: 'EHU, diap. 8; Pavón (UCM), diap. 16' },
       { id: 'pat-15', l: 'pat2', t: 'ord', dif: 1,
-        q: 'Pavón propone siete pasos para usar un patrón de diseño. Ordená estos seis (se omitió uno), del primero al último.',
+        q: 'Hay siete pasos para usar un patrón de diseño. Ordená estos seis (se omitió uno), del primero al último.',
         o: ['Leer el patrón para tener una visión general', 'Estudiar estructura, participantes y colaboraciones', 'Ver un ejemplo codificado del patrón', 'Elegir nombres significativos para los participantes', 'Definir las clases', 'Implementar las operaciones'],
         w: 'Son seis de los siete pasos de Pavón (falta el sexto, nombrar las operaciones según la aplicación, que va antes de implementarlas).',
         src: 'Pavón (UCM), diap. 18' },
       { id: 'pat-16', l: 'pat2', t: 's', dif: 2,
-        q: 'Según Pavón, ¿en qué se diferencia un patrón de diseño de un armazón?',
+        q: '¿En qué se diferencia un patrón de diseño de un armazón?',
         o: ['El patrón es más abstracto, más chico y menos especializado', 'El patrón ya está programado y se puede ejecutar directamente', 'El patrón siempre pertenece a un dominio de aplicación concreto', 'El patrón incorpora varios armazones en su interior'],
         w: 'Las descripciones de patrones son independientes del lenguaje; un armazón incorpora varios patrones; y los armazones siempre se aplican a un dominio particular.',
         n: [null, 'Eso describe al armazón, no al patrón.', 'Es al revés: el armazón es el que se aplica a un dominio.', 'Es al revés: el armazón incorpora varios patrones.'],
@@ -918,12 +1086,12 @@ ${parcial('En una pregunta sobre estos atributos, separá lo que dice el materia
         n: [null, 'Una lista de socios no es una lista de pacientes: heredar solo para encajar ata las dos clases.', 'Duplicar el método obliga a mantener dos copias del mismo código.', 'Una interfaz vacía marca, pero no le da al método las operaciones para recorrer.'],
         src: 'Elaboración propia sobre EHU, diap. 15-18' },
       { id: 'pat-22', l: 'pat3', t: 'par', dif: 1,
-        q: 'Uní cada patrón fundamental con su utilidad según la EHU.',
+        q: 'Uní cada patrón fundamental con su utilidad.',
         o: [['Delegation', 'Reutilizar una clase sin heredar de ella'], ['Interface', 'Comportamiento independiente de dónde se use'], ['Marker Interface', 'Indicar atributos semánticos de una clase']],
         w: 'Son los tres patrones fundamentales que la EHU agrega, aunque no estén en la tabla del GoF.',
         src: 'EHU, diap. 10-22' },
       { id: 'pat-23', l: 'pat3', t: 'm', dif: 2,
-        q: 'Marcá todas las situaciones en las que la EHU recomienda Delegation.',
+        q: 'Marcá todas las situaciones en las que conviene Delegation.',
         o: ['En lugar de la herencia múltiple', 'Para ocultar métodos que se heredarían', 'Para compartir código que no se puede heredar', 'Para garantizar una única instancia', 'Para recorrer una colección sin conocerla'],
         c: [0, 1, 2],
         w: 'Son las tres ventajas que la EHU le da a Delegation: reemplazar la herencia múltiple, ocultar métodos heredados y compartir código que no se puede heredar.',
@@ -938,15 +1106,15 @@ ${parcial('En una pregunta sobre estos atributos, separá lo que dice el materia
         n: [null, 'Prototype sirve para crear muchas copias de un modelo: es lo contrario de lo que se necesita.', 'Factory Method decide qué clase concreta crear, pero no impide que haya varias instancias.', 'Observer avisa cambios a varios objetos; no controla cuántas instancias hay.'],
         src: 'Elaboración propia sobre EHU, diap. 24; Pavón (UCM), diap. 46' },
       { id: 'pat-25', l: 'pat4', t: 's', dif: 2,
-        q: '¿Por qué la EHU dice que una variable global no alcanza para reemplazar a un Singleton?',
+        q: '¿Por qué una variable global no alcanza para reemplazar a un Singleton?',
         o: ['Porque da acceso al objeto pero no garantiza que se cree una sola vez', 'Porque las variables globales no existen en los lenguajes orientados a objetos', 'Porque una variable global solo puede guardar números y no objetos', 'Porque una variable global obliga a declarar la clase como final'],
         w: 'La EHU lo da como ventaja de Singleton: una variable global no garantiza que solo se instancie una vez. Pavón agrega que la clase misma se encarga de dar el acceso.',
         n: [null, 'Existen; el problema es que no controlan cuántas instancias se crean.', 'Una variable global puede guardar un objeto; lo que no hace es impedir que se cree otro.', 'final es una solución de la EHU contra las subclases clonables, no tiene que ver con las variables globales.'],
         src: 'EHU, diap. 24; Pavón (UCM), diap. 46' },
       { id: 'pat-26', l: 'pat4', t: 'caso', dif: 3,
         q: 'Un sistema de turnos usa un Singleton para la conexión a la base de datos. Abrir la conexión es lento y hay días en que el sistema arranca y nadie la usa. ¿Qué versión conviene?',
-        o: ['La perezosa de Pavón: crear la instancia la primera vez que se pide', 'La anticipada de la EHU: crear la instancia al cargar la clase', 'Un Object Pool con tantas conexiones como pantallas haya', 'Un prototipo de conexión que se clona cada vez que se necesita'],
-        w: 'En la versión de Pavón, getEjemplar() crea la instancia solo si todavía es null: si nadie la pide, la conexión nunca se abre.',
+        o: ['La perezosa: crear la instancia la primera vez que se pide', 'La anticipada: crear la instancia al cargar la clase', 'Un Object Pool con tantas conexiones como pantallas haya', 'Un prototipo de conexión que se clona cada vez que se necesita'],
+        w: 'En la versión perezosa (la de Pavón), el método de acceso crea la instancia solo si todavía es null: si nadie la pide, la conexión nunca se abre.',
         n: [null, 'La anticipada abre la conexión aunque nadie la use: justo lo que se quiere evitar.', 'El escenario pide una sola conexión, no un conjunto de ejemplares.', 'Clonar crearía varias conexiones: se pierde la instancia única.'],
         src: 'Pavón (UCM), diap. 50; EHU, diap. 26' },
       { id: 'pat-27', l: 'pat4', t: 'vf', dif: 2,
@@ -956,7 +1124,7 @@ ${parcial('En una pregunta sobre estos atributos, separá lo que dice el materia
         n: [null, 'Esa es la versión de Pavón, no la de la EHU.', 'final impide heredar, no llamar a métodos estáticos.'],
         src: 'EHU, diap. 27' },
       { id: 'pat-28', l: 'pat4', t: 's', dif: 2,
-        q: 'Según Pavón, ¿cómo crea objetos nuevos una fábrica que trabaja con prototipos?',
+        q: '¿Cómo crea objetos nuevos una fábrica que trabaja con prototipos?',
         o: ['Clonando un objeto prototipo que guarda de cada producto', 'Pidiéndole a una subclase que redefina el método de creación', 'Construyendo el producto paso a paso con un director', 'Devolviendo siempre la misma instancia ya creada'],
         w: 'Pavón: se crea la fábrica concreta inicializada con un objeto prototipo de cada producto, y los nuevos se crean haciendo clones del prototipo.',
         n: [null, 'Eso es Factory Method.', 'Eso es Builder.', 'Eso es Singleton.'],
@@ -975,7 +1143,7 @@ ${parcial('En una pregunta sobre estos atributos, separá lo que dice el materia
         n: [null, null, null, 'Es justo lo que hay que evitar: clonar rompería la unicidad.', 'Eso es Marker Interface, otro patrón.'],
         src: 'EHU, diap. 25-26' },
       { id: 'pat-31', l: 'pat4', t: 's', dif: 2,
-        q: 'Una de las consecuencias de Singleton, según Pavón, es el «espacio de nombres reducido». ¿Qué significa?',
+        q: 'Una de las consecuencias de Singleton es el «espacio de nombres reducido». ¿Qué significa?',
         o: ['Que evita tener que usar variables globales', 'Que obliga a usar nombres cortos para las clases', 'Que impide que la clase tenga más de un método', 'Que reduce la memoria que ocupa el objeto'],
         w: 'Pavón lo explica así: el Singleton evita la necesidad de utilizar variables globales, porque es la clase la que da el acceso a su ejemplar.',
         n: [null, 'No tiene que ver con el largo de los nombres.', 'Un Singleton puede tener todos los métodos que necesite.', 'No habla de memoria, sino de no llenar el programa de variables globales.'],
@@ -1007,7 +1175,7 @@ ${parcial('En una pregunta sobre estos atributos, separá lo que dice el materia
         n: [null, 'Ese es el problema de partida, el que la fábrica resuelve.', 'El método estático en A es la primera solución, que la EHU descarta porque obliga a recompilar.'],
         src: 'EHU, diap. 30-34' },
       { id: 'pat-36', l: 'pat5', t: 's', dif: 2,
-        q: '¿En qué se diferencian Builder y Abstract Factory, según Pavón?',
+        q: '¿En qué se diferencian Builder y Abstract Factory?',
         o: ['Builder construye paso a paso; Abstract Factory se enfoca en familias', 'Builder crea familias; Abstract Factory construye paso a paso', 'Builder usa herencia; Abstract Factory garantiza una sola instancia', 'Builder copia prototipos; Abstract Factory redefine subclases'],
         w: 'Con los dos se pueden construir objetos complejos, pero el objetivo de Builder es construir paso a paso y el énfasis de Abstract Factory son las familias de objetos.',
         n: [null, 'Está invertido.', 'Los dos parametrizan por composición; y una sola instancia es Singleton.', 'Copiar prototipos es Prototype; redefinir subclases es Factory Method.'],
@@ -1018,13 +1186,13 @@ ${parcial('En una pregunta sobre estos atributos, separá lo que dice el materia
         w: 'Son los cinco creacionales del GoF con sus propósitos según Pavón y la EHU.',
         src: 'Pavón (UCM), diap. 23-52; EHU, diap. 24-34' },
       { id: 'pat-38', l: 'pat5', t: 'vf', dif: 2,
-        q: 'Según Pavón, los creacionales que trabajan por composición (Abstract Factory, Builder, Prototype) son más flexibles que Factory Method, pero más complejos.',
+        q: 'Los creacionales que trabajan por composición (Abstract Factory, Builder, Prototype) son más flexibles que Factory Method, pero más complejos.',
         o: ['Verdadero: Factory Method usa herencia y pide una subclase por producto', 'Falso: Factory Method es el más flexible porque no usa herencia', 'Falso: los tres usan herencia, igual que Factory Method'],
         w: 'En la discusión final de los creacionales, Pavón separa la parametrización por herencia (Factory Method) de la parametrización por composición, más flexible pero más compleja de implementar.',
         n: [null, 'Es al revés: Factory Method es justamente el que usa herencia.', 'Los tres trabajan por composición: un objeto conoce qué clases crear.'],
         src: 'Pavón (UCM), diap. 52' },
       { id: 'pat-39', l: 'pat5', t: 's', dif: 1,
-        q: '¿Qué otro nombre tiene Factory Method en las fuentes?',
+        q: '¿Qué otro nombre tiene Factory Method?',
         o: ['Virtual Constructor', 'Kit', 'Handle/Body', 'Policy'],
         w: 'Pavón da como otras denominaciones de Método Factoría: Factory Method y Virtual Constructor.',
         n: [null, 'Kit es otro nombre de Abstract Factory.', 'Handle/Body es otro nombre de Bridge.', 'Policy es otro nombre de Strategy.'],
@@ -1068,7 +1236,7 @@ ${parcial('En una pregunta sobre estos atributos, separá lo que dice el materia
         n: [null, 'Está invertido.', 'Agrupar un subsistema es Facade; crear familias es Abstract Factory.', 'El Adapter puede ser de clase o de objeto; una sola instancia es Singleton.'],
         src: 'Pavón (UCM), diap. 74' },
       { id: 'pat-46', l: 'pat6', t: 'vf', dif: 2,
-        q: 'Según Pavón, una consecuencia de la fachada es que disminuye el acoplamiento entre un subsistema y sus clientes.',
+        q: 'Una consecuencia de la fachada es que disminuye el acoplamiento entre un subsistema y sus clientes.',
         o: ['Verdadero: así se cambian componentes del subsistema sin afectar a los clientes', 'Falso: la fachada aumenta el acoplamiento porque todos dependen de ella', 'Falso: la fachada solo sirve para ahorrar memoria en el subsistema'],
         w: 'Pavón: un menor acoplamiento facilita el cambio de los componentes del subsistema sin afectar a sus clientes; además permite estructurar en capas y reduce dependencias de compilación.',
         n: [null, 'Los clientes pasan a depender de una sola clase en lugar de muchas: el acoplamiento baja.', 'El material no habla de memoria en la fachada; habla de acoplamiento, capas y portabilidad.'],
@@ -1106,7 +1274,7 @@ ${parcial('En una pregunta sobre estos atributos, separá lo que dice el materia
         n: [null, 'Pavón insiste en que la diferencia está en el propósito.', 'Los dos son de ámbito de objeto, y Pavón dice que se combinan.'],
         src: 'Pavón (UCM), diap. 94' },
       { id: 'pat-52', l: 'pat7', t: 'm', dif: 2,
-        q: 'Marcá todas las desventajas que las fuentes le marcan a Composite o a Decorator.',
+        q: 'Marcá todas las desventajas de Composite o de Decorator.',
         o: ['Composite: es difícil restringir los tipos de hijos', 'Decorator: muchos objetos chicos, difíciles de depurar', 'Composite: seguridad frente a flexibilidad en las hojas', 'Decorator: obliga a crear una subclase por combinación', 'Composite: el cliente tiene que distinguir hojas y compuestos'],
         c: [0, 1, 2],
         w: 'Para Composite, las dos fuentes marcan la dificultad de restringir los hijos, y la EHU agrega el dilema seguridad-flexibilidad; Pavón marca para Decorator los muchos objetos chicos, difíciles de entender y depurar.',
@@ -1118,7 +1286,7 @@ ${parcial('En una pregunta sobre estos atributos, separá lo que dice el materia
         w: 'Son los seis estructurales que desarrollan las fuentes; el séptimo del GoF, Flyweight, solo aparece nombrado.',
         src: 'EHU, diap. 36-56; Pavón (UCM), diap. 56-92' },
       { id: 'pat-54', l: 'pat7', t: 's', dif: 2,
-        q: '¿Por qué la EHU califica de «francamente malo» un <code>Frame</code> con los métodos <code>addButton()</code>, <code>addCheckBox()</code> y <code>addTextField()</code>?',
+        q: '¿Por qué es un diseño «francamente malo» un <code>Frame</code> con los métodos <code>addButton()</code>, <code>addCheckBox()</code> y <code>addTextField()</code>?',
         o: ['Porque cada componente nuevo obliga a cambiar Frame: no es extensible', 'Porque Frame queda con una sola instancia en todo el sistema', 'Porque los botones no pueden compartir interfaz con el Frame', 'Porque Java no permite métodos cuyo nombre empiece con add'],
         w: 'Si se quisiera añadir un componente nuevo XXX, habría que cambiar Frame y añadirle addXXX: «nada extensible». Con Composite alcanza con un add() que recibe cualquier componente.',
         n: [null, 'El problema no es cuántas instancias hay, sino la extensibilidad.', 'Con Composite justamente comparten la interfaz Componente.', 'No es una restricción de Java.'],
@@ -1188,7 +1356,7 @@ ${parcial('En una pregunta sobre estos atributos, separá lo que dice el materia
         src: 'Elaboración propia sobre Pavón (UCM), diap. 99-101' },
       { id: 'pat-65', l: 'pat9', t: 'vf', dif: 2,
         q: 'Una desventaja de Strategy es que el cliente tiene que conocer las distintas estrategias para elegir la adecuada.',
-        o: ['Verdadero: Pavón la marca como el inconveniente del patrón', 'Falso: el cliente nunca sabe qué estrategia se está usando', 'Falso: según las fuentes, Strategy no tiene ninguna desventaja'],
+        o: ['Verdadero: es el inconveniente principal del patrón', 'Falso: el cliente nunca sabe qué estrategia se está usando', 'Falso: Strategy es uno de los pocos patrones sin desventajas'],
         w: 'Pavón: «como inconveniente, los clientes tienen que conocer las distintas estrategias para elegir la más apropiada».',
         n: [null, 'Es el cliente el que elige la estrategia, por ejemplo con new Cliente(new StrConcr1()).', 'Pavón le marca ese inconveniente; además, el video dice que todo patrón tiene desventajas en alguna situación.'],
         src: 'Pavón (UCM), diap. 105' },
@@ -1206,7 +1374,7 @@ ${parcial('En una pregunta sobre estos atributos, separá lo que dice el materia
         n: [null, null, null, 'Template varía solo una parte: el esqueleto queda fijo.', 'Las estrategias son clases aparte; el contexto no se subclasifica.'],
         src: 'EHU, diap. 75; Pavón (UCM), diap. 106' },
       { id: 'pat-68', l: 'pat9', t: 'caso', dif: 3,
-        q: 'Un equipo encuentra dos clases que exportan datos, a Excel y a CSV, con métodos casi iguales: solo difieren en cómo se escribe cada fila. Según Pavón, ¿cómo se refactoriza con Template Method?',
+        q: 'Un equipo encuentra dos clases que exportan datos, a Excel y a CSV, con métodos casi iguales: solo difieren en cómo se escribe cada fila. ¿Cómo se refactoriza con Template Method?',
         o: ['Separar lo distinto en una operación nueva y llamarla desde un método template común', 'Definir una interfaz Exportador y que cada clase la implemente con su propio método', 'Hacer que una clase herede de la otra y redefina el método de exportar completo', 'Unir las dos clases en una con un if que pregunte el formato en cada fila'],
         w: 'Pavón describe la refactorización: identificar las diferencias, separarlas en operaciones nuevas y reemplazar el código diferente con un método template que llama a esas operaciones.',
         n: [null, 'Una interfaz común desacopla a quien exporta, pero cada clase sigue teniendo su propia copia del algoritmo: la duplicación queda.', 'Si la subclase redefine el método entero, el código común sigue repetido; con Template Method se redefine solo el paso que cambia.', 'Es el condicional que los patrones de comportamiento buscan evitar: cada formato nuevo obligaría a tocar ese método.'],
@@ -1232,7 +1400,7 @@ ${parcial('En una pregunta sobre estos atributos, separá lo que dice el materia
         n: [null, 'Al hablar de la Fachada, Pavón habla de acoplamiento, no de cohesión.', 'La EHU nombra la escalabilidad, pero no define ninguna de las dos.'],
         src: 'EHU; Pavón (UCM); video MitoCode (revisión de las tres fuentes)' },
       { id: 'pat-72', l: 'pat10', t: 's', dif: 2,
-        q: 'Según Pavón, ¿qué se reutiliza con cada cosa?',
+        q: '¿Qué se reutiliza con un patrón, con un armazón y con una biblioteca?',
         o: ['Patrón: diseño; armazón: diseño y código; biblioteca: código', 'Patrón: código; armazón: diseño; biblioteca: diseño y código', 'Patrón: diseño y código; armazón: código; biblioteca: diseño', 'Patrón: código; armazón: código; biblioteca: diseño'],
         w: 'Pavón: los patrones «facilitan la reutilización de diseños y arquitecturas software» (diap. 6); los armazones soportan la reutilización del diseño y del código (diap. 8 y 13); una biblioteca de clases da reutilización de código (diap. 13).',
         n: [null, 'Está invertido: los patrones no son código.', 'Un patrón es una descripción, no código; y una biblioteca reutiliza código.', 'Un patrón no es código, y un armazón reutiliza también el diseño.'],
@@ -1261,7 +1429,7 @@ ${parcial('En una pregunta sobre estos atributos, separá lo que dice el materia
     tarjetas: [
       ['Patrón (Alexander, 1977)', 'Describe un problema que ocurre una y otra vez y el núcleo de su solución, para poder usarla un millón de veces sin hacerla nunca exactamente igual.', 'pat1'],
       ['Patrón de diseño (Gamma)', 'Descripción de clases y objetos que se comunican, adaptada para resolver un problema de diseño general en un contexto particular.', 'pat1'],
-      ['Cuatro rasgos de un patrón (Pavón)', 'Es una solución a un problema en un contexto, es recurrente, enseña a adaptarlo a la variante del problema y tiene nombre.', 'pat1'],
+      ['Cuatro rasgos de un patrón','Es una solución a un problema en un contexto, es recurrente, enseña a adaptarlo a la variante del problema y tiene nombre.', 'pat1'],
       ['Elementos de un patrón', 'EHU: nombre, problema y solución. Pavón: nombre e intención, problema y contexto, solución (estructura y código), consecuencias y patrones relacionados.', 'pat1'],
       ['GoF', 'Gang of Four: Gamma, Helm, Johnson y Vlissides, autores de Design Patterns (1995), el catálogo de 23 patrones de diseño.', 'pat1'],
       ['Las tres categorías del GoF', 'De creación (crear e inicializar objetos), estructurales (componer clases y objetos) y de comportamiento (interacción y reparto de responsabilidades).', 'pat2'],
@@ -1299,7 +1467,7 @@ ${parcial('En una pregunta sobre estos atributos, separá lo que dice el materia
       ['Template Method vs. Strategy', 'Template: herencia, varía una parte del algoritmo. Strategy: delegación, varía todo el algoritmo y se puede cambiar en ejecución.', 'pat9'],
       ['Antipatrón', 'Mala práctica típica, «lo contrario a una solución estandarizada» (video de MitoCode). Las fuentes no dan ejemplos con nombre.', 'pat10'],
       ['Acoplamiento y cohesión (fuera del material)', 'Acoplamiento: cuánto depende un módulo de otros. Cohesión: qué tan enfocado está en una sola tarea. Se busca bajo acoplamiento y alta cohesión.', 'pat10'],
-      ['Fachada y acoplamiento', 'Pavón: la fachada disminuye el acoplamiento entre un subsistema y sus clientes; así se cambian componentes del subsistema sin afectarlos.', 'pat10'],
+      ['Fachada y acoplamiento', 'La fachada disminuye el acoplamiento entre un subsistema y sus clientes; así se cambian componentes del subsistema sin afectarlos.', 'pat10'],
       ['Testeabilidad (fuera del material)', 'Qué tan fácil es probar el software. Mejora con bajo acoplamiento e interfaces (se pasan objetos falsos); empeora con estado global, como un Singleton.', 'pat10']
     ],
 

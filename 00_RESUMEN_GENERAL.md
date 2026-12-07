@@ -24,7 +24,7 @@ TGS (qué es un sistema)
 ## 1. Teoría General de Sistemas (TGS)
 
 ### En pocas palabras
-Un **sistema** es un conjunto de elementos que **interactúan de forma organizada** y forman una **unidad** con un fin. La TGS propone estudiar la realidad **como totalidades** y no desarmándola en partes aisladas: lo importante son las **relaciones** entre las partes. La frase que la resume: **"el todo es más que la suma de las partes"** (Aristóteles).
+La **TGS (Teoría General de Sistemas)** es una forma de estudiar la realidad mirando el **todo** y las **relaciones** entre sus partes, en lugar de estudiar cada parte aislada. Un **sistema** es un conjunto de elementos que **interactúan de forma organizada** y forman una **unidad** con un fin. La TGS propone estudiar la realidad **como totalidades** y no desarmándola en partes aisladas: lo importante son las **relaciones** entre las partes. La frase que la resume: **"el todo es más que la suma de las partes"** (Aristóteles).
 
 ### Ideas clave
 **Origen**

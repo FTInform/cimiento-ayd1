@@ -6,37 +6,46 @@
 TEMA({
   id: 'cal', n: 7, t: 'Gestión de calidad y auditoría',
   c: 'QA vs. QC, normas ISO, CMMI, pruebas, auditoría y certificación',
-  pp: 'La gestión de calidad asegura que el software cumpla requisitos, expectativas y estándares: se planifica la calidad, se la asegura en el proceso (QA, preventivo) y se la controla en el producto (QC, detectivo). Normas ISO y CMMI dan el marco; las pruebas y las auditorías aportan la evidencia.',
+  pp: 'La <b>gestión de calidad</b> es el conjunto de actividades para que el software cumpla sus requisitos, lo que espera el cliente y los estándares. Tiene tres partes —<b>planificar</b> la calidad, <b>asegurarla</b> en el proceso (QA) y <b>controlarla</b> en el producto (QC)— y se apoya en normas ISO, CMMI, pruebas y auditorías.',
 
   lecciones: [
     /* ───────────────────────── Lección 1 ───────────────────────── */
     { id: 'cal1',
-      t: 'Gestión de calidad: planificación, QA y QC',
-      min: 7,
-      pp: 'La gestión de calidad tiene tres partes: planificar qué calidad se quiere y cómo lograrla, asegurar que los procesos se sigan (QA, preventivo) y controlar que el producto cumpla (QC, detectivo).',
-      obj: ['Explicar las tres partes de la gestión de calidad y qué pregunta responde cada una', 'Distinguir aseguramiento (QA) de control de calidad (QC) según sobre qué actúan y cuál es su enfoque', 'Clasificar una actividad concreta (auditoría, prueba, capacitación, plan de pruebas) como planificación, QA o QC'],
-      html: `<p>La <b>gestión de calidad</b> es el conjunto de actividades que buscan que un producto o servicio cumpla con tres cosas: los <b>requisitos establecidos</b>, las <b>expectativas del cliente</b> y los <b>estándares definidos</b>. En el desarrollo de software, eso se traduce en <b>prevenir errores</b>, <b>detectar problemas temprano</b> y llegar a un producto final <b>confiable, mantenible y adecuado</b> para lo que se pensó.</p>
-<p>El resumen de cátedra la divide en tres partes:</p>
-${tabla(['', 'Planificación', 'Aseguramiento (QA)', 'Control (QC)'], [
-  ['<b>Sobre qué</b>', 'Los objetivos de calidad del proyecto', 'El <b>proceso</b>', 'El <b>producto</b>'],
-  ['<b>Enfoque</b>', 'Antes y al inicio del proyecto', '<b>Preventivo</b>', '<b>Detectivo</b>'],
-  ['<b>Pregunta</b>', '¿Qué calidad queremos y cómo la vamos a lograr?', '¿Estamos usando bien los procesos definidos?', '¿El producto cumple los requisitos y estándares?'],
-  ['<b>Actividades típicas</b>', 'Planes de calidad, normas, métricas, pruebas a hacer, riesgos', 'Revisiones, auditorías, capacitación, mejora continua', 'Pruebas, inspección, registro y corrección de defectos']
+      t: 'Qué es la gestión de calidad: planificación, QA y QC',
+      min: 6,
+      pp: 'La <b>gestión de calidad</b> es el conjunto de actividades que buscan que un producto cumpla sus requisitos, lo que espera el cliente y los estándares. Tiene tres partes: <b>planificar</b> la calidad, <b>asegurarla</b> en el proceso (QA, que previene) y <b>controlarla</b> en el producto (QC, que detecta).',
+      obj: ['Decir qué es la gestión de calidad y nombrar sus tres partes.', 'Distinguir QA de QC: sobre qué actúa cada uno y qué enfoque tiene.', 'Clasificar una actividad concreta como planificación, QA o QC.'],
+      html: `
+${def('<p><b>La gestión de calidad es</b> el conjunto de actividades que buscan que un producto o servicio cumpla tres cosas: los <b>requisitos</b> establecidos, las <b>expectativas del cliente</b> y los <b>estándares</b> definidos.</p>')}
+<p>En software, eso quiere decir: <b>prevenir</b> errores, <b>detectar</b> los problemas temprano y entregar un producto <b>confiable</b>, fácil de mantener y adecuado para lo que se pensó.</p>
+${ej('Un restaurante. Antes de abrir, decide el menú, las recetas y las reglas de higiene: eso es <b>planificar</b>. Durante el servicio, el encargado mira que los cocineros sigan las recetas y las reglas: eso es <b>asegurar</b> el proceso (QA). Antes de que salga cada plato, alguien lo prueba: eso es <b>controlar</b> el producto (QC).')}
+<h3>Las tres partes</h3>
+${tabla(['Parte', 'Sobre qué actúa · enfoque', 'Pregunta que responde', 'Para qué sirve / ejemplo'], [
+  ['<b>Planificación</b>', 'Los objetivos de calidad · <b>antes y al inicio</b> del proyecto', '¿Qué calidad queremos y cómo la vamos a lograr?', 'Fijar el rumbo. Ej.: elegir normas, fijar métricas, decidir qué pruebas se harán.'],
+  ['<b>Aseguramiento (QA)</b>', 'El <b>proceso</b> · <b>preventivo</b>', '¿Estamos usando bien los procesos definidos?', 'Evitar que aparezcan defectos. Ej.: revisar procesos, auditorías, capacitación.'],
+  ['<b>Control (QC)</b>', 'El <b>producto</b> · <b>detectivo</b>', '¿El producto cumple los requisitos y estándares?', 'Encontrar los defectos. Ej.: ejecutar pruebas, inspeccionar, registrar defectos.']
 ])}
+${clave('<b>QA = proceso = prevenir.</b> <b>QC = producto = detectar.</b> Si la actividad revisa <em>cómo se trabaja</em>, es QA; si revisa <em>lo que se construyó</em>, es QC.')}
+${pensa('Clasificá estas tres tareas: (a) decidir al inicio qué pruebas se van a hacer; (b) revisar si los equipos cumplen el procedimiento de revisión de código; (c) ejecutar los casos de prueba de la versión nueva.', '(a) <b>Planificación</b>: todavía no verifica nada, fija de antemano cómo se va a lograr la calidad. (b) <b>QA</b>: mira si se sigue el proceso. (c) <b>QC</b>: revisa el producto para encontrar defectos.')}
 <h3>Planificación de la calidad</h3>
-<p>Es decidir <b>qué requisitos y estándares de calidad</b> hay que cumplir y <b>cómo</b> se van a alcanzar. Se hace sobre todo <b>antes y durante las primeras etapas</b> del proyecto. Sus actividades: identificar los requisitos de calidad, definir las normas a usar, establecer métricas e indicadores, definir procedimientos y responsables, decidir qué pruebas se harán, armar los planes de calidad e identificar los riesgos de calidad.</p>
+<p><b>Planificar la calidad es</b> decidir <b>qué</b> requisitos y estándares de calidad hay que cumplir y <b>cómo</b> se van a alcanzar. Se hace antes y en las primeras etapas del proyecto: si se decide tarde, ya se estuvo construyendo sin ese criterio.</p>
 <h3>Aseguramiento de la calidad (QA)</h3>
-<p>QA mira el <b>proceso</b>: se ocupa de que los procesos con los que se desarrolla el software sean <b>adecuados</b> y se <b>sigan correctamente</b>. Su enfoque es <b>preventivo</b>: si el proceso es bueno y se respeta, es menos probable que aparezcan defectos. Actividades: revisiones de procesos y de documentación, <b>auditorías</b>, definición y seguimiento de estándares, evaluación de procesos, <b>capacitación</b>, análisis de métricas y <b>mejora continua</b>.</p>
-${ej('La organización decide que todo código pase por una revisión antes de incorporarse al proyecto. Revisar el código es una tarea del equipo; <b>verificar que esa regla se esté cumpliendo</b> es QA.')}
+<p><b>QA es</b> verificar que los <b>procesos</b> con que se hace el software sean adecuados y se <b>sigan</b> bien. Es <b>preventivo</b>: si se trabaja bien, es menos probable que aparezcan defectos.</p>
+${ej('La empresa tiene una regla: todo código se revisa antes de sumarlo al proyecto. Revisar el código es tarea del equipo. <b>Verificar que los equipos cumplan esa regla</b> es QA.')}
 ${pensa('¿Por qué decimos que QA es preventivo si no revisa el producto?', 'Porque actúa antes de que aparezcan los defectos: si los procesos son adecuados y se respetan, es menos probable que el producto salga con errores. QA no busca defectos en el producto; cuida que la forma de trabajar no los genere.')}
 <h3>Control de calidad (QC)</h3>
-<p>QC mira el <b>producto</b> ya obtenido: lo verifica para encontrar <b>errores, defectos o incumplimientos</b> de los requisitos. Su enfoque es <b>detectivo</b>. Actividades: ejecutar pruebas, inspeccionar el software, revisar resultados, detectar y registrar defectos, corregir errores y verificar los resultados.</p>
-${clave('<b>QA = proceso = prevenir.</b> <b>QC = producto = detectar.</b> Si la actividad revisa <em>cómo se trabaja</em>, es QA; si revisa <em>lo que se construyó</em>, es QC.')}
-${pensa('Si una empresa hiciera solo QC y nada de QA, ¿qué le pasaría?', 'Encontraría defectos, pero siempre después de construir y probablemente los mismos una y otra vez: nadie revisaría si la forma de trabajar los está provocando. Corregiría el producto sin atacar la causa en el proceso.')}
-${ojo('Las <b>auditorías</b> son una actividad de <b>QA</b>, no de QC: verifican que se trabaje según lo establecido. Y las <b>pruebas</b> son de <b>QC</b>. También es QA la <b>capacitación</b>, aunque no «revise» nada.')}
-${pensa('Dá un ejemplo de una actividad de <b>planificación</b> de la calidad y explicá por qué no es QA ni QC.', 'Por ejemplo, decidir al inicio del proyecto qué pruebas se van a hacer y qué métricas se van a usar. No es QA ni QC porque no verifica nada todavía: fija de antemano qué calidad se quiere y cómo se la va a alcanzar.')}
-${parcial('Si te piden diferenciar QA y QC, compará en tres ejes: <b>sobre qué</b> actúa (proceso / producto), <b>enfoque</b> (preventivo / detectivo) y <b>un ejemplo</b> de actividad de cada uno (auditoría / ejecución de pruebas).')}`,
-      mem: ['Gestión de calidad = planificación + aseguramiento (QA) + control (QC).', 'Planificación: antes y al inicio; qué estándares, métricas, pruebas y riesgos.', 'QA: proceso, preventivo. ¿Usamos bien los procesos?', 'QC: producto, detectivo. ¿El producto cumple?', 'Auditorías y capacitación → QA. Pruebas e inspección → QC.'],
+<p><b>QC es</b> revisar el <b>producto</b> ya hecho para encontrar errores, defectos o incumplimientos de los requisitos. Es <b>detectivo</b>: encuentra los problemas que ya están.</p>
+${ojo('Las <b>auditorías</b> son de <b>QA</b>, no de QC: verifican que se trabaje según lo establecido. La <b>capacitación</b> también es QA, aunque no revise nada. Las <b>pruebas</b> son de <b>QC</b>. Y con las métricas: <b>fijarlas</b> es planificación; <b>analizarlas</b> para mejorar el proceso es QA.')}
+${pensa('Si una empresa hiciera solo QC y nada de QA, ¿qué le pasaría?', 'Encontraría defectos, pero siempre después de construir, y probablemente los mismos una y otra vez: nadie revisaría si la forma de trabajar los está provocando. Corregiría el producto sin atacar la causa en el proceso.')}
+${parcial('Si te piden diferenciar QA y QC, compará en tres ejes: <b>sobre qué</b> actúa (proceso / producto), <b>enfoque</b> (preventivo / detectivo) y <b>un ejemplo</b> de actividad de cada uno (auditoría / ejecución de pruebas).')}
+${extra(`<p><b>Las actividades de cada parte, completas:</b></p>
+${tabla(['Parte', 'Actividades'], [
+  ['Planificación', 'Identificar los requisitos de calidad · definir las normas o estándares a usar · establecer métricas e indicadores · definir procedimientos y responsables · decidir qué pruebas se harán · armar los planes de calidad · identificar los riesgos de calidad.'],
+  ['Aseguramiento (QA)', 'Revisar procesos y documentación · hacer auditorías · definir estándares y seguir su cumplimiento · evaluar procesos · capacitar · analizar métricas · mejora continua.'],
+  ['Control (QC)', 'Ejecutar pruebas · inspeccionar el software · revisar resultados · detectar y registrar defectos · corregir errores · verificar los resultados.']
+])}`)}
+`,
+      mem: ['Gestión de calidad = planificar + asegurar (QA) + controlar (QC).', 'Planificación = antes y al inicio = qué normas, métricas, pruebas y riesgos.', 'QA = proceso = prevenir. ¿Usamos bien los procesos?', 'QC = producto = detectar. ¿El producto cumple?', 'Auditoría y capacitación → QA · pruebas e inspección → QC.'],
       src: 'Resumen de cátedra (Calidad), secciones 1 a 4; resumen general, tema 7',
       chk: [
         { id: 'cal1-c1', t: 's', q: '¿Sobre qué actúa el aseguramiento de la calidad (QA)?',
@@ -60,27 +69,61 @@ ${parcial('Si te piden diferenciar QA y QC, compará en tres ejes: <b>sobre qué
     { id: 'cal2',
       t: 'Normas ISO para la calidad',
       min: 6,
-      pp: 'Las normas ISO son estándares internacionales. ISO 9000 da los fundamentos, ISO 9001 los requisitos para certificar un sistema de gestión de calidad, ISO/IEC 12207 organiza los procesos del ciclo de vida del software e ISO/IEC 25010 evalúa la calidad del producto.',
-      obj: ['Asociar cada norma del material (ISO 9000, 9001, 12207, 25010) con lo que regula', 'Explicar por qué la norma que se certifica es la ISO 9001 y no la ISO 9000', 'Elegir la norma adecuada para una necesidad concreta: certificar, organizar procesos o evaluar un producto', 'Relacionar las características de la ISO/IEC 25010 con los requisitos no funcionales'],
-      html: `<p>Las <b>normas ISO</b> son estándares internacionales que publica la <em>International Organization for Standardization</em> para fijar criterios y buenas prácticas en distintas áreas. En gestión de calidad, una de las familias más importantes es <b>ISO 9000</b>. Para el software, el material suma dos normas ISO/IEC más.</p>
-${tabla(['Norma', 'Para qué sirve', 'Qué contiene'], [
-  ['<b>ISO 9000</b>', 'Fundamentos de los sistemas de gestión de calidad', 'Principios, conceptos básicos y terminología (vocabulario).'],
-  ['<b>ISO 9001</b>', '<b>Certificar</b> un sistema de gestión de calidad', 'Requisitos para demostrar que la organización puede cumplir lo que pide el cliente y la ley, gestionar sus procesos, evaluar riesgos y oportunidades, medir resultados y mejorar continuamente.'],
-  ['<b>ISO/IEC 12207</b>', '<b>Procesos del ciclo de vida</b> del software', 'Un marco para organizar procesos de adquisición, desarrollo, operación, mantenimiento, gestión y soporte.'],
-  ['<b>ISO/IEC 25010</b>', 'Evaluar la <b>calidad del producto</b> de software', 'Características: adecuación funcional, eficiencia del desempeño, compatibilidad, usabilidad, fiabilidad, seguridad, mantenibilidad y portabilidad.']
+      pp: 'Una <b>norma ISO</b> es un estándar internacional que fija criterios y buenas prácticas. Para la calidad del software importan cuatro: <b>ISO 9000</b> (el vocabulario), <b>ISO 9001</b> (la que se certifica), <b>ISO/IEC 12207</b> (los procesos del ciclo de vida) e <b>ISO/IEC 25010</b> (la calidad del producto).',
+      obj: ['Decir para qué sirve cada norma: 9000, 9001, 12207 y 25010.', 'Explicar por qué se certifica la ISO 9001 y no la ISO 9000.', 'Elegir la norma adecuada para una necesidad y relacionar la 25010 con los requisitos no funcionales.'],
+      html: `
+${def('<p><b>Una norma ISO es</b> un estándar internacional: un documento que fija criterios y buenas prácticas para un área. Las publica la ISO (<em>International Organization for Standardization</em>).</p>')}
+<p>Sirven para que todos midan con la misma vara. En calidad, la familia más importante es la <b>ISO 9000</b>. Para el software se suman dos normas <b>ISO/IEC</b>.</p>
+${ej('Es como el reglamento del fútbol: como vale en todo el mundo, un partido en Rosario y uno en Tokio se juegan igual. Con una norma pasa lo mismo: una empresa de acá y una de afuera se evalúan con los mismos criterios.')}
+<h3>Las cuatro normas que tenés que saber</h3>
+${tabla(['Norma', 'Qué es', 'Para qué sirve / ejemplo'], [
+  ['<b>ISO 9000</b>', 'Los <b>fundamentos</b> de la gestión de calidad: principios, conceptos y vocabulario.', 'Que todos usen las mismas palabras. <b>No se certifica.</b>'],
+  ['<b>ISO 9001</b>', 'Los <b>requisitos</b> que tiene que cumplir un sistema de gestión de calidad.', '<b>Certificar</b> a la organización. Ej.: una consultora muestra a sus clientes que está certificada ISO 9001.'],
+  ['<b>ISO/IEC 12207</b>', 'Un marco de los <b>procesos del ciclo de vida</b> del software: adquisición, desarrollo, operación, mantenimiento, gestión y soporte.', 'Ordenar cómo se compra, se hace, se usa y se mantiene el software. Ej.: que todas las áreas de una empresa sigan el mismo esquema.'],
+  ['<b>ISO/IEC 25010</b>', 'Un modelo de <b>calidad del producto</b> de software, con ocho características.', 'Evaluar un programa concreto. Ej.: ver si una app es fácil de usar, no falla y se puede pasar a otro servidor.']
 ])}
-${clave('Una forma de ordenarlas: <b>9000</b> = el vocabulario · <b>9001</b> = el certificado · <b>12207</b> = los procesos del ciclo de vida · <b>25010</b> = el producto.')}
-${pensa('¿Por qué no tiene sentido decir que una empresa «se certificó en ISO 9000»?', 'Porque la ISO 9000 da fundamentos y vocabulario: no fija requisitos contra los que se pueda auditar. Los requisitos para certificar un sistema de gestión de calidad están en la ISO 9001, que pertenece a esa familia.')}
-<h3>ISO 9001 en detalle</h3>
-<p>Es la norma más importante de la familia para la <b>certificación</b>. Pide que la organización tenga un <b>sistema de gestión de calidad</b> capaz de cumplir requisitos del cliente y requisitos legales, gestionar sus procesos, evaluar riesgos y oportunidades, medir y mejorar. Es la norma que se usa como ejemplo en el <b>proceso de certificación</b> (lección 5).</p>
-<h3>ISO/IEC 25010 y los requisitos</h3>
-<p>Las ocho características de la 25010 son, en la práctica, <b>atributos de calidad</b> del producto. Por eso se conectan con el tema de requerimientos: los <b>requisitos no funcionales</b> y los atributos de calidad de la ERS (sección 3.5 de la IEEE 830) hablan de lo mismo; la sección 3.5 nombra fiabilidad, mantenibilidad, portabilidad y seguridad, que también están en la 25010.</p>
-${pensa('Un requisito dice «el sistema debe poder instalarse tanto en Windows como en Linux». ¿Con qué característica de la 25010 se relaciona y qué tipo de requisito es?', 'Con la <b>portabilidad</b>. Es un requisito no funcional: no describe una función del sistema, sino un atributo de calidad del producto.')}
-${ojo('<b>12207 vs. 25010:</b> la 12207 mira los <b>procesos</b> (cómo se adquiere, desarrolla, opera y mantiene el software); la 25010 mira el <b>producto</b> (qué tan usable, fiable o portable es). Y la que se certifica es la <b>9001</b>, no la 9000.')}
-${pensa('Si una empresa tiene certificado ISO 9001, ¿eso garantiza que cada uno de sus programas sea usable y fiable?', 'No necesariamente. La 9001 certifica el <b>sistema de gestión de calidad</b> de la organización (procesos, riesgos, medición, mejora); la calidad de un producto concreto se evalúa con un modelo de producto como la 25010.')}
-<h3>Otras normas que aparecen en el material</h3>
-<p>El artículo de Testing IT sobre auditoría de software menciona además: <b>ISO/IEC 27001</b> (seguridad de la información), <b>IEEE 730</b> (aseguramiento de calidad del software), el <b>GDPR</b> y las leyes locales (protección de datos) y la certificación <b>ISTQB</b> (en pruebas). Solo se nombran; el material no las desarrolla.</p>`,
-      mem: ['ISO 9000: fundamentos y vocabulario.', 'ISO 9001: requisitos para certificar un sistema de gestión de calidad.', 'ISO/IEC 12207: procesos del ciclo de vida (adquisición, desarrollo, operación, mantenimiento, soporte).', 'ISO/IEC 25010: calidad del producto, 8 características.', 'ISO/IEC 27001: seguridad de la información.'],
+${clave('<b>9000</b> = el vocabulario · <b>9001</b> = el certificado · <b>12207</b> = los procesos del ciclo de vida · <b>25010</b> = el producto.')}
+${pensa('¿Por qué no tiene sentido decir que una empresa «se certificó en ISO 9000»?', 'Porque la ISO 9000 da fundamentos y vocabulario: no fija requisitos contra los que se pueda auditar. Los requisitos para certificar están en la <b>ISO 9001</b>, que es de esa misma familia.')}
+<h3>ISO 9001: la que se certifica</h3>
+<p>Es la norma más importante de la familia para la <b>certificación</b>. Pide que la organización tenga un <b>sistema de gestión de calidad</b> capaz de:</p>
+<ul>
+<li>cumplir los requisitos del <b>cliente</b> y los requisitos <b>legales</b>;</li>
+<li>gestionar sus <b>procesos</b>;</li>
+<li>evaluar <b>riesgos y oportunidades</b>;</li>
+<li><b>medir</b> resultados y <b>mejorar</b> continuamente.</li>
+</ul>
+<p>Cómo se consigue el certificado se ve en la lección de auditoría y certificación.</p>
+<h3>ISO/IEC 25010: la calidad del producto</h3>
+<p>Sus ocho características son <b>atributos de calidad</b> del producto:</p>
+${tabla(['Característica', 'En palabras simples', 'Ejemplo (app de reservas de un club)'], [
+  ['Adecuación funcional', 'Hace las funciones que se necesitan, y bien.', 'Permite reservar, cambiar y cancelar una cancha.'],
+  ['Eficiencia del desempeño', 'Responde rápido y usa bien los recursos.', 'Muestra las canchas libres en un par de segundos, aunque haya muchos socios conectados.'],
+  ['Compatibilidad', 'Convive e intercambia datos con otros sistemas.', 'Se conecta con el sistema de cobro de cuotas.'],
+  ['Usabilidad', 'Es fácil de usar.', 'Un socio nuevo reserva sin pedir ayuda.'],
+  ['Fiabilidad', 'Funciona sin fallas cuando se la necesita.', 'No se cae el sábado a la mañana, cuando más se usa.'],
+  ['Seguridad', 'Protege la información de accesos no autorizados.', 'Un socio no puede ver los datos de pago de otro.'],
+  ['Mantenibilidad', 'Es fácil de modificar y corregir.', 'Sumar un deporte nuevo no obliga a rehacer la app.'],
+  ['Portabilidad', 'Se puede llevar a otro entorno.', 'Se puede pasar a otro servidor sin reescribirla.']
+])}
+<p>Por eso la 25010 se conecta con <b>requerimientos</b>: casi todas sus características (todas menos la adecuación funcional) son lo que piden los <b>requisitos no funcionales</b>. La sección 3.5 de la ERS (IEEE 830, atributos del sistema) nombra fiabilidad, mantenibilidad, portabilidad y seguridad, que también están en la 25010.</p>
+${pensa('Un requisito dice «el sistema debe poder instalarse tanto en Windows como en Linux». ¿Con qué característica de la 25010 se relaciona y qué tipo de requisito es?', 'Con la <b>portabilidad</b>. Es un requisito <b>no funcional</b>: no describe una función del sistema, sino un atributo de calidad del producto.')}
+<h3>Las que se confunden</h3>
+${tabla(['Se confunden', 'Diferencia', 'Ejemplo'], [
+  ['ISO 9000 vs. ISO 9001', 'La 9000 da el vocabulario; la 9001 fija los requisitos y es la que se certifica.', 'Se dice «certificado ISO 9001», no «certificado ISO 9000».'],
+  ['ISO/IEC 12207 vs. ISO/IEC 25010', 'La 12207 mira los <b>procesos</b> (cómo se adquiere, desarrolla, opera y mantiene el software); la 25010 mira el <b>producto</b> (qué tan usable, fiable o portable es).', 'Ordenar cómo se mantiene el software → 12207. Medir si una app es usable → 25010.'],
+  ['ISO 9001 vs. ISO/IEC 25010', 'La 9001 evalúa a la <b>organización</b> (su sistema de gestión); la 25010, a un <b>producto</b>.', 'Certificar a la empresa → 9001. Evaluar su app de turnos → 25010.']
+])}
+${pensa('Si una empresa tiene certificado ISO 9001, ¿eso garantiza que cada uno de sus programas sea usable y fiable?', 'No necesariamente. La 9001 certifica el <b>sistema de gestión de calidad</b> de la organización (procesos, riesgos, medición, mejora). La calidad de un producto concreto se evalúa con un modelo de producto como la <b>25010</b>.')}
+${extra(`<p><b>Otras normas que se nombran</b> junto a la auditoría de software. Solo se nombran; el material no las desarrolla:</p>
+<ul>
+<li><b>ISO/IEC 27001:</b> seguridad de la información.</li>
+<li><b>IEEE 730:</b> aseguramiento de calidad del software.</li>
+<li><b>GDPR</b> y leyes locales: protección de datos personales.</li>
+<li><b>ISTQB:</b> certificación en pruebas de software.</li>
+</ul>
+<p>En esa misma lista aparece la <b>ISO/IEC 25010</b>, como referencia de calidad del producto.</p>`)}
+`,
+      mem: ['ISO 9000 = fundamentos y vocabulario (no se certifica).', 'ISO 9001 = requisitos para certificar el sistema de gestión de calidad.', 'ISO/IEC 12207 = procesos del ciclo de vida del software.', 'ISO/IEC 25010 = calidad del producto (8 características) ↔ requisitos no funcionales.', 'ISO/IEC 27001 = seguridad de la información.'],
       src: 'Resumen de cátedra (Calidad), sección 5; Testing IT: Auditoría de software; resumen general (conexiones)',
       chk: [
         { id: 'cal2-c1', t: 's', q: '¿Qué norma de la familia ISO 9000 se usa para certificar un sistema de gestión de calidad?',
@@ -95,42 +138,55 @@ ${pensa('Si una empresa tiene certificado ISO 9001, ¿eso garantiza que cada uno
           src: 'Resumen de cátedra (Calidad)' },
         { id: 'cal2-c3', t: 'comp', q: 'La norma ISO/IEC ___ trata la seguridad de la información.',
           o: ['27001', '25010', '12207'],
-          w: 'El artículo de Testing IT ubica a la ISO/IEC 27001 como la norma de seguridad de la información.',
+          w: 'La ISO/IEC 27001 es la norma de seguridad de la información; se nombra junto a la auditoría de software.',
           n: [null, 'La 25010 incluye la seguridad como característica del producto, pero es el modelo de calidad de producto.', 'La 12207 trata los procesos del ciclo de vida.'],
           src: 'Testing IT: Auditoría de software' }
       ] },
 
     /* ───────────────────────── Lección 3 ───────────────────────── */
     { id: 'cal3',
-      t: 'CMMI: modelo de madurez de procesos',
-      min: 8,
-      pp: 'CMMI es un modelo de buenas prácticas para evaluar y mejorar la madurez de los procesos de una organización. No es un proceso sino un mapa. Tiene cinco niveles: Inicial, Gestionado, Definido, Gestionado cuantitativamente y Optimizado.',
-      obj: ['Explicar por qué CMMI es un modelo y no un proceso, usando la analogía de la maqueta', 'Ordenar los cinco niveles de madurez y decir qué agrega cada uno respecto del anterior', 'Ubicar a una organización descrita en un nivel de CMMI y justificarlo con sus características', 'Diferenciar un área de proceso de un proceso de la organización'],
-      html: `<p><b>CMMI</b> significa <em>Capability Maturity Model Integration</em> (integración de modelos de madurez de capacidades). Es un <b>conjunto de modelos de mejores prácticas</b> que sirve para <b>evaluar y mejorar</b> la capacidad y madurez de los procesos de una organización: muestra qué tan <b>definidos, gestionados y optimizados</b> están.</p>
-<p>Lo desarrollaron especialistas de la industria, del gobierno y del <b>SEI</b> (<em>Software Engineering Institute</em>). Luego el SEI transfirió los derechos al <b>CMMI Institute</b>, que hoy lo opera y comercializa.</p>
+      t: 'CMMI: qué tan maduros son los procesos',
+      min: 7,
+      pp: '<b>CMMI</b> es un modelo de buenas prácticas que sirve para medir qué tan maduros son los procesos de una organización y orientar cómo mejorarlos. Tiene cinco niveles: Inicial, Gestionado, Definido, Gestionado cuantitativamente y Optimizado.',
+      obj: ['Decir qué es CMMI y por qué es un modelo y no un proceso.', 'Ordenar los cinco niveles y decir qué agrega cada uno.', 'Ubicar a una organización en un nivel a partir de una descripción.'],
+      html: `
+${def('<p><b>CMMI es</b> un conjunto de buenas prácticas para <b>evaluar y mejorar la madurez</b> de los procesos de una organización, y así obtener mejores productos. Muestra qué tan <b>definidos, gestionados y optimizados</b> están sus procesos.</p><p>La sigla viene del inglés <em>Capability Maturity Model Integration</em> (integración de modelos de madurez de capacidades).</p>')}
+<p>La <b>madurez</b> de una organización es su capacidad de <b>administrar riesgos</b>. Cuanto más madura, más probable es que cumpla lo que promete y entregue calidad.</p>
+<p>Se nota bajo presión. Ante un plazo que se acorta, una organización <b>madura</b> responde con calma, se adapta y sigue. Una <b>inmadura</b> entra en pánico, sigue los procedimientos sin criterio o los abandona.</p>
+${ej('Dos parrillas. En una, todo depende de que venga el parrillero estrella: si falta, sale cualquier cosa. En la otra hay recetas escritas, todos las siguen, se mide cuánto tarda cada pedido y se corrige lo que falla. La segunda es más <b>madura</b>: sus resultados no dependen de una sola persona.')}
+<p>Lo creó el <b>SEI</b> (<em>Software Engineering Institute</em>) junto con especialistas de la industria y del gobierno. Hoy lo opera el <b>CMMI Institute</b>. No es una norma ISO.</p>
+${pensa('¿Por qué la madurez de una organización se nota más cuando hay presión (un plazo que se acorta, un problema grave)?', 'Porque ahí se pone a prueba su capacidad de <b>administrar riesgos</b>: la organización madura sostiene sus procesos y se adapta; la inmadura entra en pánico, los abandona o los sigue sin criterio.')}
 <h3>Un modelo no es un proceso</h3>
-<p>Nextech insiste en esto: un modelo es una <b>abstracción de la realidad</b>. La analogía es la <b>maqueta</b>: nadie se muda a la maqueta de una casa. CMMI no se «ejecuta» paso a paso; se usa como un <b>mapa</b> que muestra los <b>vacíos</b> de los procesos que la organización ya tiene. Seguirlo al pie de la letra, como si fuera un proceso, es el error típico.</p>
-${pensa('Una empresa «implementa CMMI» copiando el modelo tal cual y tirando sus procesos anteriores. ¿Qué error comete?', 'Lo trata como un proceso a ejecutar. CMMI es una abstracción: sirve para comparar los procesos reales con las buenas prácticas y ver qué les falta, no para reemplazarlos.')}
-<p>¿Por qué usar un modelo? Da un <b>marco y un lenguaje comunes</b>, condensa <b>años de experiencia</b>, ayuda a <b>no perder la visión global</b> mientras se mejora algo puntual, tiene respaldo de <b>instructores y consultores</b> y sirve como <b>estándar para resolver diferencias</b>.</p>
-<h3>Para qué sirve</h3>
-<p>Su propósito es evaluar la madurez de los procesos y orientar cómo mejorarlos para obtener mejores productos. Según el SEI, la madurez indica la <b>capacidad de administrar riesgos</b>, y de ahí la probabilidad de cumplir compromisos y entregar calidad. Bajo presión se nota: una organización <b>madura</b> responde con calma, se adapta y sigue; una <b>inmadura</b> entra en pánico, sigue procedimientos sin criterio o abandona los procesos.</p>
-${pensa('¿Por qué la madurez de una organización se nota más cuando hay presión (un plazo que se acorta, un problema grave)?', 'Porque ahí se pone a prueba su capacidad de administrar riesgos: la organización madura sostiene sus procesos y se adapta; la inmadura entra en pánico, los abandona o los sigue sin criterio.')}
-<h3>Área de proceso</h3>
-<p>Es el <b>bloque básico</b> del modelo: define <b>objetivos y actividades típicas</b> para un tema. Ejemplos: <em>aseguramiento de calidad de procesos y productos</em>, <em>administración de configuración</em>.</p>
-${ojo('Un área de proceso <b>no es un proceso</b>. Un proceso de la organización puede cubrir varias áreas, y un área puede abarcar varios procesos.')}
-<h3>Los cinco niveles de madurez</h3>
-${tabla(['Nivel', 'Nombre', 'Qué lo caracteriza'], [
-  ['1', '<b>Inicial</b>', 'Procesos impredecibles y reactivos, poco definidos. El éxito depende de las personas y de esfuerzos individuales; los resultados varían.'],
-  ['2', '<b>Gestionado</b>', 'Los <b>proyectos</b> se planifican y controlan: planificación, seguimiento, gestión de requisitos, gestión de configuración, control de proyectos. Más disciplina que en el 1.'],
-  ['3', '<b>Definido</b>', 'Procesos documentados, estandarizados e integrados en toda la <b>organización</b>; cada proyecto adapta los procesos comunes.'],
-  ['4', '<b>Gestionado cuantitativamente</b>', 'Los procesos se gestionan con <b>datos y métricas</b>; se usan <b>estadísticas</b> para controlarlos y predecir su comportamiento.'],
-  ['5', '<b>Optimizado</b>', '<b>Mejora continua</b>: se buscan las causas de los problemas y se mejora para ganar eficiencia y prevenir defectos.']
+<p><b>Un modelo es</b> una representación simplificada de la realidad. No se ejecuta paso a paso: se usa como un <b>mapa</b>. Comparás tus procesos reales con el modelo y ves qué les falta (los <b>vacíos</b>).</p>
+${tabla(['', 'Modelo (CMMI)', 'Proceso de la organización'], [
+  ['Qué es', 'Buenas prácticas generales: una abstracción', 'La forma concreta en que la empresa trabaja'],
+  ['Cómo se usa', 'Como mapa, para encontrar lo que falta', 'Se sigue paso a paso'],
+  ['Analogía', 'La maqueta de una casa', 'La casa donde vivís']
 ])}
-${clave('Orden de los niveles: <b>Inicial → Gestionado → Definido → Gestionado cuantitativamente → Optimizado</b>. Cada nivel suma algo: plan por proyecto (2), estándar de toda la organización (3), números (4), mejora continua (5).')}
-${ojo('No confundas el nivel <b>2 (Gestionado)</b> con el <b>4 (Gestionado cuantitativamente)</b>: lo que define al 4 son las métricas y la estadística. Y la diferencia entre el 2 y el 3 es el alcance: en el 2 se gestionan los <b>proyectos</b>; en el 3 hay procesos estándar de <b>toda la organización</b>.')}
-${pensa('Una empresa ya tiene procesos documentados y estándar en toda la organización. ¿Qué le falta para pasar del nivel 3 al 4?', 'Gestionar esos procesos con <b>datos y métricas</b>, usando estadísticas para controlarlos y predecir su comportamiento. Los procesos estándar ya los tiene; lo nuevo es medirlos cuantitativamente.')}
-${ej('Una software factory donde cada proyecto se planifica y se sigue, pero cada líder lo hace «a su manera», está en el nivel 2. Cuando la empresa documenta un proceso común que todos los proyectos adaptan, pasa al 3.')}`,
-      mem: ['CMMI = Capability Maturity Model Integration; lo creó el SEI, hoy lo opera el CMMI Institute.', 'Modelo ≠ proceso: es una maqueta o un mapa de vacíos.', 'Área de proceso: bloque con objetivos y actividades; no equivale a un proceso.', 'Niveles: 1 Inicial · 2 Gestionado · 3 Definido · 4 Gestionado cuantitativamente · 5 Optimizado.', 'Según el SEI, madurez = capacidad de administrar riesgos.'],
+${ojo('El error típico es seguir CMMI <b>al pie de la letra</b>, como si fuera un proceso. Nadie se muda a la maqueta de una casa.')}
+${pensa('Una empresa «implementa CMMI» copiando el modelo tal cual y tirando sus procesos anteriores. ¿Qué error comete?', 'Lo trata como un proceso a ejecutar. CMMI es una abstracción: sirve para comparar los procesos reales con las buenas prácticas y ver qué les falta, no para reemplazarlos.')}
+<h3>Área de proceso</h3>
+<p><b>Un área de proceso es</b> el bloque básico del modelo: un tema con sus <b>objetivos</b> y sus <b>actividades típicas</b>. Ej.: <em>aseguramiento de calidad de procesos y productos</em>, <em>administración de configuración</em>.</p>
+${ojo('Un área de proceso <b>no es un proceso</b>, y no van de a uno: un proceso de la empresa puede cubrir varias áreas, y un área puede abarcar varios procesos.')}
+<h3>Los cinco niveles de madurez</h3>
+${tabla(['Nivel', 'Qué lo caracteriza', 'Cómo se ve en una empresa'], [
+  ['1 · <b>Inicial</b>', 'Procesos impredecibles y reactivos, poco definidos. El éxito depende de las personas y de esfuerzos individuales; los resultados varían.', 'Se trabaja apagando incendios; los proyectos salen gracias a dos o tres personas.'],
+  ['2 · <b>Gestionado</b>', 'Cada <b>proyecto</b> se planifica y se controla: planificación, seguimiento, gestión de requisitos y de configuración.', 'Cada proyecto tiene plan y seguimiento, pero cada líder lo hace a su manera.'],
+  ['3 · <b>Definido</b>', 'Procesos documentados, estandarizados e integrados en toda la <b>organización</b>; cada proyecto los adapta.', 'Hay un proceso común de la empresa que todos los proyectos usan y adaptan.'],
+  ['4 · <b>Gestionado cuantitativamente</b>', 'Los procesos se gestionan con <b>datos y métricas</b>; se usa estadística para controlarlos y predecir su comportamiento.', 'Con indicadores, predicen plazos y cantidad de defectos.'],
+  ['5 · <b>Optimizado</b>', '<b>Mejora continua</b>: se buscan las causas de los problemas para ganar eficiencia y prevenir defectos.', 'Cuando algo falla, buscan la causa y cambian el proceso para que no se repita.']
+])}
+${clave('Cada nivel suma algo: <b>plan por proyecto</b> (2) → <b>estándar de toda la organización</b> (3) → <b>números</b> (4) → <b>mejora continua</b> (5).')}
+${tabla(['Se confunden', 'Qué los diferencia'], [
+  ['2 Gestionado vs. 3 Definido', 'El <b>alcance</b>: en el 2 se gestiona cada proyecto por separado; en el 3 hay procesos estándar para toda la organización.'],
+  ['2 Gestionado vs. 4 Gestionado cuantitativamente', 'Los <b>números</b>: aunque los dos digan «gestionado», lo que define al 4 son las métricas y la estadística.'],
+  ['4 Gestionado cuantitativamente vs. 5 Optimizado', 'El 5 agrega la <b>mejora continua</b> sobre las causas de los problemas.']
+])}
+${pensa('Una empresa ya tiene procesos documentados y estándar en toda la organización. ¿Qué le falta para pasar del nivel 3 al 4?', 'Gestionar esos procesos con <b>datos y métricas</b>, usando estadística para controlarlos y predecir su comportamiento. Los procesos estándar ya los tiene; lo nuevo es medirlos.')}
+${extra(`<p><b>Origen:</b> CMMI lo desarrollaron especialistas de la industria, del gobierno y del SEI. Después el SEI transfirió los derechos al <b>CMMI Institute</b>, que hoy lo opera y lo comercializa.</p>
+<p><b>Por qué usar un modelo</b> en vez de inventar todo de cero: da un <b>marco y un lenguaje comunes</b>; condensa <b>años de experiencia</b>; ayuda a <b>no perder la visión global</b> mientras se mejora algo puntual; tiene respaldo de <b>instructores y consultores</b>; y sirve como <b>estándar para resolver diferencias</b>.</p>`)}
+`,
+      mem: ['CMMI = modelo de buenas prácticas para medir y mejorar la madurez de los procesos. Lo creó el SEI; hoy lo opera el CMMI Institute.', 'Modelo ≠ proceso: es una maqueta, un mapa de vacíos.', 'Área de proceso = bloque con objetivos y actividades ≠ proceso.', 'Niveles: 1 Inicial · 2 Gestionado (proyectos) · 3 Definido (organización) · 4 Gestionado cuantitativamente (métricas) · 5 Optimizado (mejora continua).', 'Madurez = capacidad de administrar riesgos.'],
       src: 'Resumen de cátedra (Calidad), sección 6; Nextech: ¿Qué es CMMI y para qué sirve?',
       chk: [
         { id: 'cal3-c1', t: 's', q: '¿Qué nivel de CMMI se caracteriza por procesos impredecibles y por depender del esfuerzo individual?',
@@ -138,9 +194,9 @@ ${ej('Una software factory donde cada proyecto se planifica y se sigue, pero cad
           w: 'En el nivel Inicial los procesos son impredecibles y reactivos, y el éxito depende de las personas.',
           n: [null, 'En el nivel 2 los proyectos ya se planifican y controlan.', 'En el nivel 3 los procesos están documentados y estandarizados.'],
           src: 'Resumen de cátedra (Calidad)' },
-        { id: 'cal3-c2', t: 'vf', q: 'Según Nextech, CMMI debe seguirse al pie de la letra, como un proceso.',
+        { id: 'cal3-c2', t: 'vf', q: 'CMMI debe seguirse al pie de la letra, como un proceso.',
           o: ['Falso: es un modelo, un mapa que muestra vacíos en los procesos', 'Verdadero: es el proceso que reemplaza a los de la empresa', 'Verdadero: cada área de proceso es un proceso a ejecutar'],
-          w: 'Nextech advierte que seguirlo al pie de la letra es un error: un modelo es una abstracción (como una maqueta) y se usa como mapa.',
+          w: 'Seguirlo al pie de la letra es el error típico: un modelo es una abstracción (como una maqueta) y se usa como mapa.',
           n: [null, 'CMMI no reemplaza los procesos; sirve de base para mejorarlos.', 'Un área de proceso no equivale a un proceso.'],
           src: 'Nextech: ¿Qué es CMMI?' },
         { id: 'cal3-c3', t: 'comp', q: 'En el nivel 5 de CMMI, llamado ___, la organización busca la mejora continua.',
@@ -153,43 +209,49 @@ ${ej('Una software factory donde cada proyecto se planifica y se sigue, pero cad
     /* ───────────────────────── Lección 4 ───────────────────────── */
     { id: 'cal4',
       t: 'Pruebas de software',
-      min: 8,
-      pp: 'Probar es buscar defectos y obtener evidencia del comportamiento del sistema, no demostrar que no hay errores. Las pruebas se clasifican por nivel (unitarias, integración, sistema, aceptación), por lo que evalúan (funcionales y no funcionales) y por cómo se mira el sistema (caja negra o blanca).',
-      obj: ['Explicar por qué el objetivo de probar es encontrar defectos y no demostrar que no existen', 'Ordenar los niveles de prueba y decir qué evalúa cada uno', 'Elegir el tipo de prueba adecuado para una situación (regresión, carga, estrés, funcional o no funcional)', 'Diferenciar una prueba de caja negra de una de caja blanca según si se conoce el código'],
-      html: `<p>Las <b>pruebas de software</b> son actividades para <b>evaluar</b> un sistema: detectar defectos, verificar requisitos y obtener información sobre su calidad. Ejecutarlas es una de las actividades del <b>control de calidad (QC)</b>.</p>
-${clave('El objetivo de probar <b>no es demostrar que el software no tiene errores</b>, sino <b>encontrar problemas</b> y dar <b>evidencia</b> de cómo se comporta. Que las pruebas pasen no garantiza que no haya errores.')}
+      min: 7,
+      pp: 'Una <b>prueba de software</b> es una actividad para evaluar un sistema: encontrar defectos, verificar que cumpla los requisitos y ver cómo se comporta. Su objetivo es encontrar problemas, no demostrar que no los hay.',
+      obj: ['Explicar para qué se prueba y por qué pasar las pruebas no garantiza que no haya errores.', 'Elegir el tipo de prueba adecuado para una situación (nivel, carga, estrés, regresión…).', 'Diferenciar una prueba de caja negra de una de caja blanca.'],
+      html: `
+${def('<p><b>Una prueba de software es</b> una actividad para <b>evaluar</b> un sistema: detectar defectos, verificar que cumpla los requisitos y obtener información sobre su calidad. Ejecutar pruebas es parte del <b>control de calidad (QC)</b>.</p>')}
+${clave('Probar <b>no demuestra que no haya errores</b>. El objetivo es <b>encontrar problemas</b> y dar <b>evidencia</b> de cómo se comporta el sistema.')}
+${ej('Probás un auto dando una vuelta a la manzana. Si no falló, sabés que anduvo bien <em>en esa vuelta</em>, no que nunca va a fallar en la ruta. Con el software pasa igual: cada prueba muestra cómo se comportó en los casos probados.')}
 ${pensa('Si todas las pruebas de una versión pasan, ¿podés afirmar que no tiene errores? ¿Por qué?', 'No. Las pruebas muestran cómo se comportó el sistema en los casos que se probaron: aportan evidencia, pero un error puede estar en un caso que nadie probó.')}
-<h3>Según el nivel</h3>
-<p>El material las presenta en este orden, desde la unidad más chica hasta la aceptación del cliente:</p>
-${tabla(['Nivel', 'Qué evalúa'], [
-  ['<b>Unitarias</b>', 'Una unidad pequeña: una función, un método o una clase. Generalmente las hacen los desarrolladores.'],
-  ['<b>Integración</b>', 'Que distintos módulos o componentes funcionen bien cuando se combinan.'],
-  ['<b>Sistema</b>', 'El sistema completo, para ver si cumple los requisitos especificados.'],
-  ['<b>Aceptación</b>', 'Si el software satisface las necesidades del cliente o usuario y está listo para ser aceptado.']
+<p>Las pruebas se clasifican de tres maneras: por <b>nivel</b> (qué tan grande es lo que se prueba), por <b>lo que evalúan</b> (funciones o calidad) y por <b>cómo se mira</b> el sistema (caja negra o blanca). Además hay tipos con un fin puntual, como regresión, carga y estrés.</p>
+<h3>Por nivel: de lo más chico a lo más grande</h3>
+${tabla(['Nivel', 'Qué evalúa', 'Ejemplo (sistema de inscripciones)'], [
+  ['1 · <b>Unitarias</b>', 'Una pieza chica: una función, un método o una clase. Generalmente las hacen los desarrolladores.', 'Probar sola la función que calcula el promedio.'],
+  ['2 · <b>Integración</b>', 'Que varios módulos o componentes funcionen bien <b>juntos</b>.', 'Ver que el módulo de inscripción le pase bien los datos al de pagos.'],
+  ['3 · <b>Sistema</b>', 'El sistema <b>completo</b>, contra los requisitos especificados.', 'Recorrer todo (inscribirse, pagar, recibir el comprobante) y compararlo con lo especificado.'],
+  ['4 · <b>Aceptación</b>', 'Si satisface al <b>cliente</b> o usuario y está listo para que lo acepte.', 'La facultad lo usa y decide si lo acepta.']
 ])}
-<h3>Según lo que se evalúa</h3>
-<ul><li><b>Funcionales:</b> comprueban que el sistema haga bien las funciones especificadas. Ej.: que un usuario pueda iniciar sesión.</li>
-<li><b>No funcionales:</b> evalúan características de calidad que no son una función concreta: rendimiento, seguridad, usabilidad, disponibilidad, escalabilidad.</li></ul>
-<h3>Otros tipos importantes</h3>
-${tabla(['Prueba', 'Qué busca'], [
-  ['<b>Regresión</b>', 'Que un cambio no haya roto funcionalidades que antes andaban.'],
-  ['<b>Rendimiento</b>', 'Tiempos de respuesta, capacidad y comportamiento bajo determinadas cargas.'],
-  ['<b>Carga</b>', 'Cómo se comporta el sistema con una cantidad determinada de usuarios o solicitudes.'],
-  ['<b>Estrés</b>', 'Cómo responde si se lo lleva <b>más allá</b> de sus condiciones normales, ante situaciones extremas.'],
-  ['<b>Seguridad</b>', 'Vulnerabilidades y mecanismos de protección de la información.'],
-  ['<b>Usabilidad</b>', 'Qué tan fácil le resulta al usuario usar el sistema.']
+<h3>Por lo que evalúan</h3>
+${tabla(['', 'Funcionales', 'No funcionales'], [
+  ['Qué evalúan', 'Que el sistema haga bien las <b>funciones</b> especificadas', '<b>Características de calidad</b> que no son una función concreta: rendimiento, seguridad, usabilidad, disponibilidad, escalabilidad'],
+  ['Ejemplo', 'Que un usuario pueda iniciar sesión', 'Que la página responda rápido con mucha gente conectada']
 ])}
-${ojo('<b>Carga</b> = una cantidad determinada (por ejemplo, la prevista) de usuarios o solicitudes. <b>Estrés</b> = pasarse del límite normal a propósito. <b>Regresión</b> no tiene que ver con la carga: es volver a probar después de un cambio.')}
-${pensa('Una prueba de carga y una de estrés pueden simular muchísimos usuarios. Entonces, ¿en qué se diferencian?', 'En el objetivo. La de carga usa una cantidad determinada (por ejemplo, la prevista) para ver cómo se comporta el sistema; la de estrés se pasa a propósito de las condiciones normales para ver cómo responde ante una situación extrema.')}
+<h3>Otros tipos que hay que conocer</h3>
+${tabla(['Prueba', 'Para qué sirve', 'Ejemplo (sistema de inscripciones)'], [
+  ['<b>Regresión</b>', 'Comprobar que un <b>cambio</b> no rompió lo que antes andaba.', 'Después de corregir un error en pagos, volver a probar la inscripción.'],
+  ['<b>Rendimiento</b>', 'Medir tiempos de respuesta, capacidad y comportamiento bajo ciertas cargas.', 'Medir cuánto tarda en emitir el comprobante.'],
+  ['<b>Carga</b>', 'Ver cómo se comporta con una <b>cantidad determinada</b> de usuarios o solicitudes (por ejemplo, la esperada).', 'Simular los 2000 alumnos que se esperan el primer día.'],
+  ['<b>Estrés</b>', 'Ver cómo responde si se lo lleva <b>más allá</b> de sus condiciones normales.', 'Simular muchos más alumnos de los que podrían entrar, para ver cómo reacciona.'],
+  ['<b>Seguridad</b>', 'Buscar vulnerabilidades y revisar cómo se protege la información.', 'Intentar ver las notas de otro alumno sin permiso.'],
+  ['<b>Usabilidad</b>', 'Ver qué tan fácil es de usar.', 'Ver si un alumno nuevo se inscribe sin pedir ayuda.']
+])}
+${ojo('<b>Carga</b> = la cantidad prevista. <b>Estrés</b> = pasarse del límite a propósito. <b>Regresión</b> no tiene nada que ver con la cantidad de usuarios: es volver a probar después de un cambio.')}
+${pensa('Una prueba de carga y una de estrés pueden simular muchísimos usuarios. Entonces, ¿en qué se diferencian?', 'En el objetivo. La de <b>carga</b> usa una cantidad determinada (por ejemplo, la prevista) para ver cómo se comporta el sistema. La de <b>estrés</b> se pasa a propósito de las condiciones normales para ver cómo responde ante una situación extrema.')}
 <h3>Caja negra y caja blanca</h3>
+<p><b>Caja negra es</b> probar <b>sin mirar el código</b>: das una entrada y comparás la salida con la esperada. <b>Caja blanca es</b> probar <b>mirando el código</b>: se revisan condiciones, bucles, caminos de ejecución y <b>cobertura</b> (qué parte del código llegaron a ejecutar las pruebas).</p>
 ${tabla(['', 'Caja negra', 'Caja blanca'], [
-  ['<b>¿Se conoce el código?</b>', 'No: se ignora la estructura interna.', 'Sí: se conoce la estructura interna.'],
-  ['<b>En qué se fija</b>', 'Entrada → sistema → salida: si la salida obtenida es la esperada.', 'Código, condiciones, bucles, caminos de ejecución y cobertura.']
+  ['¿Se conoce el código?', 'No: se ignora la estructura interna', 'Sí: se conoce la estructura interna'],
+  ['En qué se fija', 'Entrada → sistema → salida: si la salida es la esperada', 'Código, condiciones, bucles, caminos de ejecución y cobertura'],
+  ['Ejemplo', 'Cargar las notas 7 y 8 y ver que el promedio dé 7,5', 'Revisar que las pruebas pasen por las dos ramas del «if» que decide si el alumno aprueba']
 ])}
-${pensa('¿Podría una tester hacer una prueba de caja blanca si no tiene acceso al código fuente?', 'No: la caja blanca analiza condiciones, bucles y caminos de ejecución, y para eso hay que conocer la estructura interna. Sin el código solo puede comparar entradas con salidas esperadas, que es caja negra.')}
-${clave('Conexión con otros temas: la idea de <b>caja negra</b> ya apareció en la TGS y en los casos de uso (el sistema visto desde afuera). Y un requisito <b>verificable</b> (testeable) de la ERS es uno cuyo cumplimiento se puede comprobar con un proceso finito y no costoso, como una prueba.')}
-${ej('En un sistema de inscripciones: probar la función que calcula el promedio es <b>unitaria</b>; probar que el módulo de inscripción le pase bien los datos al de pagos es de <b>integración</b>; simular los 2000 alumnos que se esperan el primer día es de <b>carga</b>; después de corregir un error en pagos, volver a probar la inscripción es de <b>regresión</b>.')}`,
-      mem: ['Probar = encontrar defectos, no demostrar que no hay.', 'Niveles: unitarias → integración → sistema → aceptación.', 'Funcionales (qué hace) vs. no funcionales (rendimiento, seguridad, usabilidad, disponibilidad, escalabilidad).', 'Carga = cantidad determinada; estrés = más allá del límite; regresión = después de un cambio.', 'Caja negra: entrada/salida sin ver código. Caja blanca: código, bucles, caminos, cobertura.'],
+${pensa('¿Podría una tester hacer una prueba de caja blanca si no tiene acceso al código fuente?', 'No: la caja blanca analiza condiciones, bucles y caminos de ejecución, y para eso hay que conocer la estructura interna. Sin el código solo puede comparar entradas con salidas esperadas: eso es caja negra.')}
+${extra(`<p><b>Conexiones con otros temas.</b> La idea de <b>caja negra</b> ya apareció en la TGS (un elemento del que importa qué hace, no cómo está hecho) y en los casos de uso (el sistema visto desde afuera). Y un requisito <b>verificable</b> (testeable) de la ERS es uno cuyo cumplimiento se puede comprobar con un proceso finito y no costoso, como una prueba.</p>`)}
+`,
+      mem: ['Probar = encontrar defectos, no demostrar que no hay.', 'Niveles: unitaria → integración → sistema → aceptación.', 'Funcional = hace lo que debe · no funcional = rendimiento, seguridad, usabilidad, disponibilidad, escalabilidad.', 'Carga = cantidad prevista · estrés = más allá del límite · regresión = después de un cambio.', 'Caja negra = entrada/salida sin ver el código · caja blanca = código, caminos y cobertura.'],
       src: 'Resumen de cátedra (Calidad), secciones 7 y 8; resumen general (conexiones)',
       chk: [
         { id: 'cal4-c1', t: 's', q: '¿Qué nivel de prueba verifica que distintos módulos funcionen bien cuando se combinan?',
@@ -212,41 +274,56 @@ ${ej('En un sistema de inscripciones: probar la función que calcula el promedio
     /* ───────────────────────── Lección 5 ───────────────────────── */
     { id: 'cal5',
       t: 'Auditoría y certificación',
-      min: 9,
-      pp: 'Una auditoría es una evaluación sistemática, independiente y documentada que busca evidencia de que se cumplen normas o procedimientos. Puede ser de primera, segunda o tercera parte; la de tercera parte es la que lleva a la certificación, que tiene ocho etapas.',
-      obj: ['Definir auditoría con sus tres características (sistemática, independiente y documentada) y justificar por qué es una actividad de QA', 'Identificar si una auditoría es de primera, segunda o tercera parte a partir de quién audita a quién', 'Ordenar las ocho etapas de la certificación y explicar el papel de la auditoría interna', 'Diferenciar una auditoría de software de las pruebas por su alcance'],
-      html: `<p>Una <b>auditoría</b> es una evaluación <b>sistemática, independiente y documentada</b> que busca <b>evidencias</b> para determinar si se cumplen ciertos criterios, requisitos, normas o procedimientos. En calidad, sirve para verificar si la organización <b>trabaja como dijo que iba a trabajar</b>. Por eso es una actividad de <b>QA</b>.</p>
-<p>Sus objetivos: detectar incumplimientos, verificar que se cumplan las normas, encontrar oportunidades de mejora, comprobar que los procesos funcionen y obtener <b>evidencia objetiva</b>.</p>
+      min: 8,
+      pp: 'Una <b>auditoría</b> es una evaluación sistemática, independiente y documentada que busca evidencia de que se cumplen normas o procedimientos. La <b>certificación</b> es cuando un organismo independiente audita a una organización y, si cumple una norma (por ejemplo, la ISO 9001), le da un certificado.',
+      obj: ['Definir auditoría y explicar por qué es una actividad de QA.', 'Reconocer el tipo de auditoría según quién audita a quién.', 'Ordenar las etapas de la certificación y distinguir una auditoría de software de las pruebas.'],
+      html: `
+${def('<p><b>Una auditoría es</b> una evaluación <b>sistemática</b> (sigue un método), <b>independiente</b> (quien audita no evalúa su propio trabajo) y <b>documentada</b> (todo queda por escrito), que busca <b>evidencias</b> para saber si se cumplen ciertos criterios, requisitos, normas o procedimientos.</p>')}
+<p>En calidad, una auditoría responde una pregunta: ¿la organización <b>trabaja como dijo que iba a trabajar</b>? Por eso es una actividad de <b>QA</b>.</p>
+${ej('Una inspección de bromatología en un restaurante: el inspector sigue una lista, revisa si se cumplen las normas de higiene, mira los registros y deja un acta por escrito. No cocina ni prueba los platos: controla cómo se trabaja.')}
+<p>Sus <b>objetivos</b>: detectar incumplimientos, verificar que se cumplan las normas, encontrar oportunidades de mejora, comprobar que los procesos funcionen y obtener <b>evidencia objetiva</b>.</p>
+${pensa('Una auditoría también encuentra problemas. Entonces, ¿por qué es una actividad de QA y no de QC?', 'Porque lo que examina es si la organización trabaja como dijo que iba a trabajar: el cumplimiento de procesos, normas y procedimientos. QC, en cambio, verifica el <b>producto</b>, por ejemplo ejecutando pruebas o inspeccionando el software.')}
 <h3>Tipos de auditoría</h3>
-${tabla(['Tipo', 'Quién audita a quién', 'Para qué'], [
-  ['<b>Interna</b>', 'La propia organización o gente que trabaja para ella.', 'Evaluarse y detectar problemas <b>antes</b> de una auditoría externa.'],
-  ['<b>Externa</b>', 'Una organización o un auditor independiente.', 'Por ejemplo, evaluar el cumplimiento de una norma para certificar.'],
-  ['<b>1.ª parte</b>', 'La organización sobre sus propios procesos.', 'Autoevaluación.'],
-  ['<b>2.ª parte</b>', 'Una organización sobre otra con la que tiene relación.', 'Ej.: un <b>cliente audita a su proveedor</b>.'],
-  ['<b>3.ª parte</b>', 'Un organismo independiente.', 'Evaluar la conformidad para una <b>certificación</b>.']
+${tabla(['Tipo', 'Quién audita a quién', 'Para qué sirve / ejemplo'], [
+  ['<b>Interna</b>', 'La propia organización (o gente que trabaja para ella).', 'Evaluarse y detectar problemas <b>antes</b> de una auditoría externa. Ej.: el área de calidad revisa cada trimestre cómo se gestionan los requisitos.'],
+  ['<b>Externa</b>', 'Una organización o un auditor independiente.', 'Evaluar desde afuera. Ej.: revisar si se cumple una norma para certificar.'],
+  ['<b>1.ª parte</b>', 'La organización a sí misma.', 'Autoevaluación. Ej.: una software factory revisa sus propios procesos.'],
+  ['<b>2.ª parte</b>', 'Una organización a otra con la que tiene relación.', 'Que un <b>cliente</b> controle a su <b>proveedor</b>. Ej.: un supermercado revisa cómo trabaja la empresa que le hace el sistema de cajas.'],
+  ['<b>3.ª parte</b>', 'Un organismo <b>independiente</b>.', 'Evaluar la conformidad para una <b>certificación</b>. Ej.: un organismo certificador evalúa si una empresa cumple la ISO 9001.']
 ])}
 ${clave('Para ubicar la «parte», preguntate <b>quién audita a quién</b>: yo a mí (1.ª), mi cliente a mí (2.ª), un tercero independiente que certifica (3.ª).')}
-${pensa('Una auditoría también encuentra problemas. Entonces, ¿por qué es una actividad de QA y no de QC?', 'Porque lo que examina es si la organización trabaja como dijo que iba a trabajar: el cumplimiento de procesos, normas y procedimientos. QC, en cambio, verifica el producto, por ejemplo ejecutando pruebas o inspeccionando el software.')}
-<h3>Auditoría de software (Testing IT)</h3>
-<p>El artículo de Testing IT aplica la idea al software: es una evaluación sistemática de los activos, procesos y prácticas tecnológicas que verifica <b>calidad, seguridad y cumplimiento normativo</b> (por ejemplo, licencias y contratos). Busca detectar riesgos y vulnerabilidades, deuda técnica y código inseguro antes de que los problemas escalen. Se diferencia de las <b>pruebas</b> en el alcance: las pruebas verifican que el sistema funcione durante el desarrollo; la auditoría es más amplia y suma normativa, licencias y procesos de la organización.</p>
-<p>Propone nueve pasos:</p>
-<ol><li>Definir alcance y objetivos.</li><li>Recopilar documentación.</li><li>Inventariar los activos de software.</li><li>Analizar código fuente y arquitectura.</li><li>Hacer pruebas de funcionamiento y seguridad.</li><li>Verificar el cumplimiento normativo.</li><li>Documentar hallazgos y riesgos.</li><li>Priorizar y ejecutar acciones correctivas.</li><li>Validar las correcciones y cerrar.</li></ol>
-${pensa('¿Por qué el primer paso es definir el alcance y los objetivos?', 'Porque una auditoría busca evidencia de que se cumplen ciertos criterios: si no se fija antes qué se revisa y cuál es el criterio de éxito, no hay contra qué comparar lo que se encuentre.')}
-<p>Los hallazgos se clasifican por <b>severidad</b>: crítico, alto, medio y bajo. Antes de auditar se recomiendan análisis <b>SAST</b> (estático, sobre el código) y <b>DAST</b> (dinámico).</p>
-${ojo('El artículo usa «externa» de forma algo distinta que la cátedra: además del auditor independiente, incluye al <b>proveedor de software</b> (Microsoft, Oracle, Adobe) que controla licencias. Para el examen, priorizá las definiciones del resumen de cátedra: el artículo es de una empresa de testing.')}
-<h3>Proceso de certificación</h3>
-<p>La <b>certificación</b> es el proceso por el que un <b>organismo independiente</b> evalúa si una organización, producto, servicio o sistema cumple los requisitos de una norma; por ejemplo, el sistema de gestión de calidad bajo <b>ISO 9001</b>. Tiene ocho etapas:</p>
-<ol><li><b>Preparación:</b> analizar los requisitos de la norma y ver qué hay que implementar o mejorar.</li>
-<li><b>Implementación:</b> desarrollar y documentar los procesos (procedimientos, registros, indicadores, controles).</li>
-<li><b>Auditoría interna:</b> buscar incumplimientos antes de la evaluación externa.</li>
-<li><b>Revisión y corrección:</b> corregir las no conformidades y aplicar acciones correctivas.</li>
-<li><b>Auditoría de certificación:</b> la hace el organismo certificador, en dos etapas: <b>etapa 1</b>, revisión de la documentación, la preparación y las condiciones del sistema; <b>etapa 2</b>, evaluación de la implementación y la eficacia en la práctica.</li>
-<li><b>Decisión de certificación:</b> si se cumplen los requisitos, se otorga el certificado.</li>
-<li><b>Auditorías de seguimiento:</b> periódicas, mientras el certificado está vigente.</li>
-<li><b>Recertificación:</b> al terminar el período, una nueva evaluación para renovarlo.</li></ol>
-${ojo('El certificado no es para siempre: hay <b>seguimiento</b> durante la vigencia y <b>recertificación</b> al final. Y la auditoría interna va <b>antes</b> de la de certificación.')}
-${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que venga el organismo certificador?', 'Detectar los incumplimientos a tiempo y corregirlos en la etapa de revisión y corrección, antes de que los encuentre el certificador. Así llega preparada a la evaluación externa.')}`,
-      mem: ['Auditoría: sistemática, independiente y documentada; busca evidencia.', 'Auditar es QA, no QC.', '1.ª parte: me audito yo · 2.ª: el cliente al proveedor · 3.ª: organismo independiente (certificación).', 'Certificación: preparación → implementación → auditoría interna → corrección → auditoría de certificación (etapa 1 documentos, etapa 2 práctica) → decisión → seguimiento → recertificación.', 'Hallazgos: crítico, alto, medio, bajo. SAST estático, DAST dinámico.'],
+${ojo('Son dos formas de clasificar. <b>Interna/externa</b> mira si quien audita es de adentro o de afuera. <b>1.ª/2.ª/3.ª parte</b> mira la relación entre quien audita y quien es auditado. La interna es de 1.ª parte; las de 2.ª y 3.ª parte son externas.')}
+<h3>Auditoría de software</h3>
+<p><b>Una auditoría de software es</b> una evaluación sistemática de los programas, procesos y prácticas tecnológicas de una organización. Verifica <b>calidad</b>, <b>seguridad</b> y <b>cumplimiento normativo</b> (licencias, contratos, protección de datos). Busca riesgos, vulnerabilidades, código inseguro y deuda técnica (atajos en el código que después cuestan trabajo) antes de que los problemas crezcan.</p>
+${tabla(['', 'Pruebas', 'Auditoría de software'], [
+  ['Qué revisan', 'Que el sistema <b>funcione</b>, durante el desarrollo', 'Calidad técnica, seguridad, <b>normativa</b>, licencias y <b>procesos</b> de la organización'],
+  ['Alcance', 'Más acotado', 'Más amplio: incluye a las pruebas y suma lo demás'],
+  ['Ejemplo', 'Ver que el cálculo de un descuento dé bien', 'Ver que las licencias estén en regla y que se respete la protección de datos']
+])}
+<p>Lo que encuentra la auditoría (los <b>hallazgos</b>) se documenta con sus riesgos y se clasifica por <b>severidad</b>: crítico, alto, medio o bajo. Después se prioriza: primero se corrige lo más grave.</p>
+${pensa('Todas las pruebas de un sistema pasaron. ¿Puede igual una auditoría de software encontrar problemas?', 'Sí. La auditoría es más amplia: además de la calidad técnica revisa licencias, protección de datos, inventario y procesos de la organización, cosas que las pruebas del sistema no miran.')}
+<h3>Certificación</h3>
+${def('<p><b>La certificación es</b> el proceso en que un <b>organismo independiente</b> evalúa si una organización (o un producto, servicio o sistema) cumple los requisitos de una norma. Si cumple, le da un certificado. Es una auditoría de <b>3.ª parte</b>.</p>')}
+<p>El ejemplo típico es certificar el sistema de gestión de calidad con la <b>ISO 9001</b>. El camino tiene ocho etapas:</p>
+${tabla(['Etapa', 'Qué se hace', 'Quién'], [
+  ['1 · <b>Preparación</b>', 'Analizar los requisitos de la norma y ver qué hay que implementar o mejorar.', 'La empresa'],
+  ['2 · <b>Implementación</b>', 'Desarrollar y documentar los procesos: procedimientos, registros, indicadores, controles.', 'La empresa'],
+  ['3 · <b>Auditoría interna</b>', 'Buscar incumplimientos <b>antes</b> de la evaluación externa.', 'La empresa'],
+  ['4 · <b>Revisión y corrección</b>', 'Corregir las no conformidades (lo que no cumple) y aplicar acciones correctivas.', 'La empresa'],
+  ['5 · <b>Auditoría de certificación</b>', 'Se hace en dos etapas. <b>Etapa 1:</b> revisa la documentación, la preparación y las condiciones del sistema. <b>Etapa 2:</b> evalúa la implementación y la eficacia en la práctica.', 'El organismo certificador'],
+  ['6 · <b>Decisión de certificación</b>', 'Si se cumplen los requisitos, se otorga el certificado.', 'El organismo certificador'],
+  ['7 · <b>Auditorías de seguimiento</b>', 'Auditorías periódicas mientras el certificado está vigente.', 'El organismo certificador'],
+  ['8 · <b>Recertificación</b>', 'Al terminar el período, una nueva evaluación para renovarlo.', 'El organismo certificador']
+])}
+${ojo('El certificado <b>no es para siempre</b>: hay seguimiento mientras está vigente y recertificación al final. Y la auditoría interna va <b>antes</b> de la de certificación. Etapa 1 = <b>papeles</b>; etapa 2 = <b>práctica</b>.')}
+${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que venga el organismo certificador?', 'Detectar los incumplimientos a tiempo y corregirlos en la etapa de revisión y corrección, antes de que los encuentre el certificador. Así llega preparada a la evaluación externa.')}
+${extra(`<p><b>Los nueve pasos de una auditoría de software:</b></p>
+<ol><li>Definir el alcance y los objetivos (qué se revisa y con qué criterio).</li><li>Recopilar la documentación.</li><li>Inventariar los activos de software: qué aplicaciones, versiones y dependencias hay.</li><li>Analizar el código fuente y la arquitectura.</li><li>Hacer pruebas de funcionamiento y de seguridad.</li><li>Verificar el cumplimiento normativo.</li><li>Documentar los hallazgos y los riesgos.</li><li>Priorizar y ejecutar las acciones correctivas.</li><li>Validar las correcciones y cerrar.</li></ol>
+<p>El primer paso es fijar el alcance porque una auditoría compara lo que encuentra contra ciertos criterios: sin criterio definido, no hay contra qué comparar.</p>
+<p><b>Antes de auditar</b> se recomiendan dos análisis: <b>SAST</b> (estático: revisa el código sin ejecutarlo) y <b>DAST</b> (dinámico: prueba el sistema funcionando).</p>
+<p><b>«Externa» en el artículo de auditoría de software:</b> además del auditor independiente, incluye al <b>proveedor de software</b> (Microsoft, Oracle, Adobe) que controla que se respeten sus licencias. Para el examen, usá las definiciones de la tabla de tipos: el artículo es de una empresa de testing.</p>`)}
+`,
+      mem: ['Auditoría = sistemática + independiente + documentada → busca evidencia. Es QA.', '1.ª parte = me audito yo · 2.ª = el cliente al proveedor · 3.ª = organismo independiente (certificación).', 'Auditoría de software > pruebas: suma normativa, licencias y procesos. Hallazgos: crítico, alto, medio, bajo.', 'Certificación: preparación → implementación → auditoría interna → corrección → auditoría de certificación → decisión → seguimiento → recertificación.', 'Auditoría de certificación: etapa 1 = documentación · etapa 2 = práctica.'],
       src: 'Resumen de cátedra (Calidad), secciones 9 y 11; Testing IT: Auditoría de software',
       chk: [
         { id: 'cal5-c1', t: 's', q: 'Una empresa automotriz audita los procesos de la fábrica que le provee los tableros electrónicos. ¿Qué tipo de auditoría es?',
@@ -261,7 +338,7 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
           src: 'Resumen de cátedra (Calidad)' },
         { id: 'cal5-c3', t: 'comp', q: 'Una auditoría es una evaluación sistemática, independiente y ___ destinada a obtener evidencias.',
           o: ['documentada', 'automatizada', 'confidencial'],
-          w: 'La definición de la cátedra tiene tres adjetivos: sistemática, independiente y documentada.',
+          w: 'La definición tiene tres adjetivos: sistemática, independiente y documentada.',
           n: [null, 'El material no exige que sea automatizada.', 'La definición no habla de confidencialidad.'],
           src: 'Resumen de cátedra (Calidad)' }
       ] }
@@ -284,7 +361,7 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
     { id: 'cal-03', l: 'cal1', t: 'caso', dif: 3,
       q: 'En una software factory, la regla es que todo código pase por una revisión antes de incorporarse al proyecto. Una analista revisa periódicamente si los equipos realmente cumplen esa regla. ¿Qué está haciendo?',
       o: ['Aseguramiento de la calidad (QA)', 'Control de calidad (QC)', 'Planificación de la calidad', 'Pruebas de aceptación'],
-      w: 'Verificar que un procedimiento definido se esté cumpliendo es QA: mira el proceso, no el producto. Es el ejemplo del resumen de cátedra.',
+      w: 'Verificar que un procedimiento definido se esté cumpliendo es QA: mira el proceso, no el producto.',
       n: [null, 'QC revisaría el producto (el código o el sistema) en busca de defectos, no el cumplimiento de la regla.', 'La planificación define la regla; acá ya está definida y se controla su cumplimiento.', 'La aceptación evalúa si el cliente acepta el software.'],
       src: 'Resumen de cátedra (Calidad)' },
     { id: 'cal-04', l: 'cal1', t: 'caso', dif: 3,
@@ -308,7 +385,7 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
     { id: 'cal-07', l: 'cal1', t: 'vf', dif: 2,
       q: 'Las auditorías son una actividad de control de calidad (QC), porque detectan incumplimientos.',
       o: ['Falso: son de QA, porque verifican que se trabaje según lo establecido', 'Verdadero: QC incluye toda actividad que detecte algún problema', 'Verdadero: las auditorías consisten en ejecutar pruebas sobre el producto'],
-      w: 'El resumen de cátedra pone las auditorías entre las actividades de QA: revisan si los procesos se siguen. QC es la verificación del producto.',
+      w: 'Las auditorías son actividades de QA: revisan si los procesos se siguen. QC es la verificación del producto.',
       n: [null, 'QC se define por actuar sobre el producto, no por «detectar» cualquier cosa.', 'Las pruebas son QC; la auditoría evalúa el cumplimiento de criterios y procedimientos.'],
       src: 'Resumen de cátedra (Calidad); resumen general, tema 7 (Ojo)' },
     { id: 'cal-08', l: 'cal1', t: 'comp', dif: 1,
@@ -334,7 +411,7 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
     { id: 'cal-11', l: 'cal2', t: 'par', dif: 1,
       q: 'Uní cada norma con su tema.',
       o: [['ISO 9000', 'Fundamentos y vocabulario de la gestión de calidad'], ['ISO 9001', 'Requisitos para certificar un sistema de gestión de calidad'], ['ISO/IEC 12207', 'Procesos del ciclo de vida del software'], ['ISO/IEC 25010', 'Calidad del producto de software'], ['ISO/IEC 27001', 'Seguridad de la información']],
-      w: 'Son los usos que da el material: 9000 fundamentos, 9001 certificación, 12207 ciclo de vida, 25010 producto (cátedra) y 27001 seguridad de la información (Testing IT).',
+      w: '9000: fundamentos y vocabulario; 9001: certificación; 12207: ciclo de vida; 25010: calidad del producto; 27001: seguridad de la información.',
       src: 'Resumen de cátedra (Calidad); Testing IT: Auditoría de software' },
     { id: 'cal-12', l: 'cal2', t: 'caso', dif: 3,
       q: 'Un equipo quiere un marco para evaluar su aplicación móvil en usabilidad, fiabilidad, mantenibilidad y portabilidad. ¿Qué norma le sirve?',
@@ -343,10 +420,10 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
       n: [null, 'La 12207 organiza procesos del ciclo de vida, no evalúa el producto.', 'La 9001 certifica el sistema de gestión de calidad de la organización.', 'La 9000 da fundamentos y vocabulario.'],
       src: 'Resumen de cátedra (Calidad)' },
     { id: 'cal-13', l: 'cal2', t: 'm', dif: 1,
-      q: 'Marcá todas las características de calidad que incluye la ISO/IEC 25010 según el resumen de cátedra.',
+      q: 'Marcá todas las características de calidad que incluye la ISO/IEC 25010.',
       o: ['Usabilidad', 'Fiabilidad', 'Portabilidad', 'Mantenibilidad', 'Rentabilidad', 'Trazabilidad'],
       c: [0, 1, 2, 3],
-      w: 'La lista del material: adecuación funcional, eficiencia del desempeño, compatibilidad, usabilidad, fiabilidad, seguridad, mantenibilidad y portabilidad.',
+      w: 'Son ocho: adecuación funcional, eficiencia del desempeño, compatibilidad, usabilidad, fiabilidad, seguridad, mantenibilidad y portabilidad.',
       n: [null, null, null, null, 'No figura entre las características de la 25010.', 'No figura entre las características de la 25010.'],
       src: 'Resumen de cátedra (Calidad)' },
     { id: 'cal-14', l: 'cal2', t: 'vf', dif: 2,
@@ -389,7 +466,7 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
     { id: 'cal-20', l: 'cal3', t: 'par', dif: 1,
       q: 'Uní cada nivel de CMMI con su característica principal.',
       o: [['Inicial', 'Procesos impredecibles; depende de las personas'], ['Gestionado', 'Proyectos planificados y controlados'], ['Definido', 'Procesos estandarizados en toda la organización'], ['Gestionado cuantitativamente', 'Uso de métricas y estadísticas'], ['Optimizado', 'Mejora continua y prevención de defectos']],
-      w: 'Es la tabla resumen de CMMI del material de cátedra.',
+      w: 'Cada nivel suma algo: plan por proyecto (2), estándar de toda la organización (3), métricas (4) y mejora continua (5).',
       src: 'Resumen de cátedra (Calidad)' },
     { id: 'cal-21', l: 'cal3', t: 's', dif: 2,
       q: 'Una empresa recibe el resultado de una evaluación con CMMI (<em>Capability Maturity Model Integration</em>). ¿Sobre qué le informa ese resultado?',
@@ -418,7 +495,7 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
     { id: 'cal-25', l: 'cal3', t: 'vf', dif: 2,
       q: 'En CMMI, un área de proceso equivale a un proceso de la organización.',
       o: ['Falso: un proceso puede cubrir varias áreas, y un área varios procesos', 'Verdadero: cada área de proceso se implementa como un único proceso propio', 'Verdadero: el área de proceso es el proceso que manda el modelo'],
-      w: 'Nextech define el área de proceso como bloque básico del modelo (objetivos y actividades típicas) y aclara que no es un proceso.',
+      w: 'El área de proceso es el bloque básico del modelo (objetivos y actividades típicas) y no es un proceso: la relación entre áreas y procesos no es uno a uno.',
       n: [null, 'La relación no es uno a uno.', 'El modelo no manda procesos: es una abstracción, un mapa.'],
       src: 'Nextech: ¿Qué es CMMI?' },
     { id: 'cal-26', l: 'cal3', t: 'caso', dif: 3,
@@ -434,9 +511,9 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
       n: [null, 'La relación entre áreas y procesos no es uno a uno.', 'No hace falta: el modelo no exige un proceso por área.', 'El material no ata la relación área-proceso a ningún nivel de madurez.'],
       src: 'Nextech: ¿Qué es CMMI?' },
     { id: 'cal-28', l: 'cal3', t: 's', dif: 2,
-      q: 'Dos empresas sufren el mismo recorte de plazo. En A el equipo entra en pánico y abandona sus procesos; en B se adapta con calma y sigue trabajando. Según la idea de madurez del SEI, ¿qué muestra esa diferencia?',
+      q: 'Dos empresas sufren el mismo recorte de plazo. En A el equipo entra en pánico y abandona sus procesos; en B se adapta con calma y sigue trabajando. ¿Qué muestra esa diferencia sobre la madurez de cada una?',
       o: ['Que B es más madura: tiene más capacidad de administrar riesgos', 'Que A es más madura, porque reacciona rápido ante el problema', 'Que B tiene programadores más talentosos, sin importar los procesos', 'Que A necesita hacer más pruebas de estrés sobre su producto'],
-      w: 'Según el SEI, la madurez indica la capacidad de administrar riesgos. Bajo presión, la organización madura se adapta y sigue; la inmadura entra en pánico o abandona los procesos.',
+      w: 'La madurez indica la capacidad de administrar riesgos. Bajo presión, la organización madura se adapta y sigue; la inmadura entra en pánico o abandona los procesos.',
       n: [null, 'Reaccionar con pánico y abandonar los procesos es la conducta inmadura.', 'Depender del talento individual es lo propio del nivel 1; la madurez es de la organización.', 'La prueba de estrés evalúa el producto, no cómo reacciona la organización.'],
       src: 'Nextech: ¿Qué es CMMI?' },
 
@@ -461,7 +538,7 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
     { id: 'cal-32', l: 'cal4', t: 'vf', dif: 2,
       q: 'El objetivo de las pruebas de software es demostrar que el sistema no tiene errores.',
       o: ['Falso: buscan encontrar problemas y aportar evidencia sobre el comportamiento', 'Verdadero: si todas las pruebas pasan, el sistema queda libre de errores', 'Verdadero: ese es el objetivo de las pruebas de aceptación del cliente'],
-      w: 'El resumen de cátedra lo aclara: el objetivo no es demostrar que no hay errores, sino encontrar problemas y dar evidencia.',
+      w: 'El objetivo no es demostrar que no hay errores, sino encontrar problemas y dar evidencia del comportamiento.',
       n: [null, 'Que las pruebas pasen no garantiza la ausencia de errores.', 'La aceptación determina si el software satisface al cliente, no prueba que no tenga errores.'],
       src: 'Resumen de cátedra (Calidad)' },
     { id: 'cal-33', l: 'cal4', t: 's', dif: 1,
@@ -481,12 +558,12 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
       o: ['Medir los tiempos de respuesta', 'Buscar vulnerabilidades de seguridad', 'Evaluar qué tan fácil es de usar', 'Verificar la disponibilidad del servicio', 'Verificar que un usuario pueda iniciar sesión', 'Comprobar que la factura sume bien el total'],
       c: [0, 1, 2, 3],
       w: 'Las no funcionales evalúan características de calidad como rendimiento, seguridad, usabilidad, disponibilidad y escalabilidad.',
-      n: [null, null, null, null, 'Es el ejemplo de prueba funcional del material.', 'Comprobar un cálculo es verificar una función especificada: es funcional.'],
+      n: [null, null, null, null, 'Es el ejemplo típico de prueba funcional.', 'Comprobar un cálculo es verificar una función especificada: es funcional.'],
       src: 'Resumen de cátedra (Calidad)' },
     { id: 'cal-36', l: 'cal4', t: 'par', dif: 1,
       q: 'Uní cada nivel de prueba con lo que evalúa.',
       o: [['Unitaria', 'Una función, un método o una clase'], ['Integración', 'Módulos o componentes combinados'], ['Sistema', 'El sistema completo contra los requisitos'], ['Aceptación', 'Si satisface al cliente y puede aceptarse']],
-      w: 'Son las definiciones por nivel del resumen de cátedra.',
+      w: 'Unitaria: una pieza sola; integración: módulos juntos; sistema: todo contra los requisitos; aceptación: el cliente decide si lo acepta.',
       src: 'Resumen de cátedra (Calidad)' },
     { id: 'cal-37', l: 'cal4', t: 'comp', dif: 2,
       q: 'Un programador prueba por separado la función que calcula el IVA de una factura, antes de combinarla con el resto del sistema. Hace una prueba ___.',
@@ -503,7 +580,7 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
 
     /* ── cal5: auditoría y certificación ── */
     { id: 'cal-39', l: 'cal5', t: 's', dif: 1,
-      q: '¿Cuál es la definición de auditoría del resumen de cátedra?',
+      q: '¿Qué es una auditoría?',
       o: ['Evaluación sistemática, independiente y documentada para obtener evidencias', 'Ejecución de pruebas sobre el producto para encontrar y registrar defectos', 'Plan que fija estándares, métricas y pruebas antes de iniciar el proyecto', 'Modelo de cinco niveles para medir la madurez de los procesos'],
       w: 'La auditoría busca evidencias para determinar si se cumplen criterios, requisitos, normas o procedimientos.',
       n: [null, 'Eso es control de calidad (pruebas).', 'Eso es la planificación de la calidad.', 'Eso es CMMI.'],
@@ -543,7 +620,7 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
       n: [null, 'La decisión viene después de la auditoría del organismo certificador.', 'El seguimiento ocurre cuando ya se tiene el certificado.', 'La recertificación es al final del período del certificado.'],
       src: 'Resumen de cátedra (Calidad)' },
     { id: 'cal-46', l: 'cal5', t: 'ord', dif: 2,
-      q: 'Ordená estos pasos del proceso de auditoría de software de Testing IT (faltan algunos intermedios). Pensá la lógica: primero se delimita qué se audita y se releva qué hay; después se examina lo técnico (el código) y recién entonces el cumplimiento de normas y licencias; no se puede documentar un hallazgo sin haber analizado, ni validar una corrección sin haber documentado el problema.',
+      q: 'Ordená estos pasos del proceso de auditoría de software (faltan algunos intermedios). Pensá la lógica: primero se delimita qué se audita y se releva qué hay; después se examina lo técnico (el código) y recién entonces el cumplimiento de normas y licencias; no se puede documentar un hallazgo sin haber analizado, ni validar una corrección sin haber documentado el problema.',
       o: ['Definir alcance y objetivos', 'Inventariar los activos de software', 'Analizar código fuente y arquitectura', 'Verificar el cumplimiento normativo', 'Documentar hallazgos y riesgos', 'Validar las correcciones y cerrar'],
       w: 'El proceso arranca por el alcance, inventaría, analiza código y cumplimiento, documenta hallazgos y cierra validando las correcciones (entre medio hay más pasos).',
       src: 'Testing IT: Auditoría de software' },
@@ -551,10 +628,10 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
       q: 'Antes de una auditoría de software se recomiendan análisis SAST y DAST. ¿Qué son?',
       o: ['Análisis estático del código y análisis dinámico', 'Auditoría interna y auditoría externa de licencias', 'Pruebas de carga y pruebas de estrés del sistema', 'Niveles de severidad crítico y alto de un hallazgo'],
       w: 'Antes de auditar se recomiendan SAST (análisis estático de código) y DAST (análisis dinámico).',
-      n: [null, 'Interna y externa son tipos de auditoría, no estos análisis.', 'Son tipos de prueba del resumen de cátedra, no estos análisis.', 'La severidad se clasifica en crítico, alto, medio y bajo.'],
+      n: [null, 'Interna y externa son tipos de auditoría, no estos análisis.', 'Son tipos de prueba, no estos análisis.', 'La severidad se clasifica en crítico, alto, medio y bajo.'],
       src: 'Testing IT: Auditoría de software' },
     { id: 'cal-48', l: 'cal5', t: 'm', dif: 1,
-      q: 'Marcá todos los objetivos de una auditoría según el resumen de cátedra.',
+      q: 'Marcá todos los objetivos de una auditoría.',
       o: ['Detectar incumplimientos', 'Verificar el cumplimiento de normas', 'Identificar oportunidades de mejora', 'Obtener evidencia objetiva', 'Ejecutar las pruebas unitarias', 'Redactar los requisitos del sistema'],
       c: [0, 1, 2, 3],
       w: 'Los objetivos son detectar incumplimientos, verificar normas, identificar mejoras, comprobar que los procesos funcionen y obtener evidencia objetiva.',
@@ -563,8 +640,8 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
     { id: 'cal-49', l: 'cal5', t: 'vf', dif: 2,
       q: 'Una auditoría de software tiene el mismo alcance que las pruebas: verificar que el sistema funcione.',
       o: ['Falso: es más amplia; suma normativa, licencias y procesos', 'Verdadero: auditoría y pruebas son lo mismo con distinto nombre', 'Verdadero: la auditoría solo revisa que no haya errores de código'],
-      w: 'El artículo distingue: las pruebas verifican el funcionamiento durante el desarrollo; la auditoría evalúa además normativa, licencias, procesos y calidad técnica.',
-      n: [null, 'El artículo las diferencia justamente por su alcance.', 'También revisa licencias, seguridad, protección de datos y procesos.'],
+      w: 'Se distinguen por el alcance: las pruebas verifican el funcionamiento durante el desarrollo; la auditoría evalúa además normativa, licencias, procesos y calidad técnica.',
+      n: [null, 'Se diferencian justamente por su alcance.', 'También revisa licencias, seguridad, protección de datos y procesos.'],
       src: 'Testing IT: Auditoría de software' },
     { id: 'cal-50', l: 'cal5', t: 'caso', dif: 3,
       q: 'Dentro de dos meses llega el organismo certificador. Mientras tanto, el equipo de calidad de la propia empresa revisa los procesos para encontrar incumplimientos. ¿Qué está haciendo y con qué fin?',
@@ -577,7 +654,7 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
     { id: 'cal-51', l: 'cal1', t: 'vf', dif: 2,
       q: 'Capacitar al equipo en el estándar de codificación no forma parte de la gestión de calidad, porque no revisa ni el proceso ni el producto.',
       o: ['Falso: la capacitación es una actividad de QA, de enfoque preventivo', 'Verdadero: solo cuentan las actividades que revisan algo ya hecho', 'Verdadero: la capacitación pertenece a la planificación del proyecto'],
-      w: 'El resumen de cátedra incluye la capacitación entre las actividades de QA: prepara a la gente para seguir bien los procesos y así previene defectos.',
+      w: 'La capacitación es una actividad de QA: prepara a la gente para seguir bien los procesos y así previene defectos.',
       n: [null, 'QA es preventivo: no hace falta revisar algo ya hecho para que una actividad sea de calidad.', 'La planificación define estándares, métricas y pruebas; la capacitación figura en QA.'],
       src: 'Resumen de cátedra (Calidad)' },
     { id: 'cal-52', l: 'cal1', t: 'caso', dif: 3,
@@ -643,10 +720,10 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
       n: [null, 'La gestión cuantitativa es el nivel 4, no el 3.', 'En el nivel 2 los proyectos ya se planifican y se siguen.'],
       src: 'Resumen de cátedra (Calidad)' },
     { id: 'cal-62', l: 'cal3', t: 'm', dif: 1,
-      q: 'Marcá todas las razones que da el material para usar un modelo como CMMI.',
+      q: 'Marcá todas las razones para usar un modelo como CMMI.',
       o: ['Da un marco y un lenguaje comunes', 'Condensa años de experiencia acumulada', 'Ayuda a no perder la visión global', 'Sirve como estándar para resolver diferencias', 'Garantiza que el software salga sin defectos', 'Evita tener que definir procesos propios'],
       c: [0, 1, 2, 3],
-      w: 'Nextech enumera: marco y lenguaje comunes, años de experiencia, visión global al mejorar algo puntual, respaldo de instructores y consultores, y estándar para resolver diferencias.',
+      w: 'Las razones son: marco y lenguaje comunes, años de experiencia, visión global al mejorar algo puntual, respaldo de instructores y consultores, y estándar para resolver diferencias.',
       n: [null, null, null, null, 'Ningún modelo ni prueba garantiza la ausencia de defectos.', 'CMMI es la base para mejorar los procesos propios, no un reemplazo.'],
       src: 'Nextech: ¿Qué es CMMI?' },
     { id: 'cal-63', l: 'cal3', t: 'vf', dif: 2,
@@ -670,7 +747,7 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
     { id: 'cal-66', l: 'cal4', t: 'vf', dif: 2,
       q: 'Verificar que un usuario pueda iniciar sesión correctamente es una prueba no funcional de seguridad.',
       o: ['Falso: comprobar que el sistema haga una función especificada es funcional', 'Verdadero: todo lo que tenga que ver con el acceso es prueba de seguridad', 'Verdadero: iniciar sesión es un atributo de calidad y no una función'],
-      w: 'El material usa justamente ese ejemplo para las pruebas funcionales: comprueban que el sistema realice bien las funciones especificadas. Una prueba de seguridad buscaría vulnerabilidades.',
+      w: 'Es el ejemplo típico de prueba funcional: las funcionales comprueban que el sistema realice bien las funciones especificadas. Una prueba de seguridad buscaría vulnerabilidades.',
       n: [null, 'La prueba de seguridad busca vulnerabilidades y revisa mecanismos de protección, no que la función ande.', 'Iniciar sesión es una función del sistema.'],
       src: 'Resumen de cátedra (Calidad)' },
     { id: 'cal-67', l: 'cal4', t: 's', dif: 2,
@@ -736,13 +813,13 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
     ['ISO 9001', 'Requisitos para certificar un sistema de gestión de calidad: cliente, requisitos legales, procesos, riesgos, medición y mejora continua.', 'cal2'],
     ['ISO/IEC 12207', 'Marco de procesos del ciclo de vida del software: adquisición, desarrollo, operación, mantenimiento, gestión y soporte.', 'cal2'],
     ['ISO/IEC 25010', 'Calidad del producto de software: adecuación funcional, eficiencia, compatibilidad, usabilidad, fiabilidad, seguridad, mantenibilidad, portabilidad.', 'cal2'],
-    ['ISO/IEC 27001 e IEEE 730', '27001: seguridad de la información. IEEE 730: aseguramiento de calidad del software. Las menciona Testing IT.', 'cal2'],
+    ['ISO/IEC 27001 e IEEE 730', '27001: seguridad de la información. IEEE 730: aseguramiento de calidad del software. Se nombran junto a la auditoría de software.', 'cal2'],
     ['CMMI', 'Capability Maturity Model Integration: modelo de mejores prácticas para evaluar y mejorar la madurez de los procesos. Lo creó el SEI; hoy lo opera el CMMI Institute.', 'cal3'],
     ['Modelo vs. proceso (CMMI)', 'Un modelo es una abstracción, como una maqueta: no se sigue al pie de la letra, se usa como mapa para ver vacíos en los procesos.', 'cal3'],
     ['Área de proceso', 'Bloque básico de CMMI con objetivos y actividades típicas. No es un proceso: un proceso puede cubrir varias áreas y viceversa.', 'cal3'],
     ['Niveles de CMMI', '1 Inicial · 2 Gestionado · 3 Definido · 4 Gestionado cuantitativamente · 5 Optimizado.', 'cal3'],
     ['CMMI nivel 2 vs. nivel 3', 'Nivel 2: cada proyecto se planifica y controla. Nivel 3: procesos documentados y estandarizados para toda la organización, que los proyectos adaptan.', 'cal3'],
-    ['Propósito de CMMI según el SEI', 'Indicar la capacidad de administrar riesgos y, con eso, la probabilidad de cumplir compromisos y entregar calidad.', 'cal3'],
+    ['Propósito de CMMI según el SEI', 'Evaluar y mejorar la madurez de los procesos. La madurez es la capacidad de administrar riesgos: cuanto más madura la organización, más probable que cumpla sus compromisos y entregue calidad.', 'cal3'],
     ['Objetivo de las pruebas', 'Encontrar problemas y aportar evidencia del comportamiento del sistema. No demuestran que no haya errores.', 'cal4'],
     ['Niveles de prueba', 'Unitarias (función o clase) → integración (módulos combinados) → sistema (todo contra los requisitos) → aceptación (el cliente decide).', 'cal4'],
     ['Funcionales vs. no funcionales', 'Funcionales: el sistema hace lo especificado (ej.: iniciar sesión). No funcionales: rendimiento, seguridad, usabilidad, disponibilidad, escalabilidad.', 'cal4'],
@@ -754,7 +831,7 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
     ['Etapas de la certificación', 'Preparación → implementación → auditoría interna → revisión y corrección → auditoría de certificación → decisión → seguimiento → recertificación.', 'cal5'],
     ['Etapa 1 vs. etapa 2 de la auditoría de certificación', 'Etapa 1: documentación, preparación y condiciones del sistema. Etapa 2: implementación y eficacia en la práctica.', 'cal5'],
     ['SAST y DAST', 'Análisis recomendados antes de una auditoría de software: SAST, estático sobre el código; DAST, dinámico.', 'cal5'],
-    ['Severidad de hallazgos', 'En una auditoría de software los hallazgos se clasifican en crítico, alto, medio y bajo (Testing IT).', 'cal5']
+    ['Severidad de hallazgos', 'En una auditoría de software los hallazgos se clasifican en crítico, alto, medio y bajo. Se corrige primero lo más grave.', 'cal5']
   ],
 
   desarrollo: [
@@ -769,8 +846,8 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
       k: ['Identifica la ISO 9001 como la norma para certificar el sistema de gestión de calidad', 'Menciona al menos dos requisitos que pide la 9001 (cliente, legales, procesos, riesgos, medición, mejora)', 'Aclara que la ISO 9000 da fundamentos y vocabulario y no es la que se certifica', 'Explica que la 25010 evalúa el producto, no la organización', 'Nombra características de la 25010 o las relaciona con los requisitos no funcionales'],
       src: 'Resumen de cátedra (Calidad), sección 5; resumen general (conexiones)' },
     { id: 'cal-d3', l: 'cal3',
-      q: 'Explicá por qué CMMI es un modelo y no un proceso, y cómo debería usarlo una empresa que quiere mejorar. Incluí qué es un área de proceso y qué indica la madurez según el SEI.',
-      a: '<p>CMMI es un conjunto de modelos de buenas prácticas para evaluar y mejorar la madurez de los procesos de una organización. Un <b>modelo es una abstracción de la realidad</b>, no un proceso: la analogía de Nextech es la <b>maqueta</b>, nadie se muda a la maqueta de una casa. Por eso el error típico es seguirlo al pie de la letra.</p><p>Una empresa debería usarlo como un <b>mapa</b>: comparar sus procesos reales con el modelo para ver qué <b>vacíos</b> tienen y orientar la mejora. El bloque básico del modelo es el <b>área de proceso</b>, que define objetivos y actividades típicas para un tema (por ejemplo, administración de configuración). Un área no equivale a un proceso: un proceso puede cubrir varias áreas y un área varios procesos.</p><p>Según el SEI, la madurez indica la <b>capacidad de administrar riesgos</b> y, con eso, la probabilidad de cumplir compromisos y entregar calidad.</p>',
+      q: 'Explicá por qué CMMI es un modelo y no un proceso, y cómo debería usarlo una empresa que quiere mejorar. Incluí qué es un área de proceso y qué indica la madurez.',
+      a: '<p>CMMI es un conjunto de modelos de buenas prácticas para evaluar y mejorar la madurez de los procesos de una organización. Un <b>modelo es una abstracción de la realidad</b>, no un proceso: la analogía es la <b>maqueta</b>, nadie se muda a la maqueta de una casa. Por eso el error típico es seguirlo al pie de la letra.</p><p>Una empresa debería usarlo como un <b>mapa</b>: comparar sus procesos reales con el modelo para ver qué <b>vacíos</b> tienen y orientar la mejora. El bloque básico del modelo es el <b>área de proceso</b>, que define objetivos y actividades típicas para un tema (por ejemplo, administración de configuración). Un área no equivale a un proceso: un proceso puede cubrir varias áreas y un área varios procesos.</p><p>La madurez indica la <b>capacidad de administrar riesgos</b> y, con eso, la probabilidad de cumplir compromisos y entregar calidad.</p>',
       k: ['Explica que un modelo es una abstracción y no un proceso (analogía de la maqueta)', 'Dice que se usa como mapa para detectar vacíos en los procesos existentes, no al pie de la letra', 'Define área de proceso como bloque con objetivos y actividades típicas', 'Aclara que un área de proceso no equivale a un proceso', 'Relaciona madurez con capacidad de administrar riesgos'],
       src: 'Nextech: ¿Qué es CMMI y para qué sirve?; Resumen de cátedra (Calidad), sección 6' },
     { id: 'cal-d4', l: 'cal3',
@@ -814,7 +891,7 @@ ${pensa('¿Qué sentido tiene que la empresa se audite a sí misma antes de que 
           n: [null, 'El estrés evalúa condiciones extremas, no el efecto de un cambio en otro módulo.', 'La aceptación decide si el cliente acepta el software; además el problema apareció en la agenda.', 'Mirar solo el código de facturación no muestra que se rompió la agenda.'],
           src: 'Resumen de cátedra (Calidad)' },
         { id: 'cal-k1-4', l: 'cal2', t: 'caso', dif: 3,
-          q: 'Dos de los reclamos no son una función que dejó de andar, sino atributos de calidad del producto. ¿Qué referencia del material sirve para especificarlos y evaluarlos, y qué características están en juego?',
+          q: 'Dos de los reclamos no son una función que dejó de andar, sino atributos de calidad del producto. ¿Qué norma sirve para especificarlos y evaluarlos, y qué características están en juego?',
           o: ['ISO/IEC 25010: eficiencia del desempeño y usabilidad', 'ISO/IEC 25010: fiabilidad y compatibilidad', 'ISO 9001: requisitos del sistema de gestión de calidad', 'ISO/IEC 12207: procesos del ciclo de vida del software'],
           w: 'La 25010 se usa para evaluar la calidad del producto de software; la lentitud remite a la eficiencia del desempeño y la pantalla confusa a la usabilidad, que serían requisitos no funcionales.',
           n: [null, 'Son características de la 25010, pero no las de estos reclamos: la lentitud es eficiencia del desempeño y la pantalla confusa, usabilidad.', 'La 9001 certifica el sistema de gestión de la organización, no atributos del producto.', 'La 12207 organiza procesos del ciclo de vida, no evalúa el producto.'],

@@ -3,57 +3,58 @@
 TEMA({
   id: 'tgs', n: 1, t: 'Teoría General de Sistemas',
   c: 'Sistema, totalidad, retroalimentación, entropía, umbrales',
-  pp: 'La TGS propone estudiar la realidad como totalidades organizadas y no como partes aisladas: lo que importa son las relaciones. Acá están su origen, qué es un sistema y cómo se describe, qué tipos hay y cómo se regula y cambia.',
+  pp: 'La TGS es una forma de estudiar cualquier cosa —una empresa, un ser vivo, un software— como un <b>sistema</b>: partes que se relacionan para cumplir un fin. Su idea central: para entender algo no alcanza con estudiar cada parte por separado; hay que estudiar cómo se relacionan.',
 
   lecciones: [
 
     /* ───────────── Lección 1 ───────────── */
-    { id: 'tgs1', t: 'Qué es la TGS y de dónde viene', min: 6,
-      pp: 'La TGS es una forma científica de mirar la realidad como totalidades, poniendo el foco en las relaciones. La formuló el biólogo Ludwig von Bertalanffy como respuesta al agotamiento del enfoque analítico-reduccionista.',
-      obj: ['Explicar por qué surge la TGS frente al enfoque analítico-reduccionista y qué cambia en la forma de estudiar la realidad.', 'Reconocer a Bertalanffy, los tres objetivos originales de la TGS y las corrientes que se desarrollaron bajo su alero.', 'Distinguir interdisciplinariedad de multidisciplinariedad con un ejemplo.', 'Justificar por qué el enfoque sistémico y el analítico son complementarios.'],
+    { id: 'tgs1', t: 'Qué es la TGS y por qué surge', min: 5,
+      pp: 'La <b>Teoría General de Sistemas (TGS)</b> es una forma de estudiar la realidad mirando el <b>todo</b> y las <b>relaciones</b> entre sus partes, en lugar de estudiar cada parte por separado. La creó el biólogo <b>Ludwig von Bertalanffy</b>.',
+      obj: ['Decir qué es la TGS en una frase y dar un ejemplo.', 'Explicar contra qué enfoque surge y qué cambia.', 'Nombrar a Bertalanffy, los tres objetivos de la TGS y las corrientes que salieron de ella.'],
       html: `
-<p>Durante mucho tiempo la ciencia avanzó <b>especializándose</b>: cada disciplina descomponía el mundo en tantos elementos simples como fuera posible y estudiaba cada objeto <b>aislado</b>. Flórez y Thomas señalan que ese camino, muy ligado al positivismo, chocó con dos límites:</p>
+${def('<p><b>La TGS es</b> una forma de mirar la realidad: en vez de desarmar las cosas y estudiar cada pieza por separado, estudia el <b>todo</b> y cómo se <b>relacionan</b> sus piezas. Sirve para cualquier sistema: un ser vivo, una empresa, una ciudad o un programa.</p>')}
+<p>La frase que la resume es <b>«el todo es más que la suma de las partes»</b> (viene de Aristóteles).</p>
+${ej('Un equipo de fútbol. Podés conocer a cada jugador de memoria y aun así no saber cómo juega el equipo: eso depende de cómo se relacionan (quién le pasa a quién, cómo se cubren). La TGS dice: estudiá el equipo, no solo a los jugadores.')}
+<h3>Por qué surge</h3>
+<p>Antes, la ciencia usaba sobre todo el <b>enfoque analítico-reduccionista</b>: para entender algo, lo dividía en partes cada vez más chicas y estudiaba cada una <b>aislada</b>. Eso trajo dos problemas:</p>
 <ul>
-<li><b>Visión reduccionista:</b> el objeto se estudia separado del observador y de su entorno; se cree conocerlo mejor cuanto más se lo aísla.</li>
-<li><b>Aislamiento disciplinario:</b> cada ciencia se cierra sobre sí misma y produce explicaciones fragmentadas.</li>
+<li>Al aislar las partes se pierden las <b>relaciones</b>, que son justamente lo que explica cómo se comporta el todo.</li>
+<li>Cada ciencia quedó encerrada en lo suyo y daba explicaciones <b>por pedazos</b>.</li>
 </ul>
-<p>La <b>Teoría General de Sistemas (TGS)</b> surge como respuesta al agotamiento de ese enfoque <b>analítico-reduccionista</b> y de sus principios mecánico-causales. En lugar de partes sueltas, mira <b>totalidades</b>: lo importante son las <b>relaciones</b> y los conjuntos que emergen de ellas (perspectiva holística e integradora).</p>
-${clave('El principio clave de la TGS es la <b>totalidad orgánica</b>. El paradigma anterior se basaba en una imagen <b>inorgánica</b> del mundo. La frase que la resume viene de Aristóteles, y cada texto la cita distinto: Flórez y Thomas, «el todo es más que la suma de las partes»; Arnold y Osorio, «el todo no es igual a la suma de sus partes».')}
-${pensa('¿Por qué estudiar cada parte aislada no alcanza para entender un sistema? Pensá un ejemplo.', 'Porque el comportamiento del sistema sale de las <b>relaciones</b> entre las partes, y al aislarlas esas relaciones desaparecen. Conocer a cada jugador por separado no te dice cómo juega el equipo.')}
-<h3>Bertalanffy y los objetivos de la TGS</h3>
-<p>El nombre «Teoría General de Sistemas» lo acuñó el biólogo <b>Ludwig von Bertalanffy</b> (1901-1972). Para él, la TGS tenía que integrar las ciencias naturales y sociales y, a la vez, servir para formar científicos. Flórez y Thomas ubican en 1945 su propuesta de articular conceptos que venían de distintos campos en una sola teoría. Sus <b>objetivos originales</b> fueron tres:</p>
+<p>La TGS surge como respuesta a ese agotamiento. Propone mirar <b>totalidades</b> (un enfoque <b>holístico</b>, que integra). Su principio clave es la <b>totalidad orgánica</b>: entender el mundo como organismos cuyas partes funcionan juntas, y no como piezas sueltas. El enfoque anterior tenía una imagen <b>inorgánica</b> del mundo.</p>
+${tabla(['', 'Enfoque analítico-reduccionista', 'Enfoque sistémico (TGS)'], [
+  ['Cómo estudia', 'Divide y estudia cada parte aislada', 'Estudia el todo y sus relaciones'],
+  ['Qué mira', 'Las partes', 'Las relaciones entre las partes'],
+  ['Qué obtiene', 'Explicaciones por pedazos', 'Una visión de conjunto']
+])}
+${ojo('La TGS <b>no tira a la basura</b> el análisis: los dos enfoques son <b>complementarios</b>, aunque uno no se reduce al otro. Hace falta conocer las partes <em>y</em> cómo se relacionan.')}
+${pensa('¿Por qué estudiar cada parte aislada no alcanza para entender un sistema? Pensá un ejemplo.', 'Porque el comportamiento del sistema sale de las <b>relaciones</b> entre las partes, y al aislarlas esas relaciones desaparecen. Conocer a cada músico por separado no te dice cómo suena la banda.')}
+<h3>Quién la creó y para qué</h3>
+<p>El nombre lo puso el biólogo <b>Ludwig von Bertalanffy</b> (1901-1972). Quería una teoría que sirviera para <b>todas</b> las ciencias, naturales y sociales. Por eso le fijó tres objetivos:</p>
 <ol>
-<li>Desarrollar una <b>terminología general</b> para describir características, funciones y comportamientos sistémicos.</li>
-<li>Desarrollar <b>leyes</b> aplicables a todos esos comportamientos.</li>
-<li>Promover una <b>formalización matemática</b> de esas leyes.</li>
+<li>Un <b>vocabulario común</b> (terminología general) para describir cualquier sistema.</li>
+<li><b>Leyes</b> que valgan para todos los sistemas.</li>
+<li>Expresar esas leyes con <b>matemática</b> (formalizarlas).</li>
 </ol>
-<p>En <b>1954</b> se fundó la <em>Society for General Systems Research</em>, que se propuso investigar el <b>isomorfismo</b> de conceptos, leyes y modelos entre campos (leyes formalmente idénticas que valen en ciencias distintas), desarrollar modelos teóricos donde no los había, reducir la duplicación de esfuerzos y promover la unidad de la ciencia.</p>
-${pensa('Si cada ciencia ya tiene su vocabulario, ¿para qué querría la TGS una terminología y unas leyes generales?', 'Para reconocer que hay leyes y modelos formalmente idénticos en campos distintos (<b>isomorfismo</b>). Así lo que se descubre en un campo sirve en otro, se evita duplicar esfuerzos y se avanza hacia la unidad de la ciencia.')}
-<h3>Antecedentes y corrientes</h3>
-<p>La idea de sistema es antigua (los griegos ya hablaban de la totalidad), pero toma cuerpo en el siglo XX: Parsons usa en 1937 conceptos como estructura, función y sistema; aparece el término <em>ecosistema</em>; la Gestalt aporta a la mirada sistémica. Desde los años 60 se habla de la «quiebra del positivismo»; se destacan el informe del Club de Roma (1972) y <em>El Macroscopio</em> de Rosnay (1975).</p>
-<p>Según Arnold y Osorio, bajo el alero de la TGS se desarrollaron tres corrientes que se destacan: la <b>cibernética</b>, la <b>teoría de la información</b> y la <b>dinámica de sistemas</b>. Además, Bertalanffy reconoce que la teoría de sistemas reúne enfoques que difieren en estilo y propósito, como la teoría de conjuntos, la de redes, la de los autómatas y la de los juegos.</p>
-${tabla(['Corriente o enfoque', 'Referente'], [
-  ['Cibernética', 'N. Wiener'],
-  ['Teoría de la información', 'C. Shannon y W. Weaver'],
-  ['Dinámica de sistemas', 'J. Forrester'],
-  ['Teoría de conjuntos', 'Mesarovic'],
-  ['Teoría de las redes', 'Rapoport'],
-  ['Teoría de los autómatas', 'Turing'],
-  ['Teoría de los juegos', 'von Neumann']
+<p>¿Tiene sentido buscar leyes generales? Sí, porque hay leyes que son <b>iguales en campos distintos</b>: la misma fórmula que describe cómo crece una población de conejos sirve para calcular cómo crece el dinero en un plazo fijo. Eso se llama <b>isomorfismo</b>. Para estudiarlo se fundó en <b>1954</b> la <em>Society for General Systems Research</em>.</p>
+${pensa('Si cada ciencia ya tiene su vocabulario, ¿para qué querría la TGS uno común y leyes generales?', 'Porque hay leyes formalmente iguales en campos distintos (<b>isomorfismo</b>). Con un vocabulario común, lo que se descubre en un campo sirve en otro y no se repite el trabajo.')}
+<h3>Lo que salió de la TGS</h3>
+${tabla(['Corriente', 'De qué trata', 'Referente'], [
+  ['Cibernética', 'Cómo se controlan y se comunican máquinas y seres vivos', 'N. Wiener'],
+  ['Teoría de la información', 'Cómo se transmite la información', 'C. Shannon y W. Weaver'],
+  ['Dinámica de sistemas', 'Cómo armar modelos de un sistema para simularlo', 'J. Forrester']
 ])}
-<p>Arnold y Osorio mencionan también la <b>observación de segundo orden</b> (la «nueva cibernética»): se pasa de observar sistemas a observar <b>sistemas de observadores</b>.</p>
-<h3>Interdisciplina, no suma de miradas</h3>
-<p>Flórez y Thomas insisten en que la TGS pide <b>interdisciplinariedad</b>: los especialistas construyen juntos un <b>objeto nuevo</b> de conocimiento. No alcanza con la <b>multidisciplinariedad</b>, donde cada uno mira el mismo objeto de siempre desde su disciplina y al final se «cosen» las visiones.</p>
-${pensa('Un médico, un ingeniero y un abogado escriben cada uno su informe sobre un hospital y después los juntan en una carpeta. ¿Es trabajo interdisciplinario?', 'No: es <b>multidisciplinario</b>. Cada uno mira el mismo objeto desde su disciplina y las visiones se «cosen» al final. Sería interdisciplinario si definieran juntos, desde el principio, un objeto de estudio nuevo.')}
-<h3>La filosofía de sistemas (Bertalanffy)</h3>
-${tabla(['Parte', 'De qué se ocupa'], [
-  ['Ontología', 'Qué es un sistema; distinguir sistemas <b>reales</b> (galaxias, células, átomos) de <b>conceptuales</b> (lógica, matemáticas, música).'],
-  ['Epistemología', 'Su distancia del positivismo lógico, que es fisicalista y atomista. La TGS no comparte la causalidad lineal.'],
-  ['Filosofía de valores', 'La relación entre los seres humanos y el mundo; la TGS opta por una visión heurística.']
-])}
-${ojo('La TGS no «tira a la basura» el análisis. Flórez y Thomas dicen que los enfoques analítico y sistémico son <b>complementarios</b>, aunque no se puedan reducir uno al otro. Además, Arnold y Osorio advierten que, aplicada a lo humano y lo social, la TGS muestra límites: nació mirando organismos y máquinas.')}
+<h3>Trabajar en equipo: inter, no multi</h3>
+<p>La TGS pide trabajo <b>interdisciplinario</b>: especialistas de distintas áreas definen <b>juntos, desde el principio</b>, un problema nuevo. No es lo mismo que el trabajo <b>multidisciplinario</b>, donde cada uno estudia por su lado y al final se juntan («se cosen») los informes.</p>
+${pensa('Un médico, un ingeniero y un abogado escriben cada uno su informe sobre un hospital y después los juntan en una carpeta. ¿Es trabajo interdisciplinario?', 'No: es <b>multidisciplinario</b>. Cada uno miró desde su disciplina y las visiones se juntaron al final. Sería interdisciplinario si definieran juntos, desde el principio, el problema a estudiar.')}
+${extra(`<p><b>Otros enfoques</b> que Bertalanffy reconoce dentro de la teoría de sistemas: teoría de conjuntos (Mesarovic), de redes (Rapoport), de los autómatas (Turing) y de los juegos (von Neumann).</p>
+<p><b>Antecedentes:</b> la idea de totalidad ya estaba en los griegos. En el siglo XX, Parsons usa en 1937 conceptos como estructura, función y sistema. En <b>1945</b> Bertalanffy propone juntar en una sola teoría esos conceptos que venían de distintos campos. Aparece el término <em>ecosistema</em>; la Gestalt aporta a la mirada sistémica. Más tarde se destacan el informe del Club de Roma (1972) y <em>El Macroscopio</em> de Rosnay (1975).</p>
+<p><b>Observación de segundo orden</b> («nueva cibernética»): se pasa de observar sistemas a observar <b>sistemas de observadores</b>.</p>
+<p><b>Filosofía de sistemas</b> (Bertalanffy): <b>ontología</b> (qué es un sistema; distingue sistemas <b>reales</b>, como una célula, de <b>conceptuales</b>, como la lógica o la música), <b>epistemología</b> (se aleja del positivismo y de la causalidad lineal) y <b>filosofía de valores</b> (la relación entre las personas y el mundo).</p>
+<p><b>Límites:</b> la TGS nació mirando organismos y máquinas; aplicada a lo humano y lo social, muestra límites y necesita ajustes.</p>
+<p><b>La frase de Aristóteles</b> aparece citada de dos maneras en el material: «el todo es más que la suma de las partes» y «el todo no es igual a la suma de sus partes». La segunda es más precisa: el todo puede ser más (emergencia) o menos (constreñimiento) que la suma.</p>`)}
 `,
-      mem: ['Bertalanffy (biólogo) acuñó «Teoría General de Sistemas».', '1954: Society for General Systems Research.', 'Objetivos: terminología general · leyes generales · formalización matemática.', 'Cibernética (Wiener) · información (Shannon y Weaver) · dinámica de sistemas (Forrester).', 'Principio clave: totalidad orgánica, contra el reduccionismo.'],
+      mem: ['TGS = estudiar el todo y las relaciones, no las partes aisladas.', 'Surge contra el enfoque analítico-reduccionista. Principio clave: totalidad orgánica.', 'Bertalanffy (biólogo). Objetivos: vocabulario común · leyes generales · matemática.', 'Corrientes: cibernética (Wiener) · información (Shannon y Weaver) · dinámica de sistemas (Forrester).', 'Interdisciplina = construir juntos un problema nuevo (no juntar informes al final).'],
       src: 'Arnold y Osorio (1998); Flórez y Thomas (1993)',
       chk: [
         { id: 'tgs1-c1', t: 's', q: '¿En respuesta a qué enfoque surge la TGS?',
@@ -74,53 +75,61 @@ ${ojo('La TGS no «tira a la basura» el análisis. Flórez y Thomas dicen que l
       ] },
 
     /* ───────────── Lección 2 ───────────── */
-    { id: 'tgs2', t: 'El sistema y sus partes', min: 8,
-      pp: 'Un sistema es un conjunto de elementos que interactúan de forma organizada y forman una unidad. Para describirlo se usan elementos, atributos, relaciones, estructura, frontera, ambiente y el esquema de entradas y salidas.',
-      obj: ['Identificar en un ejemplo concreto los elementos, atributos, relaciones, estructura, frontera, ambiente y subsistemas de un sistema.', 'Clasificar los outputs de un sistema en servicio, función o retroinput según su destino.', 'Explicar el papel del observador al trazar la frontera, armar un modelo y elegir el nivel de resolución.'],
+    { id: 'tgs2', t: 'Qué es un sistema y cómo se describe', min: 7,
+      pp: 'Un <b>sistema</b> es un conjunto de <b>elementos</b> que se relacionan de forma organizada y funcionan como una <b>unidad</b> para cumplir un fin. Para describirlo se dice cuáles son sus partes, dónde está su frontera, qué lo rodea y qué entra y sale.',
+      obj: ['Definir sistema y reconocer sus partes en un ejemplo.', 'Clasificar las salidas de un sistema en servicio, función o retroinput.', 'Explicar qué son un modelo, el nivel de resolución y la caja negra.'],
       html: `
-<p>Flórez y Thomas definen el sistema como <b>una serie de elementos que, de forma organizada, interactúan formando una unidad</b>. En esa definición hay dos ideas: la <b>interrelación</b> de los elementos (estructura) y la <b>totalidad</b> (holismo o sinergia). Arnold y Osorio agregan que su comportamiento global suele perseguir algún objetivo (<b>teleología</b>) y que hay que pensarlo como sistema <b>abierto</b>: para seguir existiendo necesita un flujo de relaciones con su ambiente.</p>
-<p>Otras definiciones del material: para Rosnay, es un conjunto de elementos en interacción dinámica organizados jerárquicamente en función de un fin; para Chadwick, el sistema «está en el ojo del observador»: se define según el interés de quien lo estudia.</p>
-<h3>Dos maneras de mirarlo</h3>
-${tabla(['Perspectiva', 'Qué importa'], [
-  ['Todo / partes', 'La interdependencia de los elementos y el orden que hay detrás.'],
-  ['Sistema / ambiente', 'Los procesos de frontera: las corrientes de entradas y salidas.']
-])}
-<p>Las dos son <b>complementarias</b>, no rivales.</p>
-${pensa('¿Por qué Arnold y Osorio dicen que no alcanza con mirar lo que pasa adentro del sistema?', 'Porque un sistema abierto, para seguir existiendo, necesita un <b>flujo de relaciones con su ambiente</b>. Si solo miramos sus procesos internos, no entendemos de dónde saca lo que necesita ni a quién afectan sus salidas.')}
-<h3>Las piezas de un sistema (Arnold y Osorio)</h3>
-${tabla(['Concepto', 'Qué es'], [
-  ['Elemento', 'Parte o componente; puede ser un objeto o un proceso.'],
-  ['Atributo', 'Característica o propiedad estructural o funcional de las partes.'],
-  ['Relación', 'Lazo entre elementos o con el ambiente: flujos, intercambios, interdependencias. Puede ser recíproca (circularidad) o unidireccional.'],
-  ['Estructura', 'Interrelaciones <b>más o menos estables</b> entre las partes, verificables en un momento dado. Estructura primaria: relaciones internas; hiperestructura: externas.'],
-  ['Frontera', 'Línea que separa al sistema de su entorno y define lo que le pertenece. En algunos sistemas coincide con una discontinuidad estructural, pero corrientemente la traza un <b>observador</b>.'],
-  ['Ambiente', 'Área de sucesos y condiciones que influyen sobre el comportamiento del sistema.'],
-  ['Subsistema', 'Conjunto de elementos y relaciones con estructura y función especializadas dentro de un sistema mayor. Tiene las mismas propiedades que un sistema.']
-])}
-${clave('Un sistema <b>nunca</b> puede igualar la complejidad de su ambiente y seguir siendo él mismo: solo absorbe <b>selectivamente</b> algunos aspectos. Eso lo especializa y le resta capacidad de reacción frente a cambios externos.')}
-<h3>Entradas y salidas</h3>
-<p>El <b>modelo input/output</b> sirve para pensar las fronteras de los sistemas abiertos: el sistema procesa entradas y elabora salidas.</p>
-${figsvg('<svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema input-output: una entrada llega desde el ambiente al sistema, que está dentro de su frontera; sale un output y otra salida vuelve al mismo sistema como retroinput"><defs><marker id="punta-tgs2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect x="6" y="6" width="508" height="208" rx="12" class="s-linea" stroke-dasharray="2 6"/><text x="20" y="28" class="s-texto">Ambiente</text><rect x="170" y="58" width="180" height="92" rx="10" class="s-linea" stroke-dasharray="8 5"/><text x="260" y="50" text-anchor="middle" class="s-texto">Frontera</text><rect x="186" y="74" width="148" height="60" rx="8" class="s-acento"/><text x="260" y="109" text-anchor="middle" class="s-texto">Sistema</text><line x1="40" y1="104" x2="166" y2="104" class="s-linea" marker-end="url(#punta-tgs2)"/><text x="52" y="94" class="s-texto">Input</text><line x1="352" y1="104" x2="490" y2="104" class="s-linea" marker-end="url(#punta-tgs2)"/><text x="400" y="94" class="s-texto">Output</text><path d="M430 104 V186 H260 V154" class="s-linea" marker-end="url(#punta-tgs2)"/><text x="300" y="204" class="s-texto">Retroinput</text></svg>', 'El metamodelo sistémico más conocido: el esquema input-output.')}
+${def('<p><b>Un sistema es</b> un conjunto de elementos que <b>interactúan de forma organizada</b> y forman una <b>unidad</b> que persigue un objetivo.</p>')}
+<p>En esa definición hay tres ideas:</p>
 <ul>
-<li><b>Input:</b> importación de recursos (energía, materia, información) para iniciar el ciclo de actividades.</li>
-<li><b>Output:</b> corrientes de salida. Según su destino se dividen en:
-  <ul>
-  <li><b>Servicio:</b> sirve de input a otros sistemas o subsistemas equivalentes.</li>
-  <li><b>Función:</b> va dirigido a mantener al sistema mayor en el que el sistema está inscrito.</li>
-  <li><b>Retroinput:</b> vuelve al mismo sistema (en sistemas humanos y sociales, la autorreflexión).</li>
-  </ul></li>
+<li><b>Relación</b> (interrelación de los elementos, o estructura): las partes no están sueltas, se influyen entre sí.</li>
+<li><b>Totalidad</b> (holismo o sinergia): juntas forman algo que funciona como uno.</li>
+<li><b>Objetivo:</b> el sistema hace algo, tiene un fin (a esto se le dice <b>teleología</b>).</li>
 </ul>
-${ojo('En TGS, «función» tiene un sentido preciso: el output que mantiene al <b>sistema mayor</b>. Si el output alimenta a <b>otro</b> sistema equivalente, es un <b>servicio</b>; si vuelve al <b>mismo</b>, es un <b>retroinput</b>.')}
-${pensa('Servicio, función y retroinput son todos outputs. ¿Qué es lo único que mirás para distinguirlos?', 'El <b>destino</b> de la salida: si va a otro sistema equivalente, es servicio; si mantiene al sistema mayor del que forma parte, es función; si vuelve al mismo sistema, es retroinput.')}
-<h3>Principios estructurales (Flórez y Thomas)</h3>
-<p>La estructura se reconoce en cuatro elementos identificables: el <b>límite</b> (la membrana de una célula, la frontera de un país), las <b>categorías de elementos</b> (las moléculas de la célula, los habitantes del país), el <b>almacenamiento</b> (stocks de energía, materia e información) y la <b>red de comunicación</b> que permite los intercambios internos.</p>
-<h3>Modelos, nivel de resolución y caja negra</h3>
-<p>Un <b>modelo</b> es un constructo de un observador para identificar y medir relaciones. Un mismo sistema real admite más de un modelo, según los objetivos de quien modela. La esencia de la modelística es la <b>simplificación</b>. La <b>dinámica de sistemas</b> (Forrester) es una metodología para construir modelos formalizados: observar el comportamiento, identificar componentes y procesos, identificar las estructuras de retroalimentación, construir un modelo cuantificado, cargarlo en una computadora y usarlo como simulación.</p>
-<p>El <b>nivel de resolución</b> es el grado de detalle con que se define el sistema según el interés del estudio. Más resolución: muchos elementos y relaciones; menos: se pierde detalle individual. En el nivel más bajo que se considera, de un elemento interesa su <b>comportamiento</b> pero no su composición: queda como <b>caja negra</b>.</p>
-${ej('En el sistema de transporte de una ciudad, un auto puede tratarse como caja negra: importa cómo circula, no cómo está hecho su motor. En un sistema urbano, puede interesar el flujo de las basuras e ignorarse la industria que produce los envases.')}
-${pensa('Si subís el nivel de resolución de un modelo, ¿qué pasa con las cajas negras?', 'Se abren: elementos de los que antes solo importaba el comportamiento pasan a describirse por dentro, con sus propios elementos y relaciones. A cambio, el modelo pierde simplicidad, que es la esencia de modelar.')}
+${ej('Un supermercado: los cajeros, las góndolas, los productos y el programa de stock son elementos; se relacionan (el cajero cobra y el stock baja); y todo junto funciona como una unidad con un objetivo: vender.')}
+<p>Además, casi todos los sistemas son <b>abiertos</b>: para seguir funcionando necesitan intercambiar cosas con lo que los rodea. El supermercado necesita proveedores y clientes.</p>
+<h3>Las piezas para describir un sistema</h3>
+${tabla(['Concepto', 'Qué es', 'En el supermercado'], [
+  ['Elemento', 'Cada parte o componente. Puede ser una cosa o un proceso.', 'Cajeros, góndolas, el cobro'],
+  ['Atributo', 'Una característica de una parte.', 'El precio de un producto'],
+  ['Relación', 'El lazo entre dos partes, o entre el sistema y lo de afuera.', 'El cajero registra la venta en el stock'],
+  ['Estructura', 'Las relaciones <b>más o menos estables</b> entre las partes en un momento dado.', 'Cómo está organizado: cajas, depósito, administración'],
+  ['Frontera', 'El límite entre lo que es del sistema y lo que no. En general la traza <b>quien lo estudia</b> (el observador).', 'Lo que está dentro del local y su administración'],
+  ['Ambiente', 'Todo lo de afuera que influye sobre el sistema.', 'Clientes, proveedores, la economía'],
+  ['Subsistema', 'Un sistema más chico dentro del sistema. Tiene las mismas propiedades que un sistema.', 'El depósito, las cajas']
+])}
+${clave('Un sistema <b>nunca</b> puede ser tan complejo como su ambiente: toma de afuera solo lo que le sirve (absorbe <b>selectivamente</b>). Si quisiera abarcarlo todo, dejaría de ser un sistema distinto de su ambiente.')}
+<p>Un sistema se puede mirar de dos maneras, que se <b>complementan</b>: <b>todo/partes</b> (cómo dependen unas partes de otras) y <b>sistema/ambiente</b> (qué entra y qué sale por la frontera).</p>
+${pensa('¿Por qué no alcanza con mirar lo que pasa adentro de un sistema?', 'Porque un sistema abierto, para seguir existiendo, depende de lo que <b>intercambia con su ambiente</b>. Si solo mirás adentro, no ves de dónde saca lo que necesita ni a quién afectan sus salidas.')}
+<h3>Entradas y salidas</h3>
+<p>La forma más usada de representar un sistema es el esquema <b>input-output</b>: el sistema recibe entradas, las procesa y produce salidas.</p>
+${figsvg('<svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema input-output: una entrada llega desde el ambiente al sistema, que está dentro de su frontera; sale un output y otra salida vuelve al mismo sistema como retroinput"><defs><marker id="punta-tgs2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect x="6" y="6" width="508" height="208" rx="12" class="s-linea" stroke-dasharray="2 6"/><text x="20" y="28" class="s-texto">Ambiente</text><rect x="170" y="58" width="180" height="92" rx="10" class="s-linea" stroke-dasharray="8 5"/><text x="260" y="50" text-anchor="middle" class="s-texto">Frontera</text><rect x="186" y="74" width="148" height="60" rx="8" class="s-acento"/><text x="260" y="109" text-anchor="middle" class="s-texto">Sistema</text><line x1="40" y1="104" x2="166" y2="104" class="s-linea" marker-end="url(#punta-tgs2)"/><text x="52" y="94" class="s-texto">Input</text><line x1="352" y1="104" x2="490" y2="104" class="s-linea" marker-end="url(#punta-tgs2)"/><text x="400" y="94" class="s-texto">Output</text><path d="M430 104 V186 H260 V154" class="s-linea" marker-end="url(#punta-tgs2)"/><text x="300" y="204" class="s-texto">Retroinput</text></svg>', 'El esquema input-output.')}
+<ul>
+<li><b>Input (entrada):</b> lo que el sistema toma del ambiente para funcionar: energía, materia o información.</li>
+<li><b>Output (salida):</b> lo que el sistema produce. Según <b>a dónde va</b>, tiene tres nombres:</li>
+</ul>
+${tabla(['Salida', 'A dónde va', 'Ejemplo'], [
+  ['<b>Servicio</b>', 'A <b>otro</b> sistema parecido, que la usa como entrada.', 'Compras le entrega la mercadería a Depósito.'],
+  ['<b>Función</b>', 'Al <b>sistema mayor</b> del que forma parte, para mantenerlo.', 'La sangre que bombea el corazón mantiene vivo a todo el cuerpo.'],
+  ['<b>Retroinput</b>', 'Vuelve al <b>mismo</b> sistema.', 'Una huerta guarda parte de sus semillas para sembrarlas la temporada siguiente.']
+])}
+${ojo('En TGS, «función» no significa «para qué sirve algo»: es la salida que mantiene al <b>sistema mayor</b>.')}
+${pensa('Servicio, función y retroinput son todas salidas. ¿Qué es lo único que mirás para distinguirlas?', 'El <b>destino</b>: si va a otro sistema, es servicio; si mantiene al sistema mayor, es función; si vuelve al mismo sistema, es retroinput.')}
+<h3>Modelo, nivel de resolución y caja negra</h3>
+<ul>
+<li><b>Modelo:</b> una representación <b>simplificada</b> de un sistema, armada por quien lo estudia. Simplificar es la esencia de modelar. Un mismo sistema admite varios modelos, según para qué se lo estudie.</li>
+<li><b>Nivel de resolución:</b> cuánto <b>detalle</b> tiene el modelo. Más resolución, más partes y relaciones; menos resolución, más simple.</li>
+<li><b>Caja negra:</b> un elemento del que te importa <b>qué hace</b> (qué entra y qué sale) pero no <b>cómo está hecho</b> por dentro.</li>
+</ul>
+${ej('Al modelar el tránsito de una ciudad, cada auto es una caja negra: importa cómo circula, no cómo funciona su motor.')}
+${clave('Por eso se dice que el sistema «está en el ojo del observador» (Chadwick): <b>quien lo estudia</b> decide dónde poner la frontera, qué modelo armar y cuánto detalle mostrar.')}
+${pensa('Si subís el nivel de resolución de un modelo, ¿qué pasa con las cajas negras?', 'Se abren: lo que antes era una caja negra pasa a describirse por dentro, con sus propias partes y relaciones. El modelo gana detalle pero pierde simplicidad.')}
+${extra(`<p><b>Otra definición:</b> Rosnay define el sistema como un conjunto de elementos en interacción dinámica, organizados jerárquicamente en función de un fin.</p>
+<p><b>Estructura primaria e hiperestructura:</b> la primaria son las relaciones internas; la hiperestructura, las externas. Las relaciones pueden ser recíprocas (circularidad) o de un solo sentido.</p>
+<p><b>Principios estructurales</b> (los cuatro elementos donde se reconoce la estructura): el <b>límite</b> (la membrana de una célula), las <b>categorías de elementos</b> (las moléculas, los habitantes), el <b>almacenamiento</b> (stocks de energía, materia e información) y la <b>red de comunicación</b> que permite los intercambios internos.</p>
+<p><b>Dinámica de sistemas</b> (Forrester): método para armar modelos formales. Pasos: observar el comportamiento del sistema real → identificar sus componentes y procesos → identificar sus ciclos de retroalimentación → construir un modelo cuantificado → cargarlo en una computadora → usarlo para simular.</p>`)}
 `,
-      mem: ['Sistema = elementos que interactúan de forma organizada formando una unidad.', 'Dos miradas complementarias: todo/partes y sistema/ambiente.', 'Outputs según destino: servicio (a otro sistema), función (al sistema mayor), retroinput (al mismo).', 'Esencia del modelo: simplificar. Metamodelo más conocido: input-output.', 'Caja negra: interesa el comportamiento, no la composición.'],
+      mem: ['Sistema = elementos que interactúan de forma organizada y forman una unidad con un fin.', 'Frontera: separa el sistema del ambiente; la traza el observador.', 'Salidas según destino: servicio (otro sistema) · función (sistema mayor) · retroinput (el mismo).', 'Modelo = simplificación. Caja negra = importa qué hace, no cómo está hecho.'],
       src: 'Arnold y Osorio (1998); Flórez y Thomas (1993)',
       chk: [
         { id: 'tgs2-c1', t: 's', q: '¿Qué es el <b>ambiente</b> de un sistema?',
@@ -141,46 +150,58 @@ ${pensa('Si subís el nivel de resolución de un modelo, ¿qué pasa con las caj
       ] },
 
     /* ───────────── Lección 3 ───────────── */
-    { id: 'tgs3', t: 'Totalidad, complejidad y tipos de sistemas', min: 8,
-      pp: 'Un sistema tiene cualidades que sus partes aisladas no tienen (emergencias) y sus partes pierden algunas al integrarse (constreñimientos). Además, los sistemas se clasifican según varios criterios: origen, relación con el ambiente, comportamiento, gobierno.',
-      obj: ['Explicar la sinergia y distinguir emergencia, constreñimiento y conglomerado con ejemplos propios.', 'Diferenciar complejidad de complicación y variedad de variabilidad.', 'Clasificar un sistema concreto según los distintos criterios del material y justificar cada clasificación.'],
+    { id: 'tgs3', t: 'Propiedades y tipos de sistemas', min: 7,
+      pp: 'La <b>sinergia</b> es que el todo no se explique por sus partes sueltas: gana cualidades (emergencia) y las partes pierden otras (constreñimiento). Y los sistemas se clasifican de varias formas: abiertos o cerrados, naturales o artificiales, predecibles o no, gobernados desde afuera o por sí mismos.',
+      obj: ['Explicar la sinergia y distinguir emergencia, constreñimiento y conglomerado con ejemplos.', 'Diferenciar complejidad de complicación y variedad de variabilidad.', 'Clasificar un sistema concreto con los distintos criterios.'],
       html: `
-<p>Flórez y Thomas, siguiendo a Durand y a Morin, plantean cuatro <b>conceptos fundamentales</b> que definen un sistema: interacción, globalidad, organización y complejidad.</p>
-<h3>1. Interacción</h3>
-<p>Las relaciones entre los elementos son <b>biunívocas</b> (de ida y vuelta): si cambia un elemento, cambia la globalidad del sistema. La retroacción (<em>feedback</em>) es una forma particular de interacción. No hay que confundir <b>relación</b> (un lazo de influencia recíproca) con <b>correlación</b> (la medida del grado de dependencia entre elementos).</p>
-<h3>2. Globalidad: sinergia, emergencias y constreñimientos</h3>
-<p>Un sistema es distinto de la suma de sus elementos, y por eso conocerlo no se reduce a conocer sus partes: es la <b>sinergia</b>. Arnold y Osorio lo dicen así: un sistema es sinérgico porque el examen de sus partes aisladas no puede explicar ni predecir su comportamiento. Si en un conjunto la suma de las partes <b>es igual</b> al todo, no hay sinergia: es un <b>conglomerado</b>.</p>
-${tabla(['Concepto', 'Qué es', 'Frase'], [
-  ['Emergencia', 'Propiedades nuevas que aparecen en el sistema y no tienen las partes aisladas.', '«El todo es <b>más</b> que la suma de las partes»'],
-  ['Constreñimiento', 'Propiedades y cualidades que los elementos <b>pierden</b> al formar el sistema.', '«El todo es <b>menos</b> que la suma de las partes»'],
-  ['Conglomerado', 'Totalidad sin sinergia.', '«El todo es <b>igual</b> a la suma de las partes»']
+${def('<p><b>Sinergia es</b> que el comportamiento del sistema <b>no se pueda explicar</b> mirando sus partes por separado: «el todo no es igual a la suma de las partes». Puede ganar cualidades (emergencia) y sus partes pueden perder otras (constreñimiento).</p>')}
+<p>Cuando un sistema se forma pasan dos cosas a la vez, y hay un caso donde no pasa nada:</p>
+${tabla(['Concepto', 'Qué es', 'Frase', 'Ejemplo'], [
+  ['<b>Emergencia</b>', 'Cualidades <b>nuevas</b> que aparecen en el todo y no tienen las partes.', 'El todo es <b>más</b> que la suma', 'El agua apaga el fuego; el hidrógeno y el oxígeno, por separado, no.'],
+  ['<b>Constreñimiento</b>', 'Cualidades que las partes <b>pierden</b> al integrarse.', 'El todo es <b>menos</b> que la suma', 'Quien entra a trabajar en una empresa ya no maneja sus horarios como quiere.'],
+  ['<b>Conglomerado</b>', 'Un conjunto <b>sin sinergia</b>: no es un sistema de verdad.', 'El todo es <b>igual</b> a la suma', 'Una pila de ladrillos sueltos.']
 ])}
-${ej('El agua, vista como sistema, tiene propiedades físico-químicas distintas de las del hidrógeno y del oxígeno por separado: eso es una emergencia.')}
-${pensa('¿Puede un mismo sistema tener emergencias y constreñimientos a la vez? Dá un ejemplo.', 'Sí, se dan juntos: el conjunto gana cualidades que las partes no tenían y las partes pierden algunas. En un equipo de fútbol aparece un juego colectivo que ningún jugador tiene solo (emergencia) y cada jugador pierde libertad para moverse donde quiera, porque tiene que cubrir su posición (constreñimiento).')}
-<p>La emergencia conduce a la idea de <b>jerarquía</b>: los sistemas se encajan unos en otros. Morin lo resume: la vida es «un sistema de sistemas de sistemas» (moléculas, órganos, organismo, ecosistema, biosfera).</p>
-<h3>3. Organización</h3>
-<p>La organización es la <b>disposición de las relaciones</b> entre componentes que produce una unidad con cualidades que los componentes no tienen. Según Morin, la organización <b>transforma</b> (lleva al sistema hacia sus fines), <b>produce</b> (el resultado lo determina la función), <b>reúne</b> (articula los elementos) y <b>mantiene</b> (si se perturba, genera mecanismos de ajuste). Las uniones van de la <b>asociación</b> (los elementos conservan su individualidad) a la <b>combinación</b> (relación más estrecha y transformadora). Wiener agrega que la interdependencia interna tiene <b>grados</b>: no es completa.</p>
-<h3>4. Complejidad</h3>
-<p>Para Arnold y Osorio, la complejidad indica la <b>cantidad de elementos</b> (complejidad cuantitativa), sus <b>interacciones potenciales</b> (conectividad) y el <b>número de estados posibles</b>. Es siempre una medida <b>comparativa</b>. En su glosario definen dos medidas asociadas: <b>variedad</b> = número de elementos discretos; <b>variabilidad</b> = máximo de relaciones hipotéticamente posibles (n!). Siguiendo a Ashby, el ambiente puede alcanzar una cantidad prácticamente infinita de estados: ningún sistema puede igualarla sin diluirse en él.</p>
-${pensa('Si a un sistema de 3 elementos le agregás uno, ¿qué crece más rápido: la variedad o la variabilidad?', 'La variabilidad. La variedad pasa de 3 a 4, pero el máximo de relaciones posibles pasa de 3! = 6 a 4! = 24. Por eso la complejidad crece mucho más rápido que la cantidad de elementos.')}
-${ojo('Durand advierte: <b>complejidad no es complicación</b>. La complejidad está en todos los sistemas y se explica por su composición, por la incertidumbre del entorno y por la relación ambigua entre orden y desorden.')}
+${pensa('¿Puede un mismo sistema tener emergencias y constreñimientos a la vez? Dá un ejemplo.', 'Sí, se dan juntos. En un equipo de fútbol aparece un juego colectivo que ningún jugador tiene solo (<b>emergencia</b>) y cada jugador pierde libertad porque tiene que cubrir su posición (<b>constreñimiento</b>).')}
+<p>Como cada sistema tiene cualidades nuevas y a la vez es parte de otro más grande, los sistemas se ordenan en <b>jerarquías</b>: sistemas dentro de sistemas (célula → órgano → organismo → ecosistema).</p>
+<h3>Los cuatro conceptos que definen un sistema</h3>
+${tabla(['Concepto', 'En pocas palabras'], [
+  ['<b>Interacción</b>', 'Las relaciones son de <b>ida y vuelta</b>: si cambia una parte, cambia todo el sistema.'],
+  ['<b>Globalidad</b>', 'El sistema es una totalidad con cualidades propias (la sinergia de arriba).'],
+  ['<b>Organización</b>', 'Cómo están dispuestas las relaciones. La organización <b>transforma, produce, reúne y mantiene</b>.'],
+  ['<b>Complejidad</b>', 'Cuántos elementos hay (complejidad cuantitativa), cuántas relaciones pueden tener (conectividad) y cuántos estados posibles. Es una medida <b>comparativa</b>: sirve para decir que un sistema es más o menos complejo que otro.']
+])}
+<p>Dos medidas de la complejidad:</p>
+<ul>
+<li><b>Variedad:</b> la cantidad de elementos.</li>
+<li><b>Variabilidad:</b> la cantidad máxima de relaciones posibles entre ellos (se calcula como <b>n!</b>, el factorial).</li>
+</ul>
+${pensa('Si a un sistema de 3 elementos le agregás uno, ¿qué crece más rápido: la variedad o la variabilidad?', 'La variabilidad. La variedad pasa de 3 a 4, pero la variabilidad pasa de 3! = 6 a 4! = 24. Por eso la complejidad crece mucho más rápido que la cantidad de partes.')}
+${ojo('<b>Complejidad no es lo mismo que complicación.</b> Todos los sistemas son complejos en algún grado; complicado es otra cosa (difícil de entender o de hacer).')}
 <h3>Tipos de sistemas</h3>
-<p>No hay una clasificación única: depende del fin perseguido. El material reúne estas:</p>
-${tabla(['Criterio', 'Tipos', 'Fuente'], [
-  ['Entitividad', '<b>Reales</b> (existen sin el observador), <b>ideales</b> (construcciones simbólicas: lógica, matemáticas) y <b>modelos</b> (abstracciones de la realidad)', 'Arnold y Osorio'],
-  ['Origen', '<b>Naturales</b> / <b>artificiales</b>', 'Arnold y Osorio'],
-  ['Relación con el ambiente', '<b>Abiertos</b> (intercambian) / <b>cerrados</b> (no intercambian)', 'Ambos'],
-  ['Materialidad', '<b>Físicos</b> (tangibles) / <b>abstractos</b> (ideas)', 'Flórez y Thomas'],
-  ['Comportamiento', '<b>Deterministas</b> (predecibles, ej. unas gafas) / <b>probabilísticos</b> (ej. un animal)', 'Flórez y Thomas'],
-  ['Complejidad', 'De <b>simples</b> a <b>complejos</b>', 'Flórez y Thomas'],
-  ['Gobierno', '<b>Gobernados</b> (los dirige un agente externo) / <b>autogobernados</b> (dirigen, modifican y corrigen sus actos)', 'Flórez y Thomas']
+<p>No hay una sola clasificación: depende de qué criterio uses.</p>
+${tabla(['Criterio', 'Tipos', 'Ejemplo'], [
+  ['Qué tipo de entidad es (<b>entitividad</b>)', '<b>Reales</b> (existen aunque nadie los mire) · <b>ideales</b> (construcciones simbólicas) · <b>modelos</b> (representaciones de la realidad)', 'Una galaxia · la matemática · un plano'],
+  ['Origen', '<b>Naturales</b> · <b>artificiales</b> (hechos por el ser humano)', 'Un río · un puente'],
+  ['Relación con el ambiente', '<b>Abiertos</b> (intercambian con el ambiente) · <b>cerrados</b> (no intercambian)', 'Una empresa · un termo bien cerrado'],
+  ['Materialidad', '<b>Físicos</b> (se pueden tocar) · <b>abstractos</b> (ideas)', 'Una computadora · un plan de estudios'],
+  ['Comportamiento', '<b>Deterministas</b> (se puede predecir qué harán) · <b>probabilísticos</b> (no del todo)', 'Una calculadora · un animal'],
+  ['Gobierno', '<b>Gobernados</b> (los dirige alguien de afuera) · <b>autogobernados</b> (se dirigen y corrigen solos)', 'Un auto · una persona']
 ])}
-<p>Stafford Beer cruza <b>complejidad</b> y <b>determinismo</b>: las máquinas son complejas pero deterministas; tirar una moneda es un sistema simple con dos posibilidades. Chorley y Kennedy ordenan por complejidad creciente: sistemas <b>morfológicos</b> → <b>en cascada</b> → de <b>proceso-respuesta</b> → de <b>control</b> (controlados por el hombre).</p>
-<p>Dos tipos más del glosario de Arnold y Osorio: el <b>sistema trivial</b>, muy predecible, que ante el mismo input da el mismo output y no cambia con la experiencia; y el <b>sistema cibernético</b>, con dispositivos internos de autocomando que reaccionan ante cambios del ambiente con respuestas variables para cumplir sus fines. La <b>cibernética</b> (del griego <em>kibernetes</em>, timonear una goleta) estudia el control y la comunicación en máquinas y seres vivos, y es la que estudia cómo se dirigen los sistemas autogobernados.</p>
-${pensa('¿En qué se diferencia un sistema trivial de uno cibernético?', 'El trivial responde siempre con el mismo output al mismo input y no cambia con la experiencia. El cibernético tiene autocomando: ante cambios del ambiente elabora respuestas variables para cumplir sus fines.')}
-${ojo('En sentido estricto, para Flórez y Thomas solo el ser humano y sus manifestaciones socioculturales son autogobernados; hay máquinas <b>relativamente</b> autogobernadas, como una computadora programada para aprender de sus errores.')}
+<p>Dos tipos más que conviene distinguir:</p>
+<ul>
+<li><b>Sistema trivial:</b> muy predecible. Ante la misma entrada, da siempre la misma salida y <b>no aprende</b>. Ej.: un timbre, que suena igual cada vez que apretás el botón.</li>
+<li><b>Sistema cibernético:</b> tiene mecanismos propios de control: mide lo que pasa afuera y <b>ajusta su respuesta</b> para cumplir su fin. Ej.: el piloto automático de un avión, que corrige el rumbo según el viento.</li>
+</ul>
+<p>La <b>cibernética</b> (del griego <em>kibernetes</em>, «timonel») estudia justamente cómo se controlan y se comunican máquinas y seres vivos.</p>
+${pensa('¿En qué se diferencia un sistema trivial de uno cibernético?', 'El trivial responde siempre igual a la misma entrada y no cambia con la experiencia. El cibernético se controla a sí mismo: según lo que pasa en el ambiente, ajusta su respuesta para cumplir su fin.')}
+${ojo('En sentido estricto, solo las personas (y lo que construyen social y culturalmente) son del todo <b>autogobernadas</b>. Una máquina que aprende de sus errores es <b>relativamente</b> autogobernada.')}
+${extra(`<p><b>Relación no es correlación:</b> la relación es un lazo de influencia; la correlación es la medida de cuánto dependen dos elementos entre sí.</p>
+<p><b>Tipos de unión en la organización:</b> van de la <b>asociación</b> (las partes conservan su individualidad) a la <b>combinación</b> (una relación más estrecha que las transforma). Wiener agrega que la interdependencia interna tiene grados: nunca es completa.</p>
+<p><b>Por qué ningún sistema iguala a su ambiente</b> (Ashby): el ambiente puede tener una cantidad casi infinita de estados.</p>
+<p><b>Otras clasificaciones del material:</b> Stafford Beer cruza complejidad y determinismo (una máquina es compleja pero determinista; tirar una moneda es simple, con dos posibilidades). Chorley y Kennedy ordenan por complejidad creciente: sistemas <b>morfológicos</b> → <b>en cascada</b> → de <b>proceso-respuesta</b> → de <b>control</b>.</p>
+<p><b>Reales y conceptuales</b> (Bertalanffy): una célula o una galaxia son reales; la lógica o la música, conceptuales.</p>`)}
 `,
-      mem: ['Cuatro conceptos fundamentales: interacción, globalidad, organización, complejidad.', 'Emergencia = el todo es más · constreñimiento = el todo es menos · conglomerado = igual.', 'La organización transforma, produce, reúne y mantiene.', 'Variedad = cantidad de elementos · variabilidad = máximo de relaciones (n!).', 'Complejidad ≠ complicación.'],
+      mem: ['Sinergia: el todo no se explica por las partes sueltas.', 'Emergencia = el todo es más · constreñimiento = las partes pierden · conglomerado = sin sinergia.', 'Interacción, globalidad, organización, complejidad.', 'Variedad = cantidad de elementos · variabilidad = n! relaciones. Complejidad ≠ complicación.', 'Trivial: misma entrada, misma salida. Cibernético: se autocontrola y ajusta.'],
       src: 'Flórez y Thomas (1993); Arnold y Osorio (1998)',
       chk: [
         { id: 'tgs3-c1', t: 's', q: 'Las propiedades que <b>pierden</b> los elementos al integrarse en un sistema se llaman:',
@@ -193,7 +214,7 @@ ${ojo('En sentido estricto, para Flórez y Thomas solo el ser humano y sus manif
           w: 'Los sistemas triviales son altamente predecibles y no modifican su comportamiento con la experiencia.',
           n: [null, 'Es al revés: son altamente predecibles.', 'Es el sistema cibernético el que da respuestas variables ante cambios del ambiente.'],
           src: 'Arnold y Osorio (1998)' },
-        { id: 'tgs3-c3', t: 's', q: 'Según su <b>entitividad</b>, Arnold y Osorio clasifican los sistemas en:',
+        { id: 'tgs3-c3', t: 's', q: 'Según qué tipo de entidad son (su <b>entitividad</b>), los sistemas se clasifican en:',
           o: ['Reales, ideales y modelos', 'Naturales y artificiales', 'Abiertos y cerrados', 'Gobernados y autogobernados'],
           w: 'Por entitividad: reales (independientes del observador), ideales (construcciones simbólicas) y modelos (abstracciones de la realidad).',
           n: [null, 'Esa es la clasificación según el origen.', 'Esa es según la relación con el ambiente.', 'Esa es la de Flórez y Thomas según el gobierno.'],
@@ -201,53 +222,62 @@ ${ojo('En sentido estricto, para Flórez y Thomas solo el ser humano y sus manif
       ] },
 
     /* ───────────── Lección 4 ───────────── */
-    { id: 'tgs4', t: 'Cómo se regula y cambia un sistema', min: 9,
-      pp: 'Los sistemas abiertos se regulan con retroalimentación: la negativa estabiliza y la positiva amplifica el cambio. Importan energía e información para no caer en la entropía y, al cruzar ciertos umbrales, su evolución cambia de golpe.',
-      obj: ['Distinguir retroalimentación negativa y positiva y relacionarlas con homeostasis, morfostasis y morfogénesis.', 'Explicar por qué los sistemas cerrados tienden a la entropía y cómo los abiertos la contrarrestan.', 'Reconocer equifinalidad, multifinalidad y los cinco tipos de umbral en situaciones concretas.'],
+    { id: 'tgs4', t: 'Cómo se regula y cambia un sistema', min: 8,
+      pp: 'Un sistema se mantiene o cambia gracias a la <b>retroalimentación</b>: mira el resultado de lo que hizo y ajusta. La <b>negativa</b> corrige desvíos (estabiliza); la <b>positiva</b> los agranda (hace crecer o cambiar). Si un sistema no recibe nada de afuera, se desordena: eso es la <b>entropía</b>.',
+      obj: ['Distinguir retroalimentación negativa y positiva con ejemplos.', 'Explicar entropía y negentropía y por qué los sistemas cerrados se desordenan.', 'Reconocer homeostasis, equifinalidad, multifinalidad y los tipos de umbral.'],
       html: `
 <h3>Retroalimentación</h3>
-<p>Es el proceso por el cual un sistema abierto <b>recoge información sobre los efectos de sus decisiones</b> en el medio, y esa información actúa sobre sus acciones siguientes. Gracias a ella, el sistema se regula según sus efectos <b>reales</b> y no según un programa fijo de outputs. En los sistemas complejos se combinan los dos tipos.</p>
-${tabla(['', 'Retroalimentación negativa', 'Retroalimentación positiva'], [
-  ['Qué prima', 'El <b>control</b>', 'La <b>amplificación de las desviaciones</b>'],
-  ['Efecto', 'Estabiliza; mantiene determinados objetivos (autorregulación)', 'Refuerza la variación inicial; crecimiento y diferenciación'],
+${def('<p><b>Retroalimentación es</b> cuando un sistema <b>recibe información sobre los resultados de lo que hizo</b> y la usa para decidir lo que hace después. Así se regula según lo que realmente pasa, y no según un plan fijo.</p>')}
+${tabla(['', 'Retroalimentación <b>negativa</b>', 'Retroalimentación <b>positiva</b>'], [
+  ['Qué hace', '<b>Corrige</b> el desvío: lo achica', '<b>Agranda</b> el desvío: lo refuerza'],
+  ['Para qué', 'Mantener estable el sistema (control)', 'Hacer crecer o cambiar el sistema'],
   ['Se asocia con', 'Homeostasis, morfostasis', 'Morfogénesis'],
-  ['Flórez y Thomas', 'Mantiene la constancia; efectos estabilizantes', 'Acelera la transformación; efectos acumulativos y finalmente desintegrantes (ruptura)']
+  ['Ejemplo', 'Un termostato: si hace calor apaga la estufa, si hace frío la prende.', 'Un video se comparte mucho, aparece en más pantallas y se comparte todavía más.']
 ])}
-${ojo('«Negativa» <b>no</b> quiere decir mala: es la que estabiliza. Y la positiva no es siempre buena: Flórez y Thomas la describen como acumulativa y finalmente desintegrante, mientras que Arnold y Osorio la ligan al crecimiento y la adaptación.')}
-${pensa('Un comercio revisa cada noche su stock: si algo bajó del mínimo, lo repone; si sobra, deja de pedirlo. ¿Qué retroalimentación es y por qué?', '<b>Negativa</b>: usa la información sobre los efectos para corregir la desviación y mantener un objetivo (el stock entre el mínimo y el máximo). Prima el control, no la amplificación.')}
-<p>Conceptos cercanos: la <b>circularidad</b> es la autocausación (A causa B, B causa C y C causa A); la <b>recursividad</b>, en Arnold y Osorio, es introducir los resultados de las operaciones de un sistema en él mismo; el <b>retroinput</b> es la salida que vuelve al propio sistema.</p>
-${fuera('En otros libros, «recursividad» se usa para la idea de sistemas que contienen sistemas con sus mismas propiedades. En el material de la materia vale la definición de Arnold y Osorio de arriba.')}
+${ojo('«Negativa» <b>no</b> quiere decir mala: es la que estabiliza. Y la positiva no siempre es buena: si no se frena, el crecimiento puede terminar desarmando el sistema.')}
+${pensa('Un comercio revisa cada noche su stock: si algo bajó del mínimo, lo repone; si sobra, deja de pedirlo. ¿Qué retroalimentación es y por qué?', '<b>Negativa</b>: usa el resultado para corregir el desvío y mantener el stock entre el mínimo y el máximo.')}
+<p>Los sistemas complejos usan <b>las dos</b>: la negativa para no desarmarse y la positiva para crecer y adaptarse.</p>
 <h3>Mantener la forma o cambiarla</h3>
-<ul>
-<li><b>Homeostasis:</b> compensaciones internas que, ante cambios del ambiente, sustituyen, bloquean o complementan esos cambios para mantener invariante la estructura. Flórez y Thomas: autorregulación que mantiene constante el medio interno y permite el <b>equilibrio dinámico</b> (<em>steady state</em>). Si lo que se mantiene es una forma dinámica o trayectoria, se habla de <b>homeorrosis</b>.</li>
-<li><b>Morfostasis:</b> procesos que preservan una forma, organización o estado; reducen o controlan las desviaciones (retroalimentación negativa).</li>
-<li><b>Morfogénesis:</b> procesos por los que el sistema elabora o modifica su forma para seguir viable: diferenciación, especialización, aprendizaje (retroalimentación positiva).</li>
-<li><b>Viabilidad:</b> medida de la capacidad de sobrevivir y adaptarse (morfostasis y morfogénesis) a un medio que cambia.</li>
-</ul>
+${tabla(['Concepto', 'Qué es', 'Ejemplo'], [
+  ['<b>Homeostasis</b>', 'El sistema compensa los cambios de afuera para mantener estable lo de adentro (equilibrio dinámico).', 'El cuerpo mantiene estable el azúcar en sangre, comas mucho o poco.'],
+  ['<b>Morfostasis</b>', 'Procesos que <b>mantienen</b> la forma u organización del sistema (retro negativa).', 'Una empresa que sigue sus procedimientos y corrige desvíos.'],
+  ['<b>Morfogénesis</b>', 'Procesos que <b>cambian</b> la forma del sistema para que siga siendo viable: crecer, especializarse, aprender (retro positiva).', 'Un diario de papel que pierde lectores y se reorganiza para publicar en internet.'],
+  ['<b>Viabilidad</b>', 'La capacidad de sobrevivir y adaptarse a un ambiente que cambia (combinando las dos anteriores).', 'Una empresa que mantiene lo que le funciona y cambia lo que no.']
+])}
 <h3>Entropía y negentropía</h3>
-<p>Por el segundo principio de la termodinámica, lo más probable para un sistema es su <b>progresiva desorganización</b> y su homogeneización con el ambiente: eso es la <b>entropía</b>. Los sistemas <b>cerrados</b> están condenados a ella. Los <b>abiertos</b> pueden revertirla, al menos por un tiempo, importando energía del ambiente para mantener su organización: eso es la <b>negentropía</b>. La <b>información</b> es la corriente negentrópica más importante: a diferencia de la energía, comunicarla no la elimina del emisor. La <b>energía</b>, en cambio, sigue la ley de conservación: la que permanece en el sistema es igual a la importada menos la exportada.</p>
+${def('<p><b>Entropía es</b> la tendencia de todo sistema a <b>desordenarse</b> y terminar igualándose con su ambiente (viene de la segunda ley de la termodinámica).</p><p><b>Negentropía es</b> lo contrario: lo que el sistema <b>toma de afuera</b> (energía, información) para mantener su orden.</p>')}
 ${tabla(['Sistema abierto', 'Sistema cerrado'], [
-  ['Importa y procesa energía, materia e información; es propio de todos los seres vivos.', 'Ningún elemento entra ni sale.'],
-  ['Sus intercambios determinan su viabilidad.', 'Llega a su máximo equilibrio al igualarse con el medio.'],
-  ['Puede mantener su organización (negentropía).', 'Está condenado a la desorganización (entropía).']
+  ['Intercambia energía, materia e información con el ambiente. Ej.: todo ser vivo, una empresa.', 'No intercambia nada con el ambiente.'],
+  ['Puede frenar la entropía importando recursos (negentropía).', 'Está <b>condenado</b> a la entropía: se desordena hasta igualarse con el medio.']
 ])}
-${pensa('¿Por qué la información es una corriente negentrópica más importante que la energía?', 'Porque comunicarla <b>no la elimina</b> del emisor: el que la da la conserva y el que la recibe la suma. Con la energía rige la conservación: lo que se exporta se resta de lo que queda en el sistema.')}
-<p>Flórez y Thomas lo explican con otros términos: la entropía es la medida de la degradación de la energía, la «antiorganización». La <b>entropía positiva</b> aparece cuando las contradicciones superan a los mecanismos reguladores (máximo de entropía, típico de sistemas cerrados); la <b>entropía negativa o negantropía</b> se da cuando el sistema logra contrarrestar la desorganización (mínimo de entropía, propio de los seres vivos). La mayor complejidad y diferenciación que trae la evolución se llama <b>sintropía</b>.</p>
-${parcial('Si te preguntan qué es la entropía, definí la idea común (tendencia a la desorganización, ligada a la segunda ley de la termodinámica) y aclará de qué autor tomás los matices: Arnold y Osorio hablan de entropía/negentropía; Flórez y Thomas, de entropía positiva/negativa.')}
+${ej('Un grupo de teatro que no suma actores ni recibe público ni ideas nuevas se va desarmando: actúa como un sistema cerrado. Si consigue gente y recursos de afuera, puede mantener su orden.')}
+<p>La <b>información</b> es la fuente de negentropía más importante, porque al compartirla <b>no se pierde</b>: el que la da la sigue teniendo. Con la energía no pasa eso: lo que un sistema entrega, lo pierde.</p>
+${pensa('¿Por qué la información es mejor fuente de negentropía que la energía?', 'Porque comunicarla <b>no la elimina</b> del que la da: los dos la tienen. La energía, en cambio, se conserva: lo que sale del sistema se resta de lo que queda.')}
+${parcial('El material usa dos vocabularios para la misma idea. Si decís «entropía» y «negentropía», también podés encontrarlo como «entropía positiva» (<b>máximo de entropía</b>: el desorden le gana a los mecanismos que regulan al sistema; típico de los cerrados) y «entropía negativa» o «negantropía» (<b>mínimo de entropía</b>: el sistema logra contrarrestar el desorden; típico de los seres vivos).')}
 <h3>Equifinalidad y multifinalidad</h3>
-<p><b>Equifinalidad:</b> un sistema vivo puede llegar al <b>mismo estado final</b> partiendo de condiciones iniciales distintas y por caminos distintos. El proceso inverso es la <b>multifinalidad</b>: condiciones iniciales similares llevan a estados finales diferentes. Mantener el equilibrio en un sistema abierto exige importar recursos del ambiente.</p>
-<h3>Principios funcionales y umbrales (Flórez y Thomas)</h3>
-<p>El funcionamiento se apoya en <b>flujos</b> (energía, materia o información que circulan), <b>compuertas</b> o llaves (aceleran o retardan una parte; centros de decisión), <b>discontinuidades</b> o umbrales (límites máximos y mínimos de funcionamiento) y <b>feedback</b>. Un <b>umbral</b> es el punto donde cambian las características internas del sistema y su evolución salta; suele ser el resultado de una acumulación previa de energía, materia o tensiones.</p>
-${tabla(['Umbral', 'Qué pasa', 'Ejemplo del material'], [
-  ['Manifestación', 'El fenómeno aparece cuando se supera un valor mínimo.', 'Cantidad de habitantes a partir de la cual hace falta un acueducto.'],
-  ['Extinción', 'Algo disminuye hasta que el fenómeno deja de funcionar.', 'Por debajo de un valor crítico de lluvias, el ecosistema da paso al desierto.'],
-  ['Divergencia', 'Cambia bruscamente la velocidad, pero <b>no</b> el sentido.', 'Una helada en Brasil sube el precio del café, que luego retoma su tendencia.'],
-  ['Inversión', 'La evolución pasa al sentido <b>contrario</b> (curvas en U o V).', 'El paso de un sistema totalitario a uno democrático.'],
-  ['Saturación', 'Se alcanza la capacidad máxima del sistema.', 'El suelo ya no infiltra más agua y se produce escurrimiento.']
+<ul>
+<li><b>Equifinalidad:</b> llegar al <b>mismo final</b> desde puntos de partida <b>distintos</b> y por caminos distintos. Ej.: dos estudiantes que arrancan con formaciones muy distintas y terminan con el mismo título.</li>
+<li><b>Multifinalidad:</b> lo inverso: puntos de partida <b>parecidos</b> que terminan en finales <b>distintos</b>. Ej.: dos hermanos criados igual con vidas muy distintas.</li>
+</ul>
+<h3>Umbrales</h3>
+<p>Un <b>umbral</b> es el punto en que el sistema <b>cambia de golpe</b> su comportamiento. Suele llegar después de una acumulación (de gente, de agua, de tensiones).</p>
+${tabla(['Umbral', 'Qué pasa', 'Ejemplo'], [
+  ['<b>Manifestación</b>', 'Algo <b>aparece</b> al superar un mínimo.', 'Con cierta cantidad de habitantes, hace falta un acueducto.'],
+  ['<b>Extinción</b>', 'Algo <b>deja de funcionar</b> al bajar de un mínimo.', 'Con muy poca lluvia, el ecosistema se vuelve desierto.'],
+  ['<b>Divergencia</b>', 'Cambia de golpe la <b>velocidad</b>, pero sigue en el mismo sentido.', 'Una helada sube el precio del café, que después retoma su tendencia.'],
+  ['<b>Inversión</b>', 'La evolución pasa a ir en <b>sentido contrario</b>.', 'Un país pasa de un régimen totalitario a uno democrático.'],
+  ['<b>Saturación</b>', 'Se llega a la <b>capacidad máxima</b>.', 'El suelo ya no absorbe más agua y se inunda.']
 ])}
-${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversión?', 'En la divergencia cambia bruscamente la <b>velocidad</b>, pero la evolución sigue en el mismo sentido. En la inversión cambia el <b>sentido</b>: la evolución pasa a ir al revés (curvas en U o en V).')}
+${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversión?', 'En la divergencia cambia bruscamente la <b>velocidad</b>, pero la evolución sigue en el mismo sentido. En la inversión cambia el <b>sentido</b>: pasa a ir al revés.')}
+${extra(`<p><b>Conceptos cercanos a la retroalimentación:</b> <b>circularidad</b> es la autocausación (A causa B, B causa C y C causa A). <b>Recursividad</b>, en el material, es volver a meter en el sistema los resultados de sus propias operaciones. <b>Retroinput</b> es la salida que vuelve al mismo sistema.</p>
+<p>Ojo: en otros libros, «recursividad» se usa para la idea de sistemas que contienen sistemas con sus mismas propiedades. Para la materia vale la definición de arriba.</p>
+<p><b>Homeorrosis:</b> como la homeostasis, pero lo que se mantiene es una trayectoria o forma en movimiento, no un estado fijo.</p>
+<p><b>Energía:</b> sigue la ley de conservación: la que queda en el sistema es igual a la que entró menos la que salió.</p>
+<p><b>Sintropía:</b> la mayor complejidad y diferenciación a la que lleva la evolución de un sistema.</p>
+<p><b>Principios funcionales:</b> el funcionamiento de un sistema se apoya en <b>flujos</b> (energía, materia o información que circulan), <b>compuertas</b> (centros de decisión que aceleran o frenan una parte), <b>discontinuidades</b> o umbrales (límites máximos y mínimos) y <b>feedback</b>.</p>
+<p><b>Dos miradas sobre la retro positiva:</b> un texto la describe como acumulativa y al final desintegrante (puede romper el sistema); el otro la liga al crecimiento y la adaptación. Las dos son ciertas: depende de si se la controla.</p>`)}
 `,
-      mem: ['Retro negativa = control = morfostasis = mantener.', 'Retro positiva = amplificación = morfogénesis = cambiar.', 'Cerrado → entropía · abierto → negentropía (importa energía e información).', 'Equifinalidad: distintos inicios, mismo final. Multifinalidad: inicios similares, finales distintos.', 'Umbrales: manifestación, extinción, divergencia, inversión, saturación.'],
+      mem: ['Retro negativa = corrige = estabiliza = morfostasis/homeostasis.', 'Retro positiva = amplifica = cambia o crece = morfogénesis.', 'Entropía = tendencia al desorden. Cerrado → se desordena; abierto → importa negentropía (energía e información).', 'Equifinalidad: distintos inicios, mismo final. Multifinalidad: inicios parecidos, finales distintos.', 'Umbrales: manifestación, extinción, divergencia (velocidad), inversión (sentido), saturación (tope).'],
       src: 'Arnold y Osorio (1998); Flórez y Thomas (1993)',
       chk: [
         { id: 'tgs4-c1', t: 's', q: '¿Qué caracteriza a la retroalimentación <b>positiva</b>?',
@@ -268,6 +298,7 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
       ] }
   ],
 
+
   preguntas: [
     /* ── tgs1: origen y enfoque ── */
     { id: 'tgs-01', l: 'tgs1', t: 's', dif: 1, q: '¿Quién acuñó la denominación «Teoría General de Sistemas»?',
@@ -283,14 +314,14 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
       src: 'Arnold y Osorio (1998)' },
     { id: 'tgs-03', l: 'tgs1', t: 'vf', dif: 2, q: 'La TGS surge como una continuación del enfoque analítico-reduccionista y de sus principios mecánico-causales.',
       o: ['Falso: surge ante el agotamiento de ese enfoque; su clave es la totalidad orgánica.', 'Verdadero: profundiza el análisis de las partes aisladas para explicar el todo.', 'Falso: surge de la física atómica y su principio clave es la causalidad lineal.'],
-      w: 'Arnold y Osorio: la TGS surge en respuesta al agotamiento e inaplicabilidad de los enfoques analítico-reduccionistas; su principio clave es la totalidad orgánica.',
+      w: 'La TGS surge en respuesta al agotamiento e inaplicabilidad de los enfoques analítico-reduccionistas; su principio clave es la totalidad orgánica.',
       n: [null, 'Es lo contrario: la TGS pone el foco en las relaciones y la totalidad.', 'La TGS no comparte la causalidad lineal ni toma a la física como único modelo.'],
       src: 'Arnold y Osorio (1998)' },
     { id: 'tgs-04', l: 'tgs1', t: 'par', dif: 1, q: 'Uní cada enfoque de la teoría de sistemas con su referente.',
       o: [['Cibernética', 'N. Wiener'], ['Teoría de la información', 'C. Shannon y W. Weaver'], ['Dinámica de sistemas', 'J. Forrester'], ['Teoría de los juegos', 'J. von Neumann'], ['Teoría de los autómatas', 'A. Turing']],
       w: 'Bertalanffy reconoce que la teoría de sistemas reúne enfoques distintos: cibernética (Wiener), información (Shannon y Weaver), juegos (von Neumann), autómatas (Turing); Forrester es el de la dinámica de sistemas.',
       src: 'Arnold y Osorio (1998)' },
-    { id: 'tgs-05', l: 'tgs1', t: 'caso', dif: 3, q: 'Para estudiar la contaminación de un río, un biólogo, un economista y un sociólogo trabajan por separado, cada uno desde su disciplina, y al final juntan sus informes en un solo documento. Según Flórez y Thomas, ¿qué describe este trabajo?',
+    { id: 'tgs-05', l: 'tgs1', t: 'caso', dif: 3, q: 'Para estudiar la contaminación de un río, un biólogo, un economista y un sociólogo trabajan por separado, cada uno desde su disciplina, y al final juntan sus informes en un solo documento. ¿Qué describe este trabajo?',
       o: ['Multidisciplinariedad: miradas separadas que se «cosen» al final', 'Interdisciplinariedad: construyen juntos un objeto de estudio nuevo', 'Isomorfismo: transfieren leyes formalmente idénticas entre sus campos'],
       w: 'Flórez y Thomas distinguen la multidisciplinariedad (cada especialista ve el mismo objeto desde su perspectiva y luego se «cosen» las visiones) de la interdisciplinariedad que pide la TGS.',
       n: [null, 'En la interdisciplinariedad todos participan en construir un objeto nuevo; acá cada uno trabaja aparte.', 'El isomorfismo habla de leyes formalmente idénticas en distintos campos, no de cómo se organiza el equipo.'],
@@ -305,13 +336,13 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
       w: 'La ontología se ocupa de qué es un sistema y de problemas como distinguir un sistema real (una célula) de uno conceptual (la música).',
       n: [null, 'La epistemología trata la distancia de la TGS respecto del positivismo lógico, no qué tipo de existencia tiene cada sistema.', 'La filosofía de valores trata la relación entre los seres humanos y el mundo.'],
       src: 'Arnold y Osorio (1998)' },
-    { id: 'tgs-08', l: 'tgs1', t: 'comp', dif: 1, q: 'Según Arnold y Osorio, el principio clave en que se basa la TGS es la noción de ___.',
+    { id: 'tgs-08', l: 'tgs1', t: 'comp', dif: 1, q: 'El principio clave en que se basa la TGS es la noción de ___.',
       o: ['totalidad orgánica', 'causalidad lineal', 'imagen inorgánica', 'descomposición analítica'],
       w: 'La TGS se basa en la totalidad orgánica; el paradigma anterior se fundaba en una imagen inorgánica del mundo.',
       n: [null, 'La TGS no comparte la causalidad lineal o unidireccional.', 'La imagen inorgánica era la del paradigma anterior.', 'Descomponer en partes es lo propio del enfoque reduccionista.'],
       src: 'Arnold y Osorio (1998)' },
-    { id: 'tgs-09', l: 'tgs1', t: 'vf', dif: 2, q: 'Para Flórez y Thomas, el enfoque sistémico reemplaza por completo al enfoque analítico.',
-      o: ['Falso: los ven complementarios, aunque irreductibles el uno al otro.', 'Verdadero: el análisis de partes ya no tiene lugar en la ciencia.', 'Verdadero: el enfoque analítico solo sirve para sistemas cerrados.'],
+    { id: 'tgs-09', l: 'tgs1', t: 'vf', dif: 2, q: 'El enfoque sistémico reemplaza por completo al enfoque analítico.',
+      o: ['Falso: son complementarios, aunque uno no se reduce al otro.', 'Verdadero: el análisis de partes ya no tiene lugar en la ciencia.', 'Verdadero: el enfoque analítico solo sirve para sistemas cerrados.'],
       w: 'Flórez y Thomas dicen que, más que una oposición, entre los enfoques analítico y sistémico hay complementariedad, aunque uno no se reduzca al otro.',
       n: [null, 'El material no descarta el análisis; lo considera complementario.', 'El material no limita el enfoque analítico a los sistemas cerrados.'],
       src: 'Flórez y Thomas (1993)' },
@@ -321,12 +352,12 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
       src: 'Flórez y Thomas (1993); Arnold y Osorio (1998)' },
 
     /* ── tgs2: el sistema y sus partes ── */
-    { id: 'tgs-11', l: 'tgs2', t: 's', dif: 1, q: 'Según Flórez y Thomas, ¿qué dos conceptos «arman» la definición de sistema?',
+    { id: 'tgs-11', l: 'tgs2', t: 's', dif: 1, q: 'Además del objetivo, ¿qué dos conceptos arman la definición de sistema?',
       o: ['La interrelación de elementos y la totalidad', 'La entropía y la retroalimentación del sistema', 'Las entradas y las salidas del sistema', 'La frontera y el ambiente que la rodea'],
       w: 'En la definición (elementos que de forma organizada interactúan formando una unidad) están la interrelación de elementos (estructura) y la totalidad (holismo o sinergia).',
       n: [null, 'Son procesos funcionales, no los dos conceptos de la definición.', 'Es el esquema de entradas y salidas, una de las perspectivas para estudiarlo.', 'Son conceptos de la perspectiva sistema/ambiente, no de la definición.'],
       src: 'Flórez y Thomas (1993)' },
-    { id: 'tgs-12', l: 'tgs2', t: 'par', dif: 1, q: 'Uní cada concepto con su definición según Arnold y Osorio.',
+    { id: 'tgs-12', l: 'tgs2', t: 'par', dif: 1, q: 'Uní cada concepto con su definición.',
       o: [['Input', 'Importación de recursos para iniciar el ciclo de actividades'], ['Servicio', 'Output que sirve de input a otros sistemas equivalentes'], ['Función', 'Output dirigido a mantener al sistema mayor'], ['Retroinput', 'Salida del sistema dirigida al mismo sistema']],
       w: 'Input es lo que entra; los outputs se diferencian según su destino en servicios (a otros sistemas), funciones (al sistema mayor) y retroinputs (al mismo sistema).',
       src: 'Arnold y Osorio (1998)' },
@@ -335,31 +366,31 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
       w: 'Es una salida del sistema que vuelve al mismo sistema: un retroinput. En sistemas humanos y sociales corresponde a la autorreflexión.',
       n: [null, 'Un servicio sirve de input a otro sistema, no al mismo.', 'La función es un output dirigido a mantener al sistema mayor.', 'No viene del ambiente: lo produce el propio equipo.'],
       src: 'Arnold y Osorio (1998)' },
-    { id: 'tgs-14', l: 'tgs2', t: 's', dif: 2, q: '¿Qué dicen Arnold y Osorio sobre la demarcación de la frontera de un sistema?',
-      o: ['Que corrientemente queda en manos de un observador', 'Que siempre coincide con un corte físico visible', 'Que la impone el ambiente sobre el sistema', 'Que solo existe en los sistemas cerrados'],
+    { id: 'tgs-14', l: 'tgs2', t: 's', dif: 2, q: '¿Qué es correcto sobre la frontera de un sistema?',
+      o: ['En general la traza quien lo estudia', 'Siempre coincide con un corte físico visible', 'La impone el ambiente sobre el sistema', 'Solo existe en los sistemas cerrados'],
       w: 'En algunos sistemas la frontera coincide con discontinuidades estructurales, pero corrientemente la demarcación queda en manos de un observador (modelo).',
       n: [null, 'Solo en algunos sistemas coincide con una discontinuidad estructural.', 'El material atribuye la demarcación al observador, no al ambiente.', 'El material no la restringe a los cerrados; en los abiertos es justamente donde se dan las entradas y salidas.'],
       src: 'Arnold y Osorio (1998)' },
-    { id: 'tgs-15', l: 'tgs2', t: 'vf', dif: 2, q: 'Según Arnold y Osorio, un sistema puede igualar la complejidad de su ambiente si absorbe todos sus aspectos.',
+    { id: 'tgs-15', l: 'tgs2', t: 'vf', dif: 2, q: 'Un sistema puede igualar la complejidad de su ambiente si absorbe todos sus aspectos.',
       o: ['Falso: nunca puede igualarla sin perder su identidad; absorbe selectivamente.', 'Verdadero: es la forma en que los sistemas abiertos logran sobrevivir en el tiempo.', 'Verdadero: es lo que ocurre cuando el sistema alcanza por fin la homeostasis.'],
       w: 'Nunca un sistema puede igualarse en complejidad con el ambiente y seguir siendo un sistema: solo puede absorber selectivamente aspectos de él.',
       n: [null, 'Si lo igualara, su identidad se diluiría en el ambiente.', 'La homeostasis mantiene la estructura; no implica igualar al ambiente.'],
       src: 'Arnold y Osorio (1998)' },
     { id: 'tgs-16', l: 'tgs2', t: 'caso', dif: 3, q: 'Un analista modela el sistema de cobros de un club. De la terminal de pago con tarjeta solo le importa que, si recibe un monto, responde «aprobado» o «rechazado»; no le interesa cómo funciona por dentro. ¿Cómo se describe esa decisión?',
       o: ['La terminal se trata como una caja negra', 'La terminal se trata como un conglomerado', 'La terminal queda afuera, en el ambiente', 'La terminal se trata como un retroinput'],
-      w: 'En el nivel más bajo de detalle que se considera, de un elemento interesa su comportamiento y no su composición: queda como caja negra (Flórez y Thomas).',
+      w: 'En el nivel más bajo de detalle que se considera, de un elemento interesa su comportamiento y no su composición: queda como caja negra.',
       n: [null, 'Un conglomerado es un conjunto sin sinergia; no tiene que ver con el nivel de detalle.', 'La terminal sigue siendo parte del sistema de cobros; solo no se la desarma.', 'El retroinput es una salida que vuelve al sistema, no un elemento.'],
       src: 'Elaboración propia sobre Flórez y Thomas (1993)' },
     { id: 'tgs-17', l: 'tgs2', t: 'ord', dif: 2, q: 'Ordená los pasos de la <b>dinámica de sistemas</b> (Forrester).',
       o: ['Observar el comportamiento de un sistema real', 'Identificar sus componentes y procesos fundamentales', 'Identificar las estructuras de retroalimentación', 'Construir un modelo formalizado y cuantificado', 'Introducir el modelo en una computadora', 'Trabajar el modelo como modelo de simulación'],
       w: 'Son los seis pasos que Arnold y Osorio toman de Forrester, de la observación del sistema real a la simulación.',
       src: 'Arnold y Osorio (1998)' },
-    { id: 'tgs-18', l: 'tgs2', t: 's', dif: 1, q: 'Según Arnold y Osorio, ¿cuál es la esencia de la modelística sistémica?',
+    { id: 'tgs-18', l: 'tgs2', t: 's', dif: 1, q: '¿Cuál es la esencia de la modelística sistémica?',
       o: ['La simplificación', 'La exhaustividad', 'La observación directa', 'La retroalimentación'],
       w: 'Los modelos son constructos de un observador; un mismo sistema admite varios, y la esencia de la modelística sistémica es la simplificación.',
       n: [null, 'Un modelo no busca representar todo: elige las relaciones relevantes según sus objetivos.', 'El modelo es un constructo, no una observación directa del sistema.', 'La retroalimentación es un proceso del sistema, no la esencia del modelado.'],
       src: 'Arnold y Osorio (1998)' },
-    { id: 'tgs-19', l: 'tgs2', t: 'm', dif: 1, q: 'Marcá todos los que Flórez y Thomas presentan como <b>principios estructurales</b> de un sistema.',
+    { id: 'tgs-19', l: 'tgs2', t: 'm', dif: 1, q: 'Marcá todos los que son <b>principios estructurales</b> de un sistema.',
       o: ['Límite', 'Categorías de elementos', 'Almacenamiento', 'Red de comunicación', 'Compuertas', 'Flujos'],
       c: [0, 1, 2, 3],
       w: 'Los principios estructurales son límite, categorías de elementos, almacenamiento y red de comunicación.',
@@ -375,7 +406,7 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
       w: 'Para Arnold y Osorio la estructura son las interrelaciones más o menos estables entre las partes, verificables en un momento dado. Los mismos elementos relacionados de otro modo dan otra estructura.',
       n: [null, 'Confunde estructura con elementos: la estructura está en cómo se relacionan.', 'Un sistema no se define solo por sus elementos: importan las relaciones (y por eso la sinergia).'],
       src: 'Arnold y Osorio (1998)' },
-    { id: 'tgs-22', l: 'tgs2', t: 's', dif: 2, q: 'Según Arnold y Osorio, ¿de qué depende la delimitación de un subsistema?',
+    { id: 'tgs-22', l: 'tgs2', t: 's', dif: 2, q: '¿De qué depende la delimitación de un subsistema?',
       o: ['De la posición del observador y del modelo que tenga', 'De la cantidad de energía que importa del ambiente', 'De que tenga propiedades distintas a las del sistema', 'De que su frontera coincida con un límite físico'],
       w: 'Los subsistemas tienen las mismas propiedades que los sistemas, y su delimitación es relativa a la posición del observador y a su modelo.',
       n: [null, 'El material no la vincula con la energía importada.', 'Es al revés: tienen las mismas propiedades que los sistemas (sinergia).', 'El material dice que depende del observador, no de un límite físico.'],
@@ -384,12 +415,12 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
     /* ── tgs3: totalidad, complejidad y tipos ── */
     { id: 'tgs-23', l: 'tgs3', t: 'caso', dif: 3, q: 'Una ferretería guarda tornillos sueltos en un cajón. Si sacás la mitad, te queda la mitad de lo mismo, y conocer un tornillo alcanza para saber cómo es el conjunto. Desde la TGS, ese cajón de tornillos es:',
       o: ['Un conglomerado', 'Un sistema sinérgico', 'Un sistema con constreñimientos', 'Un sistema con emergencias'],
-      w: 'Cuando la suma de las partes es igual al todo hay una totalidad sin sinergia: un conglomerado (Arnold y Osorio). Ninguna relación entre los tornillos produce algo nuevo.',
+      w: 'Cuando la suma de las partes es igual al todo hay una totalidad sin sinergia: un conglomerado. Ninguna relación entre los tornillos produce algo nuevo.',
       n: [null, 'En un sistema sinérgico el examen de las partes aisladas no explica el todo; acá sí lo explica.', 'Ningún tornillo pierde propiedades por estar en el cajón: el todo no es «menos» que la suma.', 'No aparece ninguna propiedad nueva que no tengan los tornillos por separado.'],
       src: 'Elaboración propia sobre Arnold y Osorio (1998)' },
     { id: 'tgs-24', l: 'tgs3', t: 'par', dif: 1, q: 'Uní cada concepto con la idea que expresa.',
       o: [['Emergencia', 'El todo es más que la suma de las partes'], ['Constreñimiento', 'El todo es menos que la suma de las partes'], ['Conglomerado', 'El todo es igual a la suma de las partes'], ['Jerarquía', 'Sistemas encajados unos dentro de otros']],
-      w: 'Emergencias y constreñimientos (Flórez y Thomas) garantizan la unidad en la diversidad, y la emergencia conduce a la noción de jerarquía; sin sinergia hay conglomerado (Arnold y Osorio).',
+      w: 'Emergencias y constreñimientos garantizan la unidad en la diversidad, y la emergencia conduce a la noción de jerarquía; sin sinergia hay conglomerado.',
       src: 'Flórez y Thomas (1993); Arnold y Osorio (1998)' },
     { id: 'tgs-25', l: 'tgs3', t: 'caso', dif: 3, q: 'Un reloj mecánico marca la hora, pero ninguno de sus engranajes, resortes o agujas, por separado, puede marcarla. ¿Qué concepto ilustra?',
       o: ['Emergencia', 'Constreñimiento', 'Conglomerado', 'Homeostasis'],
@@ -401,7 +432,7 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
       w: 'Los constreñimientos son las cualidades que los elementos pierden al formar parte de un sistema («el todo es menos que la suma»).',
       n: [null, 'La emergencia es lo nuevo que gana el conjunto (por ejemplo, el sonido de la orquesta), no lo que pierde el músico.', 'La entropía es la tendencia a la desorganización.', 'La equifinalidad es llegar a un mismo estado final por caminos distintos.'],
       src: 'Elaboración propia sobre Flórez y Thomas (1993)' },
-    { id: 'tgs-27', l: 'tgs3', t: 's', dif: 1, q: 'Según Morin (citado por Flórez y Thomas), la organización:',
+    { id: 'tgs-27', l: 'tgs3', t: 's', dif: 1, q: 'En la TGS, la organización:',
       o: ['Transforma, produce, reúne y mantiene', 'Importa, procesa, exporta y regula', 'Sustituye, bloquea y complementa cambios', 'Observa, modela, cuantifica y simula'],
       w: 'Para Morin, «la organización transforma, produce, reúne y mantiene».',
       n: [null, 'Se parece al esquema input-output, no a la definición de Morin.', 'Esas son las compensaciones de la homeostasis.', 'Se parecen a los pasos de la dinámica de sistemas.'],
@@ -419,20 +450,20 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
       o: ['Sistemas morfológicos', 'Sistemas en cascada', 'Sistemas de proceso-respuesta', 'Sistemas de control'],
       w: 'Morfológicos (relaciones entre partes), en cascada (unidas por flujos de masa o energía), proceso-respuesta (une variables morfológicas y flujos) y de control (controlados por el hombre).',
       src: 'Flórez y Thomas (1993)' },
-    { id: 'tgs-31', l: 'tgs3', t: 'caso', dif: 3, q: 'Una máquina expendedora entrega siempre la misma gaseosa cuando se aprieta el mismo botón, y su comportamiento no cambia con el uso. ¿Qué tipo de sistema es, según Arnold y Osorio?',
+    { id: 'tgs-31', l: 'tgs3', t: 'caso', dif: 3, q: 'Una máquina expendedora entrega siempre la misma gaseosa cuando se aprieta el mismo botón, y su comportamiento no cambia con el uso. ¿Qué tipo de sistema es?',
       o: ['Un sistema trivial', 'Un sistema cibernético', 'Un sistema autogobernado', 'Un sistema probabilístico'],
       w: 'Los sistemas triviales son altamente predecibles: ante el mismo input dan el mismo output y no modifican su comportamiento con la experiencia.',
       n: [null, 'El cibernético da respuestas variables ante cambios del ambiente.', 'Un autogobernado dirige, modifica y corrige sus actos.', 'Su comportamiento es totalmente predecible, no se describe en probabilidades.'],
       src: 'Arnold y Osorio (1998)' },
-    { id: 'tgs-32', l: 'tgs3', t: 'caso', dif: 2, q: 'Un programa está diseñado para detectar sus errores y corregir su propia conducta. Según Flórez y Thomas, ¿cómo se lo clasifica por su gobierno?',
+    { id: 'tgs-32', l: 'tgs3', t: 'caso', dif: 2, q: 'Un programa está diseñado para detectar sus errores y corregir su propia conducta. ¿Cómo se lo clasifica por su gobierno?',
       o: ['Relativamente autogobernado', 'Gobernado por un agente externo', 'Autogobernado en sentido estricto', 'Sistema trivial'],
       w: 'Flórez y Thomas citan la computadora «inteligente», programada para aprender de sus errores y corregir su conducta, como ejemplo de máquina relativamente autogobernada.',
       n: [null, 'Corrige sus actos por sí mismo, que es lo propio del autogobierno.', 'En sentido estricto, solo el ser humano y sus manifestaciones socioculturales son autogobernados.', 'Un sistema trivial no cambia su comportamiento con la experiencia.'],
       src: 'Flórez y Thomas (1993)' },
-    { id: 'tgs-33', l: 'tgs3', t: 'caso', dif: 3, q: 'Un equipo de trabajo tiene 4 integrantes. Con las medidas del glosario de Arnold y Osorio, ¿cuáles son su <b>variedad</b> y su <b>variabilidad</b>?',
+    { id: 'tgs-33', l: 'tgs3', t: 'caso', dif: 3, q: 'Un equipo de trabajo tiene 4 integrantes. Con las medidas de complejidad de la TGS, ¿cuáles son su <b>variedad</b> y su <b>variabilidad</b>?',
       o: ['Variedad 4 y variabilidad 24 (4!)', 'Variedad 24 (4!) y variabilidad 4', 'Variedad 4 y variabilidad 16 (4²)', 'Variedad 4 y variabilidad 6 (pares)'],
       w: 'Variedad = número de elementos discretos (4); variabilidad = máximo de relaciones hipotéticamente posibles, n! = 4 × 3 × 2 × 1 = 24.',
-      n: [null, 'Están invertidas: la variedad cuenta elementos y la variabilidad, relaciones posibles.', 'El glosario calcula la variabilidad como n!, no como n².', 'Contar solo los pares posibles no es la medida del glosario, que usa n!.'],
+      n: [null, 'Están invertidas: la variedad cuenta elementos y la variabilidad, relaciones posibles.', 'La variabilidad se calcula como n!, no como n².', 'Contar solo los pares no es la variabilidad, que se calcula como n!.'],
       src: 'Arnold y Osorio (1998)' },
     { id: 'tgs-34', l: 'tgs3', t: 'm', dif: 2, q: 'Con la distinción de Bertalanffy entre sistemas <b>reales</b> y <b>conceptuales</b>, marcá todos los que son sistemas reales.',
       o: ['Un hormiguero', 'Una laguna con sus peces y plantas', 'Un perro', 'La geometría', 'La lógica formal', 'El sistema de numeración decimal'],
@@ -440,7 +471,7 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
       w: 'Los sistemas reales existen con independencia del observador (galaxias, perros, células, átomos); los conceptuales son construcciones simbólicas, como la lógica, las matemáticas o la música.',
       n: [null, null, null, 'La geometría es parte de las matemáticas: una construcción simbólica, sistema conceptual.', 'La lógica es el ejemplo típico de sistema conceptual.', 'Un sistema de numeración es una construcción simbólica: sistema conceptual.'],
       src: 'Arnold y Osorio (1998)' },
-    { id: 'tgs-35', l: 'tgs3', t: 's', dif: 2, q: 'Dos sistemas tienen 10 elementos cada uno. En el A, cada elemento puede interactuar con todos los demás; en el B, cada uno solo se conecta con el siguiente. Según Arnold y Osorio, ¿cuál es más complejo?',
+    { id: 'tgs-35', l: 'tgs3', t: 's', dif: 2, q: 'Dos sistemas tienen 10 elementos cada uno. En el A, cada elemento puede interactuar con todos los demás; en el B, cada uno solo se conecta con el siguiente. ¿Cuál es más complejo?',
       o: ['El A, porque tiene más interacciones y estados posibles', 'Son iguales, porque tienen la misma cantidad de elementos', 'El B, porque es más difícil de seguir paso por paso', 'Ninguno: la complejidad no se puede comparar entre sistemas'],
       w: 'La complejidad indica la cantidad de elementos, pero también sus potenciales interacciones (conectividad) y el número de estados posibles. Es siempre una medida comparativa.',
       n: [null, 'La cantidad de elementos es solo la complejidad cuantitativa; falta la conectividad.', 'Confunde complejidad con complicación: que algo cueste seguirlo no lo hace más complejo.', 'Es al revés: Arnold y Osorio dicen que la complejidad es siempre una medida comparativa.'],
@@ -449,7 +480,7 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
     /* ── tgs4: regulación y cambio ── */
     { id: 'tgs-36', l: 'tgs4', t: 'caso', dif: 3, q: 'Una cooperativa de agua mide cada hora la presión de la red: si baja de cierto valor, enciende una bomba; si sube demasiado, la apaga. ¿Qué tipo de retroalimentación usa?',
       o: ['Negativa, porque corrige desvíos y mantiene un objetivo', 'Positiva, porque refuerza el cambio que detecta en la red', 'Negativa, porque es una falla que conviene eliminar', 'Positiva, porque la bomba suma presión cada vez que actúa'],
-      w: 'La retroalimentación es negativa cuando prima el control: la información sobre los efectos se usa para reducir la desviación y mantener un objetivo (Arnold y Osorio).',
+      w: 'La retroalimentación es negativa cuando prima el control: la información sobre los efectos se usa para reducir la desviación y mantener un objetivo.',
       n: [null, 'Si reforzara el cambio, una baja de presión llevaría a bajarla más; acá se la compensa.', 'Es negativa, pero no por ser una falla: «negativa» no significa mala, es la que estabiliza.', 'Que la bomba sume presión no la vuelve positiva: lo que importa es que corrige la desviación respecto del objetivo.'],
       src: 'Elaboración propia sobre Arnold y Osorio (1998)' },
     { id: 'tgs-37', l: 'tgs4', t: 'vf', dif: 2, q: 'La retroalimentación negativa es una falla que el sistema tiene que eliminar.',
@@ -476,17 +507,17 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
       w: 'Equifinalidad: llegar al mismo estado final desde condiciones iniciales distintas y por caminos distintos.',
       n: [null, 'La multifinalidad es lo inverso: inicios similares, finales distintos.', 'La circularidad es la autocausación (A→B→C→A).', 'La sinergia es que el todo no se explique por sus partes aisladas.'],
       src: 'Arnold y Osorio (1998)' },
-    { id: 'tgs-42', l: 'tgs4', t: 's', dif: 1, q: 'Según Arnold y Osorio, la <b>negentropía</b> es:',
+    { id: 'tgs-42', l: 'tgs4', t: 's', dif: 1, q: 'La <b>negentropía</b> es:',
       o: ['La energía que el sistema importa para mantener su organización', 'La tendencia del sistema a desorganizarse e igualarse con el medio', 'La salida del sistema que vuelve a ingresar en él mismo', 'El máximo de relaciones posibles entre los elementos'],
       w: 'La negentropía se refiere a la energía que el sistema importa del ambiente para mantener su organización y sobrevivir.',
       n: [null, 'Eso es la entropía.', 'Eso es el retroinput.', 'Eso es la variabilidad.'],
       src: 'Arnold y Osorio (1998)' },
-    { id: 'tgs-43', l: 'tgs4', t: 'vf', dif: 2, q: 'Según Arnold y Osorio, los sistemas cerrados están condenados a la desorganización.',
+    { id: 'tgs-43', l: 'tgs4', t: 'vf', dif: 2, q: 'Los sistemas cerrados están condenados a la desorganización.',
       o: ['Verdadero: sin intercambios, tienden a igualarse con el medio (entropía).', 'Falso: son los abiertos los que se desorganizan por recibir del ambiente.', 'Falso: los cerrados evitan la entropía porque no pierden energía.'],
       w: 'Los sistemas cerrados están irremediablemente condenados a la desorganización; los abiertos pueden revertirla temporalmente importando energía e información.',
       n: [null, 'Es al revés: importar del ambiente es lo que permite a los abiertos mantener su organización.', 'El material dice lo contrario: los cerrados alcanzan su máximo equilibrio igualándose con el medio.'],
       src: 'Arnold y Osorio (1998)' },
-    { id: 'tgs-44', l: 'tgs4', t: 'comp', dif: 1, q: 'Para Arnold y Osorio, la ___ es la más importante corriente negentrópica de que disponen los sistemas complejos.',
+    { id: 'tgs-44', l: 'tgs4', t: 'comp', dif: 1, q: 'La ___ es la más importante corriente negentrópica de que disponen los sistemas complejos.',
       o: ['información', 'energía', 'materia', 'frontera'],
       w: 'La información es la corriente negentrópica más importante; además, comunicarla no la elimina del emisor.',
       n: [null, 'La energía también se importa, pero el material destaca a la información como la más importante.', 'La materia es un recurso de input, pero no es la que el material destaca.', 'La frontera separa al sistema del entorno; no es una corriente.'],
@@ -497,31 +528,31 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
       src: 'Flórez y Thomas (1993)' },
     { id: 'tgs-46', l: 'tgs4', t: 'caso', dif: 3, q: 'Las inscripciones a un club venían creciendo de a poco. Un torneo televisado las dispara durante un mes, y después siguen creciendo al ritmo de antes. ¿Qué umbral describe?',
       o: ['Divergencia', 'Inversión', 'Saturación', 'Extinción'],
-      w: 'En el umbral de divergencia el movimiento cambia bruscamente de velocidad, pero no de sentido (Flórez y Thomas): las inscripciones siempre crecen, solo cambia el ritmo.',
+      w: 'En el umbral de divergencia el movimiento cambia bruscamente de velocidad, pero no de sentido: las inscripciones siempre crecen, solo cambia el ritmo.',
       n: [null, 'En la inversión la evolución pasa al sentido contrario; acá las inscripciones nunca dejan de crecer.', 'La saturación es llegar a la capacidad máxima; nada indica que el club se haya llenado.', 'La extinción es cuando el fenómeno disminuye hasta dejar de funcionar.'],
       src: 'Elaboración propia sobre Flórez y Thomas (1993)' },
     { id: 'tgs-47', l: 'tgs4', t: 'caso', dif: 3, q: 'Una localidad no tiene colectivos. Recién cuando su población supera cierto número de habitantes, una empresa empieza a ofrecer una línea que antes no existía. ¿Qué umbral describe?',
       o: ['Manifestación', 'Saturación', 'Divergencia', 'Inversión'],
-      w: 'En el umbral de manifestación un fenómeno aparece cuando los factores superan un valor mínimo (Flórez y Thomas): antes de ese número de habitantes, la línea no existía.',
+      w: 'En el umbral de manifestación un fenómeno aparece cuando los factores superan un valor mínimo: antes de ese número de habitantes, la línea no existía.',
       n: [null, 'La saturación es que algo llegue a su capacidad máxima; acá no se colma nada, aparece algo nuevo.', 'La divergencia es un cambio brusco de velocidad de algo que ya existía.', 'La inversión es un cambio de sentido de una evolución que ya venía dándose.'],
       src: 'Elaboración propia sobre Flórez y Thomas (1993)' },
-    { id: 'tgs-48', l: 'tgs4', t: 's', dif: 1, q: 'En el glosario de Arnold y Osorio, la <b>recursividad</b> es:',
+    { id: 'tgs-48', l: 'tgs4', t: 's', dif: 1, q: 'En la TGS, la <b>recursividad</b> es:',
       o: ['Introducir en el sistema los resultados de sus operaciones', 'La propiedad común a todo lo que observamos como sistemas', 'Conservar la forma del sistema ante cambios externos', 'Explicar el comportamiento del sistema por sus causas finales'],
       w: 'Arnold y Osorio definen la recursividad como la introducción de los resultados de las operaciones de un sistema en él mismo (retroalimentación).',
       n: [null, 'Esa es la sinergia.', 'Esa es la homeostasis.', 'Esa es la teleología.'],
       src: 'Arnold y Osorio (1998)' },
-    { id: 'tgs-49', l: 'tgs4', t: 'm', dif: 2, q: 'Marcá todas las afirmaciones que Arnold y Osorio hacen sobre los <b>sistemas abiertos</b>.',
+    { id: 'tgs-49', l: 'tgs4', t: 'm', dif: 2, q: 'Marcá todas las afirmaciones correctas sobre los <b>sistemas abiertos</b>.',
       o: ['Importan y procesan energía, materia e información', 'Ser abierto es propio de todos los sistemas vivos', 'Sus intercambios determinan su viabilidad', 'Alcanzan su máximo equilibrio al igualarse con el medio', 'Ningún elemento de afuera entra en ellos'],
       c: [0, 1, 2],
       w: 'Los sistemas abiertos importan y procesan elementos del ambiente, son propios de todo lo vivo, y esos intercambios determinan su equilibrio y viabilidad.',
       n: [null, null, null, 'Eso se dice de los sistemas cerrados.', 'Esa es la definición de sistema cerrado.'],
       src: 'Arnold y Osorio (1998)' },
-    { id: 'tgs-50', l: 'tgs4', t: 'vf', dif: 2, q: 'Para Flórez y Thomas, la entropía positiva aparece cuando las contradicciones del sistema son más fuertes que sus mecanismos reguladores.',
+    { id: 'tgs-50', l: 'tgs4', t: 'vf', dif: 2, q: 'La entropía positiva aparece cuando las contradicciones del sistema son más fuertes que sus mecanismos reguladores.',
       o: ['Verdadero: es el máximo de entropía, típico de los sistemas cerrados.', 'Falso: aparece cuando el sistema logra estabilizarse, crecer y desarrollarse.', 'Falso: es el mínimo de entropía, propio de los seres vivos.'],
       w: 'La entropía positiva se presenta cuando las contradicciones superan a los mecanismos reguladores; se la conoce como máximo de entropía y es típica de los sistemas cerrados.',
       n: [null, 'Eso describe a la negantropía (entropía negativa).', 'El mínimo de entropía es la negantropía, no la entropía positiva.'],
       src: 'Flórez y Thomas (1993)' },
-    { id: 'tgs-51', l: 'tgs4', t: 'm', dif: 1, q: 'Marcá todos los que Flórez y Thomas presentan como <b>principios funcionales</b> de un sistema.',
+    { id: 'tgs-51', l: 'tgs4', t: 'm', dif: 1, q: 'Marcá todos los que son <b>principios funcionales</b> de un sistema.',
       o: ['Flujos', 'Compuertas', 'Discontinuidades (umbrales)', 'Feedback', 'Almacenamiento', 'Límite'],
       c: [0, 1, 2, 3],
       w: 'Los procesos funcionales son flujos, compuertas (centros de decisión), discontinuidades o umbrales, y feedback.',
@@ -534,7 +565,7 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
       w: 'La TGS pone el foco en las relaciones y en la totalidad: un sistema es sinérgico porque el examen de sus partes aisladas no puede explicar ni predecir su comportamiento.',
       n: [null, 'Esa es la idea del enfoque reduccionista que la TGS cuestiona.', 'Exagera: el análisis de las partes sigue siendo útil; los enfoques analítico y sistémico son complementarios.'],
       src: 'Arnold y Osorio (1998); Flórez y Thomas (1993)' },
-    { id: 'tgs-53', l: 'tgs1', t: 'caso', dif: 3, q: 'Para resolver los problemas de turnos de un hospital, médicos, enfermeros, administrativos y analistas se reúnen desde el primer día y definen juntos qué problema van a estudiar y con qué conceptos lo van a describir. ¿Qué tipo de trabajo es, según Flórez y Thomas?',
+    { id: 'tgs-53', l: 'tgs1', t: 'caso', dif: 3, q: 'Para resolver los problemas de turnos de un hospital, médicos, enfermeros, administrativos y analistas se reúnen desde el primer día y definen juntos qué problema van a estudiar y con qué conceptos lo van a describir. ¿Qué tipo de trabajo es?',
       o: ['Interdisciplinario: construyen juntos un objeto de estudio nuevo', 'Multidisciplinario: cada uno aporta su mirada y después se juntan', 'Reduccionista: dividen el problema en partes para cada especialista', 'Disciplinario: cada profesión resuelve su parte del problema sola'],
       w: 'Flórez y Thomas dicen que la TGS pide interdisciplinariedad: los especialistas construyen juntos un objeto nuevo de conocimiento, en lugar de mirar cada uno el mismo objeto desde su disciplina.',
       n: [null, 'En la multidisciplinariedad cada uno trabaja desde su disciplina y las visiones se «cosen» al final; acá definen el problema juntos.', 'No dividen el problema en partes aisladas: lo construyen en común.', 'Nadie trabaja solo: todos participan en definir el mismo problema.'],
@@ -544,7 +575,7 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
       w: 'La TGS parte del isomorfismo: conceptos, leyes y modelos formalmente idénticos aparecen en campos distintos. Por eso una terminología general permite reducir la duplicación de esfuerzos y promover la unidad de la ciencia.',
       n: [null, 'Eso se parece al fisicalismo del positivismo lógico, del que la TGS toma distancia.', 'Es lo contrario: un vocabulario cerrado por ciencia es el aislamiento disciplinario que se quería superar.', 'Las leyes generales sirven para estudiar sistemas concretos, no para evitarlos.'],
       src: 'Arnold y Osorio (1998)' },
-    { id: 'tgs-55', l: 'tgs1', t: 'vf', dif: 2, q: 'Según Arnold y Osorio, la TGS se puede aplicar sin ningún ajuste a los fenómenos humanos y sociales.',
+    { id: 'tgs-55', l: 'tgs1', t: 'vf', dif: 2, q: 'La TGS se puede aplicar sin ningún ajuste a los fenómenos humanos y sociales.',
       o: ['Falso: sus raíces están en organismos y máquinas, y con lo social muestra límites.', 'Verdadero: Bertalanffy la creó primero para las ciencias sociales y después la amplió.', 'Falso: la TGS no se puede aplicar de ninguna manera a los fenómenos sociales.'],
       w: 'Arnold y Osorio advierten que, al usar la TGS en fenómenos humanos, sociales y culturales, se ve que sus raíces están en los sistemas naturales (organismos) y artificiales (máquinas), y aparecen inadecuaciones. Igual la consideran fundante para estudiar sistemas sociales.',
       n: [null, 'Bertalanffy era biólogo y la TGS nació mirando organismos y máquinas.', 'Exagera: la aplican, por ejemplo, a organizaciones y empresas; solo advierten que aporta aspectos parciales.'],
@@ -560,7 +591,7 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
       w: 'Input es la importación de los recursos (energía, materia, información) que el sistema necesita para iniciar su ciclo de actividades: información (pedidos), materia (mercadería) y energía (gas).',
       n: [null, null, null, 'Los platos son un output: corrientes de salida hacia el salón.', 'Los residuos también son una salida del sistema, no algo que entra.'],
       src: 'Elaboración propia sobre Arnold y Osorio (1998)' },
-    { id: 'tgs-58', l: 'tgs2', t: 's', dif: 2, q: '¿Por qué, según Arnold y Osorio, un mismo sistema real puede representarse con más de un modelo?',
+    { id: 'tgs-58', l: 'tgs2', t: 's', dif: 2, q: '¿Por qué un mismo sistema real puede representarse con más de un modelo?',
       o: ['Porque el modelo depende de los objetivos de quien lo arma', 'Porque todo modelo busca copiar el sistema con el máximo detalle', 'Porque los sistemas reales cambian tanto que ningún modelo dura', 'Porque cada modelo tiene que representar un subsistema distinto'],
       w: 'Los modelos son constructos de un observador. Qué modelo se arma depende de los objetivos del modelador y de su capacidad para distinguir las relaciones relevantes para esos objetivos.',
       n: [null, 'Es al revés: la esencia de la modelística sistémica es la simplificación, no el detalle máximo.', 'El material no lo explica por el cambio del sistema, sino por los objetivos del observador.', 'Un modelo puede representar el sistema completo; la cantidad de modelos no depende de los subsistemas.'],
@@ -591,7 +622,7 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
       w: 'Al componer sistemas aparecen niveles cualitativamente distintos, cada uno con sus emergencias, encajados unos en otros: «un sistema de sistemas de sistemas» (Morin).',
       n: [null, 'Jerarquía acá no significa mando: significa niveles encajados unos en otros.', 'Contradice la emergencia: el nivel mayor gana cualidades.', 'Las partes pierden algunas propiedades al integrarse (constreñimientos).'],
       src: 'Flórez y Thomas (1993); Arnold y Osorio (1998)' },
-    { id: 'tgs-64', l: 'tgs3', t: 'caso', dif: 3, q: 'Un sistema de riego de un vivero mide la humedad del suelo y, según lo que mide, riega más, menos o nada, para mantener las plantas en buen estado. Según Arnold y Osorio, ¿qué tipo de sistema es?',
+    { id: 'tgs-64', l: 'tgs3', t: 'caso', dif: 3, q: 'Un sistema de riego de un vivero mide la humedad del suelo y, según lo que mide, riega más, menos o nada, para mantener las plantas en buen estado. ¿Qué tipo de sistema es?',
       o: ['Un sistema cibernético', 'Un sistema ideal', 'Un conglomerado', 'Un sistema cerrado'],
       w: 'Los sistemas cibernéticos tienen dispositivos internos de autocomando que reaccionan ante información de cambios en el ambiente con respuestas variables, para cumplir los fines instalados en el sistema.',
       n: [null, 'Los sistemas ideales son construcciones simbólicas, como la lógica; el riego es un sistema real que actúa sobre el suelo.','Un conglomerado es un conjunto sin sinergia; acá las partes funcionan coordinadas.', 'Recibe información y agua del ambiente: es abierto.'],
@@ -607,7 +638,7 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
       src: 'Elaboración propia sobre Arnold y Osorio (1998)' },
     { id: 'tgs-67', l: 'tgs4', t: 'vf', dif: 2, q: 'Cuando un sistema le comunica información a otro, la pierde, igual que cuando le transfiere energía.',
       o: ['Falso: comunicar información no la elimina del emisor; con la energía sí se resta.', 'Verdadero: tanto la información como la energía siguen la ley de conservación.', 'Falso: ni la información ni la energía se pierden cuando el sistema las exporta.'],
-      w: 'Arnold y Osorio: la información tiene un comportamiento distinto al de la energía, pues su comunicación no elimina la información del emisor. La energía que queda es la importada menos la exportada.',
+      w: 'La información tiene un comportamiento distinto al de la energía, pues su comunicación no elimina la información del emisor. La energía que queda es la importada menos la exportada.',
       n: [null, 'Solo la energía sigue la ley de conservación; la información se agrega sin restarse.', 'La energía exportada sí se descuenta de la que queda en el sistema.'],
       src: 'Arnold y Osorio (1998)' },
     { id: 'tgs-68', l: 'tgs4', t: 'caso', dif: 3, q: 'Un club de barrio deja de sumar socios, no recibe aportes ni información de afuera y se cierra sobre sí mismo. Si se comportara como un sistema cerrado, ¿qué predice la TGS?',
@@ -632,7 +663,7 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
     ['Teleología', 'Explicación basada en causas finales: el sistema persigue un fin. Aristóteles y los escolásticos, frente a causalistas o mecanicistas.', 'tgs2'],
     ['Observación de segundo orden', 'Nueva cibernética: se pasa de la observación de sistemas a la observación de sistemas de observadores.', 'tgs1'],
     /* tgs2 */
-    ['Sistema (Flórez y Thomas)', 'Serie de elementos que de forma organizada interactúan formando una unidad. Reúne la interrelación (estructura) y la totalidad (holismo o sinergia).', 'tgs2'],
+    ['Sistema', 'Serie de elementos que de forma organizada interactúan formando una unidad. Reúne la interrelación (estructura) y la totalidad (holismo o sinergia).', 'tgs2'],
     ['Dos perspectivas para estudiar sistemas', 'Todo/partes (interdependencia y orden de los elementos) y sistema/ambiente (procesos de frontera, entradas y salidas). Son complementarias.', 'tgs2'],
     ['Elemento', 'Parte o componente de un sistema; puede ser un objeto o un proceso.', 'tgs2'],
     ['Atributo', 'Características y propiedades estructurales o funcionales de las partes de un sistema.', 'tgs2'],
@@ -644,24 +675,24 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
     ['Input', 'Importación de los recursos (energía, materia, información) que el sistema necesita para iniciar su ciclo de actividades.', 'tgs2'],
     ['Output', 'Corrientes de salida del sistema. Según su destino: servicios, funciones y retroinputs.', 'tgs2'],
     ['Servicio', 'Output que sirve de input a otros sistemas o subsistemas equivalentes.', 'tgs2'],
-    ['Función (Arnold y Osorio)', 'Output dirigido a mantener al sistema mayor en el que el sistema está inscrito.', 'tgs2'],
+    ['Función', 'Output dirigido a mantener al sistema mayor en el que el sistema está inscrito.', 'tgs2'],
     ['Retroinput', 'Salida del sistema dirigida al mismo sistema. En sistemas humanos y sociales: la autorreflexión.', 'tgs2'],
     ['Modelo', 'Constructo de un observador para identificar y medir relaciones. Su esencia es simplificar. Metamodelo más conocido: input-output.', 'tgs2'],
     ['Nivel de resolución', 'Grado de detalle con que se define un sistema según el interés de quien lo estudia.', 'tgs2'],
     ['Caja negra', 'Elemento del que interesa su comportamiento pero no su composición. Ej.: un auto dentro del sistema de transporte de una ciudad.', 'tgs2'],
-    ['Principios estructurales', 'Límite, categorías de elementos, almacenamiento y red de comunicación (Flórez y Thomas).', 'tgs2'],
+    ['Principios estructurales', 'Límite, categorías de elementos, almacenamiento y red de comunicación.', 'tgs2'],
     ['Dinámica de sistemas', 'Metodología de Forrester para construir modelos formalizados de sistemas sociales: observar, identificar componentes y retroalimentaciones, cuantificar, computarizar y simular.', 'tgs2'],
     /* tgs3 */
     ['Interacción', 'Relaciones biunívocas (de ida y vuelta): un cambio en un elemento modifica la globalidad del sistema. El feedback es una forma particular.', 'tgs3'],
-    ['Sinergia', 'El comportamiento del sistema no se explica ni se predice examinando sus partes aisladas: «el todo no es igual a la suma de sus partes» (Arnold y Osorio).', 'tgs3'],
+    ['Sinergia', 'El comportamiento del sistema no se explica ni se predice examinando sus partes aisladas: «el todo no es igual a la suma de sus partes».', 'tgs3'],
     ['Conglomerado', 'Totalidad sin sinergia: la suma de las partes es igual al todo.', 'tgs3'],
     ['Emergencia', 'Cualidades nuevas del sistema que no están en las partes aisladas. «El todo es más que la suma de las partes.»', 'tgs3'],
     ['Constreñimiento', 'Propiedades y cualidades que pierden los elementos al formar un sistema. «El todo es menos que la suma de las partes.»', 'tgs3'],
-    ['Organización (Morin)', 'Disposición de las relaciones entre componentes que produce una unidad con cualidades nuevas. Transforma, produce, reúne y mantiene.', 'tgs3'],
+    ['Organización', 'Disposición de las relaciones entre componentes que produce una unidad con cualidades nuevas. Transforma, produce, reúne y mantiene.', 'tgs3'],
     ['Complejidad', 'Cantidad de elementos, interacciones posibles y estados posibles de un sistema. Es una medida comparativa. No es lo mismo que complicación.', 'tgs3'],
     ['Variedad', 'Número de elementos discretos de un sistema.', 'tgs3'],
     ['Variabilidad', 'Máximo de relaciones hipotéticamente posibles entre los elementos (n!).', 'tgs3'],
-    ['Clasificación de Arnold y Osorio', 'Por entitividad (reales, ideales, modelos), por origen (naturales, artificiales) y por relación con el ambiente (abiertos, cerrados).', 'tgs3'],
+    ['Clasificación por entidad, origen y ambiente', 'Por entitividad (reales, ideales, modelos), por origen (naturales, artificiales) y por relación con el ambiente (abiertos, cerrados).', 'tgs3'],
     ['Determinista vs. probabilístico', 'Determinista: comportamiento completamente predecible (unas gafas). Probabilístico: se describe en probabilidades (un animal).', 'tgs3'],
     ['Gobernado vs. autogobernado', 'Gobernado: lo dirigen agentes externos (un auto, una computadora). Autogobernado: dirige, modifica y corrige sus propios actos.', 'tgs3'],
     ['Sistema trivial', 'Altamente predecible: ante el mismo input da el mismo output; no modifica su comportamiento con la experiencia.', 'tgs3'],
@@ -674,25 +705,25 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
     ['Retroalimentación negativa', 'Prima el control: autorregulación, mantención de objetivos, estabilidad. Ligada a la homeostasis y la morfostasis.', 'tgs4'],
     ['Retroalimentación positiva', 'Prima la amplificación de las desviaciones; ligada al crecimiento y la diferenciación (morfogénesis). Flórez y Thomas: efectos acumulativos y finalmente desintegrantes (ruptura).', 'tgs4'],
     ['Circularidad', 'Autocausación: A causa B, B causa C y C causa A, así que A es en lo esencial autocausado.', 'tgs4'],
-    ['Recursividad (Arnold y Osorio)', 'Introducción de los resultados de las operaciones de un sistema en él mismo.', 'tgs4'],
+    ['Recursividad', 'Introducción de los resultados de las operaciones de un sistema en él mismo.', 'tgs4'],
     ['Homeostasis', 'Compensaciones internas que, ante cambios del ambiente, mantienen invariante la estructura del sistema (constancia del medio interno).', 'tgs4'],
     ['Homeorrosis', 'Mantención de formas dinámicas o trayectorias (sistemas cibernéticos).', 'tgs4'],
     ['Morfostasis', 'Procesos que preservan una forma, organización o estado del sistema; reducen o controlan las desviaciones.', 'tgs4'],
     ['Morfogénesis', 'Procesos por los que el sistema elabora o cambia su forma para seguir viable: diferenciación, especialización, aprendizaje.', 'tgs4'],
-    ['Entropía (Arnold y Osorio)', 'Tendencia a la desorganización progresiva y a igualarse con el ambiente (segundo principio de la termodinámica). Los sistemas cerrados están condenados a ella.', 'tgs4'],
-    ['Negentropía (Arnold y Osorio)', 'Energía que el sistema importa del ambiente para mantener su organización y sobrevivir.', 'tgs4'],
-    ['Entropía positiva y negativa (Flórez y Thomas)', 'Positiva: las contradicciones superan a los mecanismos reguladores (máximo de entropía, sistemas cerrados). Negativa o negantropía: el sistema contrarresta la desorganización (mínimo de entropía, seres vivos).', 'tgs4'],
-    ['Sintropía', 'Mayor complejidad y diferenciación a la que lleva la evolución de un sistema (Flórez y Thomas).', 'tgs4'],
-    ['Información (Arnold y Osorio)', 'Comunicarla no la elimina del emisor. Es la corriente negentrópica más importante de los sistemas complejos.', 'tgs4'],
-    ['Energía (Arnold y Osorio)', 'Se comporta según la ley de conservación: la energía que permanece en el sistema es igual a la importada menos la exportada.', 'tgs4'],
-    ['Equilibrio (Arnold y Osorio)', 'En los sistemas abiertos se alcanza por diversos caminos (equifinalidad, multifinalidad) y mantenerlo exige importar recursos del ambiente: energía, materia o información.', 'tgs4'],
+    ['Entropía', 'Tendencia a la desorganización progresiva y a igualarse con el ambiente (segundo principio de la termodinámica). Los sistemas cerrados están condenados a ella.', 'tgs4'],
+    ['Negentropía', 'Energía que el sistema importa del ambiente para mantener su organización y sobrevivir.', 'tgs4'],
+    ['Entropía positiva y negativa', 'Positiva: las contradicciones superan a los mecanismos reguladores (máximo de entropía, sistemas cerrados). Negativa o negantropía: el sistema contrarresta la desorganización (mínimo de entropía, seres vivos).', 'tgs4'],
+    ['Sintropía', 'Mayor complejidad y diferenciación a la que lleva la evolución de un sistema.', 'tgs4'],
+    ['Información', 'Comunicarla no la elimina del emisor. Es la corriente negentrópica más importante de los sistemas complejos.', 'tgs4'],
+    ['Energía', 'Se comporta según la ley de conservación: la energía que permanece en el sistema es igual a la importada menos la exportada.', 'tgs4'],
+    ['Equilibrio', 'En los sistemas abiertos se alcanza por diversos caminos (equifinalidad, multifinalidad) y mantenerlo exige importar recursos del ambiente: energía, materia o información.', 'tgs4'],
     ['Equifinalidad', 'Llegar al mismo estado final partiendo de condiciones iniciales distintas y por caminos distintos.', 'tgs4'],
     ['Multifinalidad', 'Condiciones iniciales similares que llevan a estados finales diferentes. Es el proceso inverso de la equifinalidad.', 'tgs4'],
     ['Viabilidad', 'Medida de la capacidad de un sistema de sobrevivir y adaptarse (morfostasis, morfogénesis) a un medio en cambio.', 'tgs4'],
     ['Sistema abierto vs. cerrado', 'Abierto: intercambia energía, materia e información con el ambiente (todo lo vivo). Cerrado: nada entra ni sale; termina igualándose con el medio.', 'tgs4'],
-    ['Principios funcionales', 'Flujos, compuertas (centros de decisión), discontinuidades o umbrales, y feedback (Flórez y Thomas).', 'tgs4'],
+    ['Principios funcionales', 'Flujos, compuertas (centros de decisión), discontinuidades o umbrales, y feedback.', 'tgs4'],
     ['Umbral', 'Punto de discontinuidad donde cambian las características internas del sistema y su evolución salta o cambia de ritmo.', 'tgs4'],
-    ['Tipos de umbral (Brunet)', 'Manifestación (aparece), extinción (deja de funcionar), divergencia (cambia la velocidad), inversión (cambia el sentido) y saturación (capacidad máxima).', 'tgs4']
+    ['Tipos de umbral', 'Manifestación (aparece), extinción (deja de funcionar), divergencia (cambia la velocidad), inversión (cambia el sentido) y saturación (capacidad máxima).', 'tgs4']
   ],
 
   desarrollo: [
@@ -722,9 +753,9 @@ ${pensa('¿Qué diferencia hay entre un umbral de divergencia y uno de inversió
       k: ['Define la retroalimentación: información sobre los efectos que vuelve a las decisiones', 'Negativa: prima el control, estabiliza; homeostasis y morfostasis', 'Positiva: amplifica desviaciones; crecimiento y morfogénesis', 'Aclara que «negativa» no es mala y que la positiva puede llevar a ruptura', 'Los sistemas complejos combinan las dos para ser viables', 'Da un ejemplo bien clasificado'],
       src: 'Arnold y Osorio (1998); Flórez y Thomas (1993)' },
     { id: 'tgs-d6', l: 'tgs4',
-      q: 'Explicá por qué un sistema cerrado está condenado a la entropía y cómo un sistema abierto puede contrarrestarla. Señalá cómo lo nombran Arnold y Osorio y cómo Flórez y Thomas.',
+      q: 'Explicá por qué un sistema cerrado está condenado a la entropía y cómo un sistema abierto puede contrarrestarla. Mencioná también cómo se lo llama con el otro vocabulario del material (entropía positiva y negativa).',
       a: '<p>Por el segundo principio de la termodinámica, lo más probable para un sistema es su <b>progresiva desorganización</b> y su homogeneización con el ambiente: eso es la <b>entropía</b>. Un sistema <b>cerrado</b>, en el que nada entra ni sale, no tiene cómo compensar esa tendencia y termina igualándose con el medio. Un sistema <b>abierto</b>, en cambio, importa energía, materia e información y con eso puede mantener su organización, al menos por un tiempo: Arnold y Osorio lo llaman <b>negentropía</b>. Destacan a la <b>información</b> como la corriente negentrópica más importante, porque comunicarla no la elimina del emisor. Flórez y Thomas usan otros términos: <b>entropía positiva</b> cuando las contradicciones superan a los mecanismos reguladores (máximo de entropía, típico de los sistemas cerrados) y <b>entropía negativa o negantropía</b> cuando el sistema logra contrarrestar la desorganización (seres vivos). Suman la <b>sintropía</b>: la mayor complejidad que trae la evolución.</p>',
-      k: ['Entropía: tendencia a la desorganización (segundo principio de la termodinámica)', 'El sistema cerrado no intercambia y termina igualándose con el medio', 'El abierto importa energía, materia e información: negentropía', 'La información es la corriente negentrópica más importante', 'Distingue la terminología de cada autor (entropía positiva y negativa en Flórez y Thomas)'],
+      k: ['Entropía: tendencia a la desorganización (segundo principio de la termodinámica)', 'El sistema cerrado no intercambia y termina igualándose con el medio', 'El abierto importa energía, materia e información: negentropía', 'La información es la corriente negentrópica más importante', 'Menciona el otro vocabulario: entropía positiva (máximo de entropía, típica de los sistemas cerrados) y entropía negativa o negantropía (mínimo de entropía, seres vivos)'],
       src: 'Arnold y Osorio (1998); Flórez y Thomas (1993)' }
   ],
 

@@ -3,57 +3,69 @@
    y menciones en la tesis LEL (cap. 2), la IEEE 830 y el artículo de IBM sobre DFD. */
 TEMA({
   id: 'oo', n: 6, t: 'Orientación a objetos',
-  c: 'Objetos, clases, atributos, self, encapsulación, herencia, polimorfismo',
-  pp: 'El sistema se piensa como un conjunto de objetos que interactúan, imitando el mundo real. Cada objeto tiene identidad, estado (atributos) y comportamiento (métodos), y se crea a partir de una clase que funciona como plantilla.',
+  c: 'Objetos, clases, self, encapsulación, herencia, polimorfismo, abstracción',
+  pp: 'La <b>orientación a objetos (OO)</b> es una forma de pensar un sistema como un conjunto de <b>objetos</b> que interactúan, igual que las cosas del mundo real. Cada objeto tiene datos (atributos) y comportamiento (métodos), y se crea a partir de una <b>clase</b>, que es su plantilla.',
   lecciones: [
 
     /* ───────────── Lección 1 ───────────── */
     { id: 'oo1',
-      t: 'El paradigma y el diseño orientado a objetos',
+      t: 'Qué es la orientación a objetos',
       min: 7,
-      pp: 'El diseño orientado a objetos (DOO) imita el mundo real: el sistema es un conjunto de objetos con propiedades y comportamiento que se relacionan entre sí. Eso da software comprensible y permite prototipar rápido.',
-      obj: ['Explicar qué significa que el DOO «imite el mundo real» y por qué eso da software comprensible.', 'Identificar objetos, propiedades, comportamiento y relaciones en un dominio sencillo.', 'Ordenar y justificar los pasos del proceso de DOO, con el prototipo antes de la lógica completa.', 'Contrastar el punto de partida de la OO con el del análisis estructurado.'],
-      html: `<p>La orientación a objetos (OO) es una manera de pensar un sistema. En lugar de partir de las funciones que ofrece o de los datos que fluyen entre procesos (como hacen el análisis estructurado y los DFD), se lo piensa como un <b>conjunto de objetos que interactúan entre sí</b>. El artículo de Invid presenta el <b>diseño orientado a objetos (DOO)</b> como uno de los paradigmas más populares y duraderos, y da el motivo: <b>imita el mundo real</b>. Como las piezas del programa se parecen a las cosas del problema, el software resultante tiende a ser <b>limpio y comprensible</b>.</p>
-${pensa('¿En qué se diferencia el punto de partida del análisis estructurado del de la orientación a objetos?', 'El estructurado arranca por las funciones del sistema y los datos que fluyen entre procesos (lo que dibuja un DFD). La OO arranca por las cosas del problema, los objetos, cada uno con sus datos y su comportamiento, y por cómo se relacionan.')}
-<h3>Qué es un objeto</h3>
-<p>Un objeto junta dos cosas: sus <b>propiedades</b> (los datos que lo describen) y sus <b>tareas o funciones</b> (lo que puede hacer, su comportamiento). Los ejemplos del artículo:</p>
-${tabla(['Objeto', 'Propiedades', 'Comportamiento'], [
-  ['Automóvil', 'color, marca, modelo', 'acelerar, frenar'],
-  ['Usuario (blog tipo WordPress)', 'foto de perfil, nombre de usuario, contraseña', 'el artículo no lo detalla'],
-  ['Publicación', 'título, cuerpo, imágenes', 'el artículo no lo detalla']
+      pp: 'La <b>orientación a objetos</b> es una forma de pensar un sistema como un conjunto de <b>objetos</b> que interactúan. Un <b>objeto</b> es una cosa del problema —un auto, un usuario, una cuenta— que tiene sus propios datos y sabe hacer cosas.',
+      obj: ['Decir qué es la OO y qué es un objeto, con un ejemplo.', 'Distinguir propiedad, comportamiento y relación.', 'Ordenar los pasos del diseño orientado a objetos y explicar por qué el prototipo va antes.'],
+      html: `${def('<p><b>La orientación a objetos (OO) es</b> una forma de pensar un sistema como un conjunto de <b>objetos que interactúan</b>, parecidos a las cosas del mundo real.</p><p><b>Un objeto es</b> una cosa del problema que junta dos partes: sus <b>propiedades</b> (los datos que lo describen) y su <b>comportamiento</b> (las tareas o funciones que puede hacer).</p>')}
+${tabla(['Objeto', 'Propiedades (datos)', 'Comportamiento (lo que hace)'], [
+  ['Auto', 'color, marca, modelo', 'acelerar, frenar'],
+  ['Socio de un club', 'número, nombre, cuota al día', 'pagar la cuota, reservar una cancha'],
+  ['Cuenta bancaria', 'número, titular, saldo', 'depositar, extraer']
 ])}
+<p>El <b>diseño orientado a objetos (DOO)</b> es armar el sistema con esta idea. Es uno de los paradigmas (formas de trabajar) más populares y duraderos.</p>
+<h3>Por qué se usa</h3>
+${tabla(['Ventaja', 'Por qué'], [
+  ['Código <b>limpio y comprensible</b>', 'Imita el mundo real: las piezas del programa se parecen a las cosas del problema, y se reconocen.'],
+  ['<b>Menos errores</b> y <b>reutilización de código</b>', 'El programa contiene un <b>modelo del problema</b>.'],
+  ['<b>Prototipado rápido</b>', 'Los objetos se pueden simular antes de programarlos completos (lo vemos abajo).']
+])}
+<h3>En qué se diferencia del análisis estructurado</h3>
+${tabla(['', 'Análisis estructurado (DFD)', 'Orientación a objetos'], [
+  ['Por dónde arranca', 'Por las <b>funciones</b> del sistema y los <b>datos que fluyen</b> entre procesos', 'Por los <b>objetos</b> del problema'],
+  ['Qué identifica primero', 'Procesos, almacenes y flujos de datos', 'Objetos con sus datos y su comportamiento, y las relaciones entre ellos']
+])}
+${pensa('Pensá en el consultorio de la unidad de DFD. Si lo encarás con orientación a objetos, ¿por dónde empezás y qué cambia?', 'Empezás por los objetos: <b>Paciente</b> (nombre, DNI; pedir un turno), <b>Médico</b> (especialidad; ver su agenda) y <b>Turno</b> (fecha, hora). Con el DFD empezabas por los procesos («Asignar turno») y los datos que fluían entre ellos. Con OO empezás por las cosas del problema y sus relaciones (un paciente pide un turno).')}
 <h3>Relaciones entre objetos</h3>
-<p>Cuando se modelan los objetos, las <b>relaciones</b> entre ellos se vuelven evidentes. En el blog del ejemplo:</p>
-<ul><li>un usuario <b>crea</b> una publicación;</li><li>un usuario <b>crea</b> una página;</li><li>una página <b>enlaza</b> a una publicación (y una publicación puede enlazar a una página).</li></ul>
-${clave('Modelar en OO es identificar <b>qué objetos</b> hay, <b>qué datos y qué comportamiento</b> tiene cada uno y <b>cómo se relacionan</b>. Propiedad (el título de una publicación) y relación (un usuario crea una publicación) no son lo mismo.')}
-${pensa('¿Por qué «un usuario crea una publicación» es una relación y no una propiedad del usuario?', 'Porque vincula dos objetos distintos, cada uno con sus propios datos y comportamiento. Una propiedad, en cambio, es un dato que describe a un solo objeto, como su nombre de usuario.')}
-${ej('El artículo menciona que juegos, sitios web, servicios y redes sociales usan objetos «bajo el capó». Facebook, por ejemplo, puede verse como una gran red de objetos y relaciones, que se recorre con GraphQL.')}
-<h3>Prototipado rápido</h3>
-<p>Una ventaja práctica del DOO: una vez identificados los objetos, se pueden <b>simular</b> (incluida la interfaz) para ver cómo va a quedar el producto antes de programarlo completo. En una red social se arma un prototipo con usuarios y publicaciones falsos; en un sistema de contabilidad interna se simulan una transacción, un usuario y una cuenta.</p>
-<h3>Proceso sugerido</h3>
-<ol><li><b>Identificar</b> los objetos, las interfaces y las relaciones del sistema.</li><li><b>Codificar un prototipo</b> con esos objetos.</li><li><b>Validar</b> el prototipo.</li><li><b>Codificar los objetos completos</b>, con toda la lógica de negocio.</li></ol>
-${ojo('La lógica de negocio completa va <b>al final</b>: primero se prueba la idea con un prototipo y se valida. No se valida «después de programar todo».')}
-${pensa('¿Qué se gana validando el prototipo antes de programar la lógica de negocio completa? ¿Qué pasaría si se hiciera al revés?', 'Con objetos simulados se comprueba que los objetos identificados y la interfaz sirven antes de programar todo. Al revés, un error en el modelo aparecería recién con el sistema terminado y habría que rehacer la lógica ya escrita.')}
-<h3>Ventajas que menciona el material</h3>
-<ul><li>Modela el mundo real, así que el código es <b>limpio y comprensible</b> (Invid).</li><li>Crea un <b>modelo del problema</b> dentro del programa, lo que da <b>menos errores</b> y <b>reutilización de código</b> (IBM).</li><li>Permite el <b>prototipado rápido</b> (Invid).</li></ul>
-<h3>La OO en el resto de la materia</h3>
-<p>La tesis LEL cuenta que los <b>casos de uso</b> los propuso Jacobson y después se incorporaron a <b>UML</b>, el lenguaje de modelado propuesto por <b>Ivar Jacobson, James Rumbaugh y Grady Booch</b>, tres precursores de las metodologías de análisis y diseño orientado a objetos.</p>
-${ojo('Aunque los casos de uso se consideran una técnica de análisis OO, la tesis aclara que <b>poco tienen que ver</b> con ver el sistema como objetos que interactúan: parten de los <b>servicios o funciones</b> que el sistema ofrece a su entorno, que es lo que propone el análisis estructurado.')}
-<p>Otras dos conexiones: la <b>IEEE 830</b> permite organizar los requisitos «por objetos» (entidades del mundo real con atributos y funciones, agrupables en clases), pero aclara que eso <b>no implica</b> que el diseño siga el paradigma OO. Y el artículo de IBM sobre DFD cuenta que, desde la llegada de UML en los años noventa, los diagramas UML muestran en detalle la estructura y el comportamiento de los sistemas orientados a objetos, y los DFD quedaron como <b>complemento</b> de alto nivel.</p>`,
-      mem: ['DOO: el sistema es un conjunto de objetos que interactúan; imita el mundo real.', 'Objeto = propiedades + comportamiento (auto: color, marca, modelo / acelerar, frenar).', 'Proceso: identificar → prototipo → validar → objetos completos con lógica de negocio.', 'Casos de uso: parten de los servicios del sistema, no de objetos que interactúan (tesis LEL).', 'Organizar la ERS «por objetos» no implica diseñar en OO.'],
+${def('<p><b>Una relación es</b> un vínculo entre <b>dos objetos distintos</b>. Las relaciones se vuelven evidentes cuando modelás los objetos.</p>')}
+${ej('<p>Un blog (tipo WordPress) tiene tres objetos: <b>usuario</b> (foto de perfil, nombre de usuario, contraseña), <b>publicación</b> (título, cuerpo, imágenes) y <b>página</b>. Sus relaciones:</p><ul><li>un usuario <b>crea</b> una publicación;</li><li>un usuario <b>crea</b> una página;</li><li>una página <b>enlaza</b> a una publicación (y una publicación puede enlazar a una página).</li></ul>')}
+${tabla(['', 'Propiedad', 'Relación'], [
+  ['Qué es', 'Un dato que describe a <b>un</b> objeto', 'Un vínculo entre <b>dos</b> objetos'],
+  ['Ejemplo', 'La publicación tiene un título', 'Un usuario crea una publicación']
+])}
+${pensa('¿Por qué «un usuario crea una publicación» es una relación y no una propiedad del usuario?', 'Porque vincula dos objetos distintos, cada uno con sus propios datos y comportamiento. Una propiedad es un dato que describe a un solo objeto, como su nombre de usuario.')}
+<h3>Cómo se diseña: primero un prototipo</h3>
+${def('<p><b>Un prototipo es</b> una versión de prueba del sistema: los objetos se <b>simulan</b> con datos falsos, incluida la interfaz (lo que ve el usuario), para ver cómo va a quedar el producto antes de programarlo completo.</p>')}
+<p>El proceso sugerido tiene cuatro pasos:</p>
+<ol><li><b>Identificar</b> los objetos, sus interfaces y sus relaciones.</li><li><b>Codificar un prototipo</b> con esos objetos.</li><li><b>Validar</b> el prototipo.</li><li><b>Codificar los objetos completos</b>, con toda la lógica de negocio.</li></ol>
+${ej('En una red social, el prototipo tiene usuarios y publicaciones falsos. En un sistema de contabilidad interna, se simulan una transacción, un usuario y una cuenta.')}
+${ojo('La <b>lógica de negocio</b> son las reglas reales del sistema: cómo se calcula, qué se permite. Va <b>al final</b>: primero se prueba la idea con el prototipo y se valida. No se valida «después de programar todo».')}
+${pensa('¿Qué se gana validando el prototipo antes de programar la lógica de negocio completa? ¿Qué pasaría al revés?', 'Con objetos simulados se comprueba que los objetos elegidos y la interfaz sirven, antes de programar todo. Al revés, un error en el modelo aparecería recién con el sistema terminado, y habría que rehacer la lógica ya escrita.')}
+${extra(`<p><b>De dónde sale cada ventaja:</b> el artículo de Invid destaca el código limpio y comprensible y el prototipado rápido. La documentación de IBM dice que la programación orientada a objetos crea un modelo del problema dentro del programa, y que eso da menos errores y reutilización de código.</p>
+<p><b>Objetos «bajo el capó»:</b> juegos, sitios web, servicios y redes sociales usan objetos por dentro. Facebook, por ejemplo, puede verse como una gran red de objetos y relaciones, que se recorre con GraphQL.</p>
+<p><b>Casos de uso:</b> los propuso <b>Jacobson</b>, uno de los tres precursores del análisis y diseño orientado a objetos (los otros dos son Rumbaugh y Booch). Después se incorporaron a UML, el lenguaje de diagramas que crearon los tres y que no entra en la materia. Como vienen de un precursor de la OO, se los suele presentar como una técnica OO. Pero la tesis LEL aclara que <b>poco tienen que ver</b> con ver el sistema como objetos que interactúan: parten de los <b>servicios o funciones</b> que el sistema ofrece a su entorno, que es lo que propone el análisis estructurado.</p>
+<p><b>La ERS «por objetos» (tema 4):</b> la <b>IEEE 830</b> permite organizar los requisitos por objetos (entidades del mundo real con atributos y funciones, agrupables en clases). Pero aclara que eso <b>no implica</b> que el diseño siga el paradigma OO.</p>
+<p><b>DFD y OO:</b> desde los años 90, los sistemas orientados a objetos se describen en detalle con otros diagramas, y los DFD quedaron como <b>complemento</b> de alto nivel.</p>`)}`,
+      mem: ['OO = pensar el sistema como objetos que interactúan (imita el mundo real).', 'Objeto = propiedades (datos) + comportamiento (lo que hace).', 'Propiedad = describe a un objeto · Relación = une dos objetos.', 'Proceso: identificar → prototipo → validar → objetos completos con lógica de negocio.', 'Estructurado arranca por funciones y flujos de datos · OO arranca por objetos.'],
       src: 'Invid: ¿Qué es el diseño orientado a objetos?; IBM Docs: POO; tesis LEL, cap. 2; IEEE 830; IBM: ¿Qué es un DFD?',
       chk: [
         { id: 'oo1-c1', t: 's', q: '¿Cómo se piensa un sistema en el diseño orientado a objetos?',
           o: ['Como un conjunto de objetos que interactúan entre sí', 'Como una serie de procesos que transforman flujos de datos', 'Como una jerarquía de funciones con sus subfunciones'],
-          w: 'Según Invid, el DOO piensa el sistema como objetos que interactúan, imitando el mundo real.',
+          w: 'El DOO piensa el sistema como objetos que interactúan, imitando el mundo real.',
           n: [null, 'Esa es la mirada de los DFD (análisis estructurado), no la de OO.', 'Partir de las funciones del sistema es lo que propone el análisis estructurado, no el DOO.'],
           src: 'Invid: ¿Qué es el DOO?' },
         { id: 'oo1-c2', t: 's', q: 'En el ejemplo del blog, ¿qué relación hay entre una página y una publicación?',
           o: ['La página enlaza a la publicación', 'La página crea a la publicación', 'La publicación es un atributo de la página'],
-          w: 'El artículo dice que una página enlaza a una publicación (y viceversa). El que crea publicaciones y páginas es el usuario.',
+          w: 'En el blog, una página enlaza a una publicación (y al revés). El que crea publicaciones y páginas es el usuario.',
           n: [null, 'Crear es la relación del usuario con la publicación, no la de la página.', 'La publicación es otro objeto, no un dato que describa a la página: entre las dos hay una relación (enlazar).'],
           src: 'Invid: ¿Qué es el DOO?' },
-        { id: 'oo1-c3', t: 'vf', q: 'En el proceso que sugiere Invid, la lógica de negocio completa se codifica antes de armar el prototipo.',
+        { id: 'oo1-c3', t: 'vf', q: 'En el proceso del diseño orientado a objetos, la lógica de negocio completa se codifica antes de armar el prototipo.',
           o: ['Falso: primero se hace y se valida el prototipo; la lógica completa va al final', 'Verdadero: el prototipo solo se puede armar con la lógica de negocio terminada', 'Verdadero: la lógica de negocio es el primer paso, antes de identificar objetos'],
           w: 'El orden es identificar objetos y relaciones, codificar un prototipo, validarlo y recién después codificar los objetos completos con la lógica de negocio.',
           n: [null, 'El prototipo simula los objetos justamente para no tener que programar todo antes.', 'El primer paso es identificar objetos, interfaces y relaciones.'],
@@ -62,51 +74,62 @@ ${ojo('Aunque los casos de uso se consideran una técnica de análisis OO, la te
 
     /* ───────────── Lección 2 ───────────── */
     { id: 'oo2',
-      t: 'Objetos y clases en Python',
-      min: 8,
-      pp: 'Todo objeto tiene identidad, estado y comportamiento. La clase es la plantilla y la instancia, el objeto concreto. Los atributos de clase se comparten; los de instancia son propios de cada objeto y se escriben con self.',
-      obj: ['Distinguir identidad, estado y comportamiento de un objeto con un ejemplo propio.', 'Diferenciar clase de instancia y crear una instancia en Python.', 'Decidir si un dato va como atributo de clase o de instancia y escribirlo con la sintaxis correcta.', 'Explicar para qué sirve self en un método.'],
-      html: `<p>La documentación de IBM explica la programación orientada a objetos (POO) con Python (el que usa SPSS Modeler). Arranca con una idea general: la POO crea un <b>modelo del problema</b> dentro del programa, y eso trae <b>menos errores</b> y <b>reutilización de código</b>.</p>
-<h3>Las tres características de un objeto</h3>
-${tabla(['Característica', 'Qué es', 'En Python'], [
-  ['<b>Identidad</b>', 'El objeto se distingue de todos los demás.', 'Se compara con los operadores <code>is</code> / <code>is not</code>.'],
-  ['<b>Estado</b>', 'Los datos que guarda el objeto.', 'Se guarda en <b>atributos</b> (también llamados variables de instancia o campos).'],
-  ['<b>Comportamiento</b>', 'Lo que el objeto hace con su estado.', 'Se programa en <b>métodos</b>.']
+      t: 'Clases, instancias y atributos (en Python)',
+      min: 7,
+      pp: 'Una <b>clase</b> es la plantilla para crear objetos, y una <b>instancia</b> es cada objeto concreto creado con ella. Todo objeto tiene <b>identidad</b> (es único), <b>estado</b> (sus datos, en atributos) y <b>comportamiento</b> (lo que hace, en métodos).',
+      obj: ['Diferenciar clase de instancia y crear una instancia en Python.', 'Reconocer identidad, estado y comportamiento en un objeto.', 'Elegir entre atributo de clase y de instancia, y usar self.'],
+      html: `${def('<p><b>Una clase es</b> una <b>plantilla</b> para crear objetos: dice qué datos y qué comportamiento van a tener.</p><p><b>Una instancia es</b> un objeto concreto creado a partir de esa plantilla.</p>')}
+${ej('La ficha de inscripción de un club, en blanco, es como la <b>clase</b> <code>Socio</code>: dice que todo socio tiene número y nombre. Cada ficha completada (socio 12, Ana) es una <b>instancia</b>. Con una sola clase creás todas las instancias que quieras.')}
+<p>En Python, una instancia se crea «llamando» a la clase como si fuera una función:</p>
+<pre><code>class Socio:
+    pass          # bloque vacío: la clase todavía no define nada
+
+ana = Socio()     # ana es una instancia de Socio
+beto = Socio()    # beto es otra instancia</code></pre>
+<h3>Las tres características de todo objeto</h3>
+${tabla(['Característica', 'Qué es', 'En la socia Ana', 'En Python'], [
+  ['<b>Identidad</b>', 'Lo que lo hace <b>único</b>: es este objeto y no otro.', 'Ana es Ana: no se confunde con ninguna otra socia.', 'Se compara con <code>is</code> / <code>is not</code>.'],
+  ['<b>Estado</b>', 'Los <b>datos</b> que guarda.', 'Número 12, nombre «Ana», cuota al día.', 'Se guarda en <b>atributos</b>.'],
+  ['<b>Comportamiento</b>', 'Lo que <b>hace</b> con esos datos.', 'Pagar la cuota, reservar una cancha.', 'Se programa en <b>métodos</b>.']
 ])}
-${ej('El auto de Invid con estas tres características: la <b>identidad</b> es que es este auto y no otro; el <b>estado</b>, su color, marca y modelo; el <b>comportamiento</b>, acelerar y frenar.')}
-${pensa('Dos autos del mismo color, marca y modelo, ¿son el mismo objeto? ¿Qué característica lo decide?', 'No. Tienen el mismo estado, pero cada uno tiene su propia identidad: es este auto y no otro. En Python eso se comprueba con <code>is</code>, no comparando los atributos.')}
-<h3>Clase e instancia</h3>
-<p>La <b>clase</b> es una <b>plantilla</b> para crear objetos. Un objeto es una estructura de datos con comportamiento asociado; al objeto concreto creado a partir de una clase se lo llama <b>instancia</b>. La forma general de una clase es:</p>
+${pensa('Dos autos del mismo color, marca y modelo, ¿son el mismo objeto? ¿Qué característica lo decide?', 'No. Tienen el mismo <b>estado</b>, pero cada uno tiene su propia <b>identidad</b>: es este auto y no otro. En Python eso se comprueba con <code>is</code>, no comparando los atributos.')}
+<h3>Atributos de clase y de instancia</h3>
+${def('<p><b>Un atributo de instancia es</b> un dato <b>propio de cada objeto</b>. Se escribe con <code>self.</code> adelante.</p><p><b>Un atributo de clase es</b> un dato que <b>comparten todas las instancias</b>. Se define con una asignación directa dentro de la clase.</p>')}
+<pre><code>class Socio:
+    club = "Club Sur"                 # atributo de clase: el mismo para todos
+    def registrar(self, numero):
+        self.numero = numero          # atributo de instancia: propio de cada socio</code></pre>
+${tabla(['', 'Atributo de clase', 'Atributo de instancia'], [
+  ['De quién es', 'De todas las instancias (compartido)', 'De cada objeto (el suyo)'],
+  ['Dentro de la clase', '<code>Socio.club</code>', '<code>self.numero</code>'],
+  ['Fuera de la clase', '<code>Socio.club</code> o <code>ana.club</code>', '<code>ana.numero</code>'],
+  ['Ejemplo', 'El nombre del club', 'El número de socio']
+])}
+${pensa('En una clase <code>Alumno</code>, ¿qué dato pondrías como atributo de clase y cuál como atributo de instancia?', 'De instancia, lo que cambia de alumno en alumno: legajo, nombre. De clase, algo que comparten todos, por ejemplo el nombre de la institución. Si el legajo fuera atributo de clase, todos los alumnos tendrían el mismo.')}
+<h3>Métodos y self</h3>
+${def('<p><b>Un método es</b> una función definida dentro de la clase: es el comportamiento del objeto.</p><p><b><code>self</code> es</b> la instancia sobre la que se ejecuta el método. Siempre es el <b>primer parámetro</b>.</p>')}
+<p>En Python hay que escribir <code>self.</code> cada vez que usás un atributo de la instancia. No hay un <code>this</code> automático como en Java.</p>
+${ojo('Dentro de un método, <code>self.x</code> es un atributo <b>de la instancia</b> y <code>Clase.x</code> es un atributo <b>de la clase</b>. Confundirlos es el error típico.')}
+${pensa('¿Qué pasaría si en <code>registrar</code> escribieras <code>numero = numero</code> en lugar de <code>self.numero = numero</code>?', 'El valor quedaría en una variable local del método y se perdería al terminar: no pasaría a formar parte del estado del objeto. Lo que lo guarda en la instancia es <code>self.</code>.')}
+${extra(`<p><b>La forma general de una clase en Python:</b></p>
 <pre><code>class nombre(superclases):
     asignaciones   # atributos de clase
     funciones      # métodos</code></pre>
-<ul><li>La lista de <b>superclases</b> es <b>opcional</b>.</li><li>El nombre de la clase tiene que ser <b>único en su ámbito</b>.</li><li>A diferencia de Java, un archivo puede tener <b>varias clases públicas</b>; un <b>módulo</b> de Python equivale más o menos a un <b>paquete</b> de Java.</li></ul>
-<p>Para crear una instancia se «llama» a la clase como si fuera una función:</p>
-<pre><code>class MyClass:
-    pass          # bloque vacío: la clase no define nada
-
-x = MyClass()     # x es una instancia de MyClass</code></pre>
-<h3>Atributos de clase y atributos de instancia</h3>
+<ul><li>La lista de <b>superclases</b> es <b>opcional</b> (se ve en la lección siguiente).</li><li>El nombre de la clase tiene que ser <b>único en su ámbito</b>: no puede haber otra clase con el mismo nombre en esa parte del programa.</li><li>A diferencia de Java, un archivo puede tener <b>varias clases públicas</b>. Un <b>módulo</b> de Python equivale más o menos a un <b>paquete</b> de Java.</li></ul>
+<p><b>El ejemplo de la documentación de IBM</b> (el Python que usa SPSS Modeler):</p>
 <pre><code>class MyClass:
     attr1 = 10                    # atributo de clase
     def method1(self):
         print(MyClass.attr1)      # se usa con el nombre de la clase
     def method3(self, text):
         self.text = text          # atributo de instancia
-    method4 = method3             # alias: otro nombre para la misma función</code></pre>
-${clave('Un <b>atributo de clase</b> se define con una asignación dentro de la clase y lo <b>comparten todas las instancias</b>. Un <b>atributo de instancia</b> se crea con <code>self.nombre</code> y es <b>propio de cada objeto</b>.')}
-${pensa('En una clase <code>Alumno</code>, ¿qué dato pondrías como atributo de clase y cuál como atributo de instancia?', 'De instancia, lo que cambia de alumno en alumno: legajo, nombre. De clase, algo que comparten todos, por ejemplo el nombre de la institución. Si el legajo fuera atributo de clase, todos los alumnos tendrían el mismo.')}
-${tabla(['', 'Dentro de la clase', 'Fuera de la clase'], [
-  ['Atributo de clase', '<code>MyClass.attr1</code>', '<code>MyClass.attr1</code> o <code>x.attr1</code>'],
-  ['Atributo de instancia', '<code>self.text</code>', '<code>x.text</code>']
-])}
-<p>Python permite además agregarle un atributo a una instancia ya creada, por ejemplo <code>x.color = 1</code>. Ese atributo queda <b>solo en esa instancia</b>: las otras instancias de la clase no lo tienen.</p>
-<h3>Métodos y self</h3>
-<p>Un <b>método</b> es una función definida dentro de la clase. Su primer parámetro es siempre <b><code>self</code></b>, que representa a <b>la instancia</b> sobre la que se ejecuta. En Python hay que escribir <code>self.</code> cada vez que se usa un atributo de la instancia: no hay un <code>this</code> implícito como en Java.</p>
-${ojo('Dentro de un método, <code>self.x</code> es un atributo <b>de la instancia</b> y <code>MyClass.x</code> es un atributo <b>de la clase</b>. Confundirlos es un error típico.')}
-${pensa('¿Qué pasaría si en <code>method3</code> escribieras <code>text = text</code> en lugar de <code>self.text = text</code>?', 'El valor quedaría en una variable local del método y se perdería al terminar: no pasaría a formar parte del estado del objeto. Lo que lo guarda en la instancia es <code>self.</code>.')}
-${ojo('Los ejemplos de IBM están en Python 2, donde se escribe <code>print x</code>. En Python 3 se escribe <code>print(x)</code>, como en el ejemplo de arriba.', 'Detalle de versión')}`,
-      mem: ['Objeto = identidad + estado + comportamiento.', 'Identidad: is / is not. Estado: atributos. Comportamiento: métodos.', 'Clase = plantilla; instancia = objeto concreto (x = MyClass()).', 'Atributo de clase: compartido (MyClass.attr). De instancia: propio (self.attr).', 'self = la instancia; primer parámetro de todo método.'],
+    method4 = method3             # alias: otro nombre para la misma función
+
+x = MyClass()                     # x es una instancia de MyClass</code></pre>
+<p><b>Atributos agregados después:</b> Python permite agregarle un atributo a una instancia ya creada, por ejemplo <code>x.color = 1</code>. Ese atributo queda <b>solo en esa instancia</b>: las otras instancias de la clase no lo tienen.</p>
+<p><b>Otros nombres:</b> a los atributos también se los llama <b>variables de instancia</b> o <b>campos</b>.</p>
+<p><b>Detalle de versión:</b> los ejemplos de IBM están en Python 2, donde se escribe <code>print x</code>. En Python 3 se escribe <code>print(x)</code>, como en el ejemplo de arriba.</p>`)}`,
+      mem: ['Clase = plantilla · Instancia = objeto concreto (ana = Socio()).', 'Objeto = identidad (is) + estado (atributos) + comportamiento (métodos).', 'Atributo de clase = compartido (Clase.x) · de instancia = propio (self.x).', 'self = la instancia; primer parámetro de todo método.'],
       src: 'IBM Docs: Programación orientada a objetos (Python)',
       chk: [
         { id: 'oo2-c1', t: 's', q: '¿Qué es una instancia?',
@@ -116,7 +139,7 @@ ${ojo('Los ejemplos de IBM están en Python 2, donde se escribe <code>print x</c
           src: 'IBM Docs: POO' },
         { id: 'oo2-c2', t: 'comp', q: 'El estado de un objeto se guarda en sus ___.',
           o: ['atributos', 'métodos', 'superclases'],
-          w: 'Según IBM, el estado se guarda en atributos (variables de instancia o campos); los métodos son el comportamiento.',
+          w: 'El estado se guarda en atributos (también llamados variables de instancia o campos); los métodos son el comportamiento.',
           n: [null, 'Los métodos manipulan el estado, pero no lo guardan: son el comportamiento.', 'Las superclases son las clases de las que se hereda.'],
           src: 'IBM Docs: POO' },
         { id: 'oo2-c3', t: 's', q: 'Desde fuera de la clase, ¿cómo podés leer el atributo de clase <code>attr1</code> de <code>MyClass</code> si <code>x</code> es una instancia?',
@@ -128,39 +151,43 @@ ${ojo('Los ejemplos de IBM están en Python 2, donde se escribe <code>print x</c
 
     /* ───────────── Lección 3 ───────────── */
     { id: 'oo3',
-      t: 'Encapsulación, herencia y polimorfismo',
-      min: 7,
-      pp: 'Encapsular es ocultar los datos y exponerlos solo por métodos. Heredar es crear una subclase a partir de una o varias superclases. Polimorfismo es usar la subclase donde se espera la superclase, redefiniendo métodos si hace falta.',
-      obj: ['Definir encapsulación, herencia y polimorfismo y reconocerlos en un ejemplo.', 'Distinguir herencia simple de herencia múltiple a partir del código.', 'Explicar qué recibe una subclase de su superclase y qué queda afuera.', 'Justificar qué pilar conviene aplicar ante una situación concreta.'],
-      html: `<p>Según IBM, Python soporta la POO con tres mecanismos: la <b>creación de objetos basada en clases</b> (lección anterior), la <b>herencia con polimorfismo</b> y la <b>encapsulación con ocultación de datos</b>. De ahí salen los <b>pilares</b> de la OO que da el resumen de la cátedra: <b>encapsulación, herencia y polimorfismo</b>.</p>
+      t: 'Los pilares: encapsulación, herencia, polimorfismo y abstracción',
+      min: 8,
+      pp: 'Los <b>pilares</b> de la orientación a objetos son cuatro ideas: <b>encapsulación</b> (ocultar los datos y tocarlos solo con métodos), <b>herencia</b> (crear una clase a partir de otra), <b>polimorfismo</b> (usar la subclase donde se espera la superclase) y <b>abstracción</b> (quedarse con lo esencial del problema).',
+      obj: ['Definir cada pilar en una frase y dar un ejemplo.', 'Distinguir herencia simple de múltiple y decir qué recibe una subclase.', 'Reconocer qué pilar aparece en una situación concreta.'],
+      html: `<p>Los <b>pilares</b> son las cuatro ideas que sostienen la orientación a objetos. Las tres primeras salen del material; la cuarta, la abstracción, la agrega el resumen de cátedra.</p>
 <h3>Encapsulación</h3>
-<p>Encapsular es <b>ocultar</b> los datos del objeto para que solo se puedan leer o modificar <b>a través de los métodos</b> de la clase. En Python, un nombre que empieza con <b>dos guiones bajos</b> (<code>__</code>) queda privado; internamente Python le agrega el nombre de la clase (lo que se llama <em>name mangling</em>).</p>
-<pre><code>class MyClass:
-    __attr = 10                        # atributo de clase privado
-    def __privateMethod(self, text):
-        self.__text = text             # atributo de instancia privado</code></pre>
-${ej(`<p>Una cuenta cuyo saldo no se puede tocar desde afuera, solo con sus métodos:</p>
+${def('<p><b>Encapsular es</b> ocultar los datos de un objeto para que solo se puedan leer o cambiar <b>a través de sus métodos</b>.</p>')}
+${ej('Tu saldo en la app del banco: no lo podés escribir a mano. Solo cambia cuando depositás o extraés, y esos métodos controlan que el cambio sea válido (por ejemplo, que no saques más de lo que hay).')}
+<p>En Python, un nombre que empieza con <b>dos guiones bajos</b> (<code>__</code>) queda <b>oculto</b> (privado):</p>
 <pre><code>class Cuenta:
-    def fijarSaldo(self, monto):
-        self.__saldo = monto
+    def abrir(self):
+        self.__saldo = 0                        # __saldo queda oculto
+    def depositar(self, monto):
+        if monto > 0:                           # el método controla el cambio
+            self.__saldo = self.__saldo + monto
     def verSaldo(self):
-        return self.__saldo</code></pre>`)}
-${pensa('¿Qué se gana con que el saldo de <code>Cuenta</code> solo se pueda cambiar con sus métodos y no escribiéndolo directamente?', 'Todo cambio pasa por un lugar controlado: el método puede, por ejemplo, impedir que se extraiga más de lo que hay. Si cualquier parte del programa pudiera escribir el saldo, nada garantizaría que quede un valor válido.')}
+        return self.__saldo</code></pre>
+${pensa('¿Qué se gana con que el saldo solo se pueda cambiar con los métodos de <code>Cuenta</code>?', 'Todo cambio pasa por un lugar controlado: el método puede impedir, por ejemplo, un depósito negativo o una extracción mayor al saldo. Si cualquier parte del programa pudiera escribir el saldo, nada garantizaría que quede un valor válido.')}
 <h3>Herencia</h3>
-<p>Heredar es crear una clase nueva (<b>subclase</b>) a partir de otra (<b>superclase</b>). Las superclases se escriben entre paréntesis después del nombre:</p>
-<pre><code>class Class1: pass                   # sin herencia
-class Class3(Class1): pass           # herencia simple
-class Class4(Class3, Class2): pass   # herencia múltiple</code></pre>
+${def('<p><b>Heredar es</b> crear una clase nueva (la <b>subclase</b>) a partir de otra que ya existe (la <b>superclase</b>). La subclase recibe lo que tiene la superclase y agrega lo suyo.</p>')}
+${ej('Ya tenés la clase <code>Empleado</code>, con nombre y sueldo. Necesitás <code>Gerente</code>: un empleado con algo más, el área a cargo. En vez de copiar todo, <code>Gerente</code> hereda de <code>Empleado</code> y solo agrega el área.')}
+<p>En Python, las superclases van entre paréntesis después del nombre de la clase:</p>
+<pre><code>class Empleado: pass                         # sin herencia
+class Socio: pass                            # sin herencia
+class Gerente(Empleado): pass                # herencia simple: una superclase
+class EmpleadoSocio(Empleado, Socio): pass   # herencia múltiple: varias</code></pre>
 ${tabla(['', 'Herencia simple', 'Herencia múltiple'], [
   ['Superclases', 'Una sola', 'Varias'],
-  ['Ejemplo', '<code>class Class3(Class1)</code>', '<code>class Class4(Class3, Class2)</code>']
+  ['Ejemplo', '<code>class Gerente(Empleado)</code>', '<code>class EmpleadoSocio(Empleado, Socio)</code>']
 ])}
-<p>La subclase tiene disponibles los atributos y métodos <b>no ocultos</b> de su superclase. Los beneficios que señala IBM son la <b>reutilización</b> y la <b>facilidad de extensión</b>: lo que ya está escrito se aprovecha y solo se agrega lo nuevo.</p>
-${ojo('Lo oculto (<code>__nombre</code>) <b>no</b> queda disponible en la subclase. Encapsulación y herencia se combinan: se hereda lo que la superclase deja visible.')}
-${pensa('Tenés <code>Empleado</code> funcionando y necesitás <code>Gerente</code>, que hace lo mismo y algo más. ¿Por qué conviene heredar en lugar de copiar el código?', 'Porque se reutiliza lo ya escrito y solo se agrega lo nuevo (facilidad de extensión). Si se copia, cada corrección que se haga en Empleado habría que repetirla a mano en Gerente.')}
+<p>La herencia trae dos beneficios: <b>reutilización</b> (lo que ya está escrito se aprovecha) y <b>facilidad de extensión</b> (solo agregás lo nuevo).</p>
+${ojo('La subclase recibe solo lo <b>no oculto</b> de la superclase. Lo que empieza con <code>__</code> no le queda disponible. Si lo necesita, lo usa a través de los métodos que sí hereda: una subclase de <code>Cuenta</code> no ve <code>__saldo</code>, pero puede llamar a <code>verSaldo()</code>.')}
+${pensa('Copiaste el código de <code>Empleado</code> dentro de <code>Gerente</code> en lugar de heredar. Después encontrás un error en el cálculo del sueldo. ¿Qué problema tenés?', 'Tenés que corregirlo <b>dos veces</b>, una en cada clase, y si te olvidás de una el error sigue ahí. Con herencia lo corregís una sola vez en la superclase y <code>Gerente</code> lo recibe. Eso es la <b>reutilización</b>.')}
 <h3>Polimorfismo</h3>
-<p>En Python todos los métodos de instancia son polimórficos: una subclase puede <b>redefinir</b> un método que heredó. Y una instancia de la subclase puede <b>usarse donde se espera la superclase</b>.</p>
-${ej(`<pre><code>class Empleado:
+${def('<p><b>Polimorfismo es</b> poder usar un objeto de la <b>subclase</b> donde se espera uno de la <b>superclase</b>. Además, la subclase puede <b>redefinir</b> (reescribir a su manera) un método que heredó.</p>')}
+${ej(`<p>Una función liquida sueldos y espera un <code>Empleado</code>. Si le pasás un <code>Gerente</code>, funciona igual, y cada uno calcula su sueldo a su manera:</p>
+<pre><code>class Empleado:
     def sueldo(self):
         return 100
 
@@ -171,16 +198,34 @@ class Gerente(Empleado):
 def liquidar(e):               # espera un Empleado
     return e.sueldo()
 
-liquidar(Gerente())            # funciona y devuelve 150</code></pre>`)}
+liquidar(Empleado())           # devuelve 100
+liquidar(Gerente())            # también funciona: devuelve 150</code></pre>`)}
+<p>La misma orden, <code>sueldo()</code>, da una respuesta distinta según el objeto que la recibe. Por eso el polimorfismo se apoya en la herencia: sin superclase y subclase no hay nada que redefinir.</p>
 ${pensa('¿Por qué <code>liquidar()</code> no necesita saber si recibe un Empleado o un Gerente?', 'Porque solo le pide <code>sueldo()</code>, y los dos lo tienen: cada uno responde a su manera. Eso es el polimorfismo: la subclase se usa donde se espera la superclase y puede redefinir lo heredado.')}
-${clave(tabla(['Pilar', 'Idea en una línea'], [
-  ['Encapsulación', 'Ocultar los datos y permitir modificarlos solo con métodos (<code>__nombre</code>).'],
-  ['Herencia', 'Subclase creada a partir de una superclase (simple) o de varias (múltiple).'],
-  ['Polimorfismo', 'Usar la subclase donde se espera la superclase; redefinir métodos.']
-]), 'Los pilares')}
-${parcial('Si te dan un ejemplo y te piden el pilar: <b>dato oculto que se toca solo por métodos</b> → encapsulación; <b>clase que se crea a partir de otra</b> → herencia; <b>subclase que redefine un método o se usa en lugar de la superclase</b> → polimorfismo.')}
-${fuera('El resumen agrega la <b>abstracción</b> (quedarse con lo esencial del problema para modelarlo) como cuarto pilar, pero ninguna fuente la define: lo más cercano es la idea de IBM de crear «un modelo del problema». Los diagramas UML (de clases, de secuencia) no entran en la materia.')}`,
-      mem: ['Encapsulación: ocultar datos; acceso solo por métodos; en Python, prefijo __.', 'Herencia simple: una superclase. Múltiple: varias.', 'La subclase recibe lo no oculto de la superclase.', 'Herencia → reutilización y facilidad de extensión.', 'Polimorfismo: subclase donde se espera superclase; redefinir métodos.'],
+<h3>Abstracción</h3>
+${def('<p><b>Abstraer es</b> quedarse con lo <b>esencial</b> del problema para modelarlo y dejar afuera lo que no importa.</p>')}
+${ej('En un sistema de inscripciones, de cada alumno importan el legajo, el nombre y las materias aprobadas. La altura o el color de ojos existen, pero no sirven para inscribirse: no se modelan.')}
+${fuera('<p>La abstracción la nombra el resumen de cátedra como cuarto pilar, pero las fuentes no la definen. Lo más cercano es la idea de que la programación orientada a objetos crea <b>«un modelo del problema»</b> dentro del programa.</p>')}
+${clave(tabla(['Pilar', 'En una frase', 'Ejemplo'], [
+  ['<b>Encapsulación</b>', 'Ocultar los datos y cambiarlos solo con métodos (<code>__nombre</code>).', 'El saldo solo cambia con <code>depositar()</code>.'],
+  ['<b>Herencia</b>', 'Crear una subclase a partir de una superclase (simple) o de varias (múltiple).', '<code>Gerente</code> hereda de <code>Empleado</code>.'],
+  ['<b>Polimorfismo</b>', 'Usar la subclase donde se espera la superclase; redefinir métodos.', '<code>liquidar(Gerente())</code> devuelve 150.'],
+  ['<b>Abstracción</b>', 'Quedarse con lo esencial del problema.', 'Del alumno se modela el legajo, no la altura.']
+]), 'Los cuatro pilares')}
+${parcial('Si te dan una situación y te piden el pilar: <b>dato oculto que solo se toca con métodos</b> → encapsulación; <b>clase creada a partir de otra</b> → herencia; <b>subclase que redefine un método o se usa en lugar de la superclase</b> → polimorfismo; <b>datos que se dejan afuera porque no importan</b> → abstracción.')}
+${extra(`<p><b>Los tres mecanismos de Python</b> para la programación orientada a objetos son: la <b>creación de objetos basada en clases</b> (lección anterior), la <b>herencia con polimorfismo</b> y la <b>encapsulación con ocultación de datos</b>. De ahí salen los tres primeros pilares.</p>
+<p><b>Qué hace Python con <code>__</code>:</b> le agrega por dentro el nombre de la clase al nombre oculto (eso se llama <em>name mangling</em>). Por eso, desde afuera o desde una subclase, ese nombre no se encuentra. Se puede ocultar un atributo de clase, uno de instancia o un método:</p>
+<pre><code>class MyClass:
+    __attr = 10                        # atributo de clase privado
+    def __privateMethod(self, text):
+        self.__text = text             # atributo de instancia privado</code></pre>
+<p><b>En Python todos los métodos de instancia son polimórficos:</b> cualquier subclase puede redefinirlos.</p>
+<p><b>El ejemplo de herencia de la documentación de IBM:</b></p>
+<pre><code>class Class1: pass                   # sin herencia
+class Class3(Class1): pass           # herencia simple
+class Class4(Class3, Class2): pass   # herencia múltiple</code></pre>
+<p><b>UML:</b> los diagramas UML (de clases, de secuencia) no entran en la materia.</p>`)}`,
+      mem: ['Encapsulación = ocultar datos (__) + tocarlos solo con métodos.', 'Herencia = subclase desde superclase · simple (una) / múltiple (varias) · reutilizar y extender.', 'La subclase recibe solo lo no oculto.', 'Polimorfismo = subclase donde se espera la superclase + redefinir métodos.', 'Abstracción = quedarse con lo esencial (la nombra el resumen; las fuentes no la definen).'],
       src: 'IBM Docs: Programación orientada a objetos (Python); Resumen de cátedra',
       chk: [
         { id: 'oo3-c1', t: 's', q: '¿Qué es la herencia múltiple?',
@@ -189,8 +234,8 @@ ${fuera('El resumen agrega la <b>abstracción</b> (quedarse con lo esencial del 
           n: [null, 'Que una superclase tenga muchas subclases no es herencia múltiple: cada subclase puede tener herencia simple.', 'Redefinir métodos tiene que ver con el polimorfismo, no con la cantidad de superclases.'],
           src: 'IBM Docs: POO' },
         { id: 'oo3-c2', t: 'vf', q: 'Una instancia de una subclase puede usarse donde se espera una instancia de su superclase.',
-          o: ['Verdadero: eso es lo que IBM llama polimorfismo', 'Falso: solo se puede usar donde se espera la subclase', 'Falso: eso solo vale si la subclase no redefine métodos'],
-          w: 'IBM define el polimorfismo justamente así: la instancia de la subclase sirve donde se espera la superclase.',
+          o: ['Verdadero: eso es justamente el polimorfismo', 'Falso: solo se puede usar donde se espera la subclase', 'Falso: eso solo vale si la subclase no redefine métodos'],
+          w: 'Así se define el polimorfismo: la instancia de la subclase sirve donde se espera la superclase.',
           n: [null, 'Contradice la definición de polimorfismo del material.', 'Redefinir métodos es parte del polimorfismo, no un impedimento.'],
           src: 'IBM Docs: POO' },
         { id: 'oo3-c3', t: 's', q: '¿Qué hace Python con un atributo cuyo nombre empieza con <code>__</code>?',
@@ -206,8 +251,8 @@ ${fuera('El resumen agrega la <b>abstracción</b> (quedarse con lo esencial del 
     { id: 'oo-01', l: 'oo1', t: 's', dif: 2,
       q: 'Se dice que el diseño orientado a objetos «imita el mundo real». ¿Por qué eso hace que el software resulte más comprensible?',
       o: ['Porque las piezas del programa se corresponden con las cosas del problema', 'Porque el programa sigue los flujos de datos que hay entre los procesos', 'Porque oculta los datos y quien lee el programa solo ve los métodos','Porque los objetos ya vienen definidos y no hace falta relevar requisitos'],
-      w: 'Invid explica que el DOO piensa el sistema como objetos parecidos a los del mundo real (un auto, un usuario, una publicación). Como cada pieza del programa se reconoce en el problema, el software queda limpio y comprensible.',
-      n: [null, 'Seguir los flujos de datos entre procesos es la mirada de los DFD (análisis estructurado), no la del DOO.', 'Ocultar datos es la encapsulación (IBM), y oculta los datos al resto del programa, no a quien lo lee; Invid no da eso como motivo de que el software sea comprensible.', 'Los objetos hay que identificarlos a partir del problema; el DOO no reemplaza el relevamiento.'],
+      w: 'El DOO piensa el sistema como objetos parecidos a los del mundo real (un auto, un usuario, una publicación). Como cada pieza del programa se reconoce en el problema, el software queda limpio y comprensible.',
+      n: [null, 'Seguir los flujos de datos entre procesos es la mirada de los DFD (análisis estructurado), no la del DOO.', 'Ocultar datos es la encapsulación, y oculta los datos al resto del programa, no a quien lo lee; no es el motivo de que el software sea comprensible.', 'Los objetos hay que identificarlos a partir del problema; el DOO no reemplaza el relevamiento.'],
       src: 'Invid: ¿Qué es el DOO?' },
     { id: 'oo-02', l: 'oo1', t: 's', dif: 2,
       q: 'Estás modelando el objeto <b>Ascensor</b> de un edificio. ¿Cuál de estos elementos es parte de su <b>comportamiento</b> y no de sus propiedades?',
@@ -224,18 +269,18 @@ ${fuera('El resumen agrega la <b>abstracción</b> (quedarse con lo esencial del 
     { id: 'oo-04', l: 'oo1', t: 'caso', dif: 3,
       q: 'Una empresa quiere un sistema de contabilidad interna y antes de programarlo completo necesita ver cómo va a quedar. Siguiendo el proceso del diseño orientado a objetos, ¿qué conviene hacer?',
       o: ['Simular objetos como transacción, usuario y cuenta en un prototipo', 'Programar toda la lógica de negocio y recién ahí mostrarla', 'Escribir la lógica contable sin identificar todavía los objetos', 'Esperar a terminar el sistema para validar con los usuarios'],
-      w: 'El DOO facilita el prototipado rápido: identificados los objetos, se simulan (incluida la interfaz). El artículo usa este mismo ejemplo de contabilidad.',
+      w: 'El DOO facilita el prototipado rápido: identificados los objetos, se simulan (incluida la interfaz). El material usa este mismo ejemplo de contabilidad.',
       n: [null, 'La lógica de negocio completa es el último paso del proceso, después de validar el prototipo.', 'El primer paso es identificar objetos, interfaces y relaciones.', 'La validación se hace sobre el prototipo, antes de codificar todo.'],
       src: 'Invid: ¿Qué es el DOO?' },
     { id: 'oo-05', l: 'oo1', t: 'ord', dif: 1,
-      q: 'Ordená los pasos que sugiere Invid para aplicar el diseño orientado a objetos, del primero al último.',
+      q: 'Ordená los pasos para aplicar el diseño orientado a objetos, del primero al último.',
       o: ['Identificar objetos, interfaces y relaciones', 'Codificar un prototipo con esos objetos', 'Validar el prototipo', 'Codificar los objetos completos con la lógica de negocio'],
       w: 'Primero se identifican los objetos y sus relaciones, se arma un prototipo, se valida y recién al final se programa la lógica de negocio completa.',
       src: 'Invid: ¿Qué es el DOO?' },
     { id: 'oo-06', l: 'oo1', t: 'vf', dif: 2,
       q: 'En el DOO se puede prototipar rápido porque, una vez identificados los objetos, se los puede simular.',
       o: ['Verdadero: se simulan los objetos (incluso la interfaz) para ver cómo quedará', 'Falso: el prototipo recién se arma cuando la lógica de negocio está completa', 'Falso: en el DOO el prototipo simula la interfaz, nunca los objetos'],
-      w: 'Invid dice que, identificados los objetos, se pueden simular, incluida la interfaz, por ejemplo con usuarios y publicaciones falsos.',
+      w: 'Identificados los objetos, se pueden simular, incluida la interfaz, por ejemplo con usuarios y publicaciones falsos.',
       n: [null, 'La lógica completa se codifica después de validar el prototipo.', 'Lo que se simula son justamente los objetos, y además la interfaz.'],
       src: 'Invid: ¿Qué es el DOO?' },
     { id: 'oo-07', l: 'oo1', t: 'vf', dif: 2,
@@ -254,8 +299,8 @@ ${fuera('El resumen agrega la <b>abstracción</b> (quedarse con lo esencial del 
       q: 'Marcá todas las ventajas de la orientación a objetos que menciona el material.',
       o: ['Menos errores', 'Reutilización de código', 'Prototipado rápido', 'Código limpio y comprensible', 'Programas que se ejecutan más rápido', 'Se puede saltear la validación'],
       c: [0, 1, 2, 3],
-      w: 'IBM menciona menos errores y reutilización; Invid, código limpio y comprensible y prototipado rápido.',
-      n: [null, null, null, null, 'El material no habla de velocidad de ejecución: «rápido» se refiere al prototipado, no al programa.', 'Validar el prototipo es uno de los pasos del proceso que sugiere Invid.'],
+      w: 'El material menciona cuatro: menos errores, reutilización de código, código limpio y comprensible, y prototipado rápido.',
+      n: [null, null, null, null, 'El material no habla de velocidad de ejecución: «rápido» se refiere al prototipado, no al programa.', 'Validar el prototipo es uno de los pasos del proceso del DOO.'],
       src: 'Invid: ¿Qué es el DOO?; IBM Docs: POO' },
     { id: 'oo-29', l: 'oo1', t: 'caso', dif: 3,
       q: 'En una veterinaria relevás esto: «el dueño pide un turno para su mascota; de cada mascota se registran nombre, especie y fecha de nacimiento». ¿Qué conjunto de objetos conviene identificar?',
@@ -272,7 +317,7 @@ ${fuera('El resumen agrega la <b>abstracción</b> (quedarse con lo esencial del 
     { id: 'oo-31', l: 'oo1', t: 'vf', dif: 2,
       q: 'Propiedad y relación son lo mismo: las dos son datos que describen a un objeto.',
       o: ['Falso: la propiedad describe a un objeto; la relación vincula dos objetos', 'Verdadero: «tiene contraseña» y «crea publicaciones» son datos del usuario', 'Verdadero: las relaciones solo existen entre propiedades de un mismo objeto'],
-      w: 'Invid distingue las propiedades (el título de una publicación, la contraseña de un usuario) de las relaciones que aparecen entre objetos al modelar (un usuario crea una publicación; una página enlaza a una publicación).',
+      w: 'Las propiedades (el título de una publicación, la contraseña de un usuario) describen a un objeto; las relaciones aparecen entre objetos al modelar (un usuario crea una publicación; una página enlaza a una publicación).',
       n: [null, 'La contraseña sí es una propiedad, pero «crea publicaciones» vincula al usuario con otro objeto: es una relación.', 'Las relaciones vinculan objetos distintos (usuario y publicación), no propiedades de uno solo.'],
       src: 'Invid: ¿Qué es el DOO?' },
     { id: 'oo-32', l: 'oo1', t: 's', dif: 2,
@@ -284,15 +329,15 @@ ${fuera('El resumen agrega la <b>abstracción</b> (quedarse con lo esencial del 
 
     /* ── oo2: objetos y clases en Python ── */
     { id: 'oo-11', l: 'oo2', t: 's', dif: 1,
-      q: 'Según IBM, ¿cuáles son las tres características que tiene todo objeto?',
+      q: '¿Cuáles son las tres características que tiene todo objeto?',
       o: ['Identidad, estado y comportamiento', 'Encapsulación, herencia y polimorfismo', 'Clase, instancia y método', 'Propiedades, relaciones e interfaz'],
       w: 'Todo objeto tiene identidad (se distingue de los demás), estado (atributos) y comportamiento (métodos).',
-      n: [null, 'Esos son los pilares o mecanismos de la POO, no características de cada objeto.', 'Son conceptos de la POO, pero no las tres características de un objeto.', 'Mezcla ideas de Invid; no es la terna que da IBM.'],
+      n: [null, 'Esos son los pilares o mecanismos de la POO, no características de cada objeto.', 'Son conceptos de la POO, pero no las tres características de un objeto.', 'Mezcla ideas del diseño orientado a objetos, pero no son las tres características de todo objeto.'],
       src: 'IBM Docs: POO' },
     { id: 'oo-12', l: 'oo2', t: 'par', dif: 1,
       q: 'Uní cada concepto con su definición.',
       o: [['Clase', 'Plantilla para crear objetos'], ['Instancia', 'Ejemplar concreto creado desde una clase'], ['Método', 'Función definida dentro de la clase'], ['Atributo de clase', 'Dato compartido por todas las instancias'], ['Atributo de instancia', 'Dato propio de cada objeto']],
-      w: 'Son las definiciones de IBM: la clase es la plantilla, la instancia el objeto concreto, el método una función de la clase, y los atributos pueden ser compartidos (de clase) o propios (de instancia).',
+      w: 'La clase es la plantilla, la instancia el objeto concreto, el método una función de la clase, y los atributos pueden ser compartidos (de clase) o propios (de instancia).',
       src: 'IBM Docs: POO' },
     { id: 'oo-13', l: 'oo2', t: 'comp', dif: 2,
       q: 'Para que <code>text</code> quede guardado como atributo de cada instancia, el método se completa así: <code>def method3(self, text): ___ = text</code>',
@@ -303,7 +348,7 @@ ${fuera('El resumen agrega la <b>abstracción</b> (quedarse con lo esencial del 
     { id: 'oo-14', l: 'oo2', t: 'vf', dif: 2,
       q: 'Dentro de un método, un atributo de instancia se usa escribiendo <code>NombreDeClase.atributo</code>.',
       o: ['Falso: dentro de la clase se usa <code>self.atributo</code>', 'Verdadero: dentro de la clase siempre se usa el nombre de la clase', 'Verdadero: <code>self</code> solo sirve para los atributos de clase'],
-      w: 'Según la tabla de IBM, el atributo de instancia se usa con <code>self.text</code> adentro y con <code>x.text</code> afuera. <code>MyClass.attr</code> es para atributos de clase.',
+      w: 'El atributo de instancia se usa con <code>self.text</code> adentro de la clase y con <code>x.text</code> afuera. <code>MyClass.attr</code> es para atributos de clase.',
       n: [null, 'El nombre de la clase se usa para los atributos de clase, no para los de instancia.', 'Es al revés: <code>self</code> es la instancia y sirve para sus atributos.'],
       src: 'IBM Docs: POO' },
     { id: 'oo-15', l: 'oo2', t: 'caso', dif: 3,
@@ -316,7 +361,7 @@ ${fuera('El resumen agrega la <b>abstracción</b> (quedarse con lo esencial del 
       q: '¿Qué es <code>self</code> en un método de Python?',
       o: ['La instancia sobre la que se ejecuta el método', 'La clase de la que se creó el objeto', 'Una palabra opcional, como el this de Java', 'El prefijo que vuelve privado a un atributo'],
       w: '<code>self</code> es la instancia y es el primer parámetro de todo método. En Python hay que escribirlo siempre.',
-      n: [null, 'Para la clase se usa su nombre (<code>MyClass.attr</code>); <code>self</code> es el objeto.', 'IBM aclara que en Python siempre hay que escribir <code>self.</code>: no hay this implícito.', 'El prefijo para ocultar es <code>__</code>.'],
+      n: [null, 'Para la clase se usa su nombre (<code>MyClass.attr</code>); <code>self</code> es el objeto.', 'En Python siempre hay que escribir <code>self.</code>: no hay this implícito.', 'El prefijo para ocultar es <code>__</code>.'],
       src: 'IBM Docs: POO' },
     { id: 'oo-17', l: 'oo2', t: 's', dif: 1,
       q: 'Dada <code>class MyClass: pass</code>, ¿qué instrucción crea una instancia?',
@@ -333,7 +378,7 @@ ${fuera('El resumen agrega la <b>abstracción</b> (quedarse con lo esencial del 
     { id: 'oo-19', l: 'oo2', t: 'caso', dif: 2,
       q: 'Con una clase vacía creás <code>x = MyClass()</code> e <code>y = MyClass()</code>, y después escribís <code>x.color = 1</code>. ¿Qué pasa?',
       o: ['<code>x</code> tiene el atributo color y <code>y</code> no lo tiene', '<code>x</code> e <code>y</code> tienen color porque comparten la clase', 'Da error: los atributos solo se definen dentro de la clase', 'color pasa a ser un atributo de clase de MyClass'],
-      w: 'IBM explica que en Python se le pueden agregar atributos a una instancia ya creada, y que quedan solo en esa instancia.',
+      w: 'En Python se le pueden agregar atributos a una instancia ya creada, y quedan solo en esa instancia.',
       n: [null, 'Lo que se comparte son los atributos de clase; este se agregó solo a <code>x</code>.', 'Python sí permite agregar atributos a una instancia existente.', 'Los atributos de clase se definen con asignaciones dentro de la clase; este se agregó solo a <code>x</code>.'],
       src: 'IBM Docs: POO' },
     { id: 'oo-20', l: 'oo2', t: 'm', dif: 2,
@@ -363,11 +408,11 @@ ${fuera('El resumen agrega la <b>abstracción</b> (quedarse con lo esencial del 
       n: [null, null, null, 'Es una acción del alumno: iría como método.', 'Es una acción que usa los datos del alumno: método.', 'Es una acción: método.'],
       src: 'Elaboración propia sobre IBM Docs: POO' },
     { id: 'oo-41', l: 'oo2', t: 'm', dif: 1,
-      q: 'Marcá todas las afirmaciones correctas sobre cómo se define una clase en Python, según IBM.',
+      q: 'Marcá todas las afirmaciones correctas sobre cómo se define una clase en Python.',
       o: ['La lista de superclases es opcional', 'El nombre de la clase debe ser único en su ámbito', 'Un archivo puede tener varias clases públicas', 'Las asignaciones dentro de la clase crean atributos de clase', 'Cada archivo admite una sola clase pública', 'Un módulo de Python equivale a una clase de Java'],
       c: [0, 1, 2, 3],
-      w: 'IBM dice que las superclases son opcionales, que el nombre es único en su ámbito, que (a diferencia de Java) un archivo puede tener varias clases públicas, y que en el cuerpo de la clase las asignaciones son atributos de clase y las funciones, métodos.',
-      n: [null, null, null, null, 'Esa es la regla de Java; IBM aclara que en Python no es así.', 'IBM compara el módulo de Python con un paquete de Java, no con una clase.'],
+      w: 'Las superclases son opcionales; el nombre es único en su ámbito; a diferencia de Java, un archivo puede tener varias clases públicas; y en el cuerpo de la clase las asignaciones son atributos de clase y las funciones, métodos.',
+      n: [null, null, null, null, 'Esa es la regla de Java; en Python no es así.', 'Un módulo de Python se compara con un paquete de Java, no con una clase.'],
       src: 'IBM Docs: POO' },
 
     /* ── oo3: pilares ── */
@@ -380,7 +425,7 @@ ${fuera('El resumen agrega la <b>abstracción</b> (quedarse con lo esencial del 
     { id: 'oo-22', l: 'oo3', t: 'comp', dif: 1,
       q: 'En Python, un atributo queda oculto (privado) si su nombre empieza con ___.',
       o: ['<code>__</code> (dos guiones bajos)', '<code>self.</code> (la instancia)', 'la palabra <code>private</code>'],
-      w: 'IBM indica que el prefijo doble guion bajo vuelve privado al atributo o método, y que Python le agrega el nombre de la clase.',
+      w: 'El prefijo doble guion bajo vuelve privado al atributo o método, y Python le agrega el nombre de la clase (name mangling).',
       n: [null, '<code>self.</code> indica que el atributo es de la instancia, no que esté oculto.', 'Python no usa una palabra reservada para esto: lo privado se marca con el prefijo <code>__</code>.'],
       src: 'IBM Docs: POO' },
     { id: 'oo-23', l: 'oo3', t: 'par', dif: 2,
@@ -391,13 +436,13 @@ ${fuera('El resumen agrega la <b>abstracción</b> (quedarse con lo esencial del 
     { id: 'oo-24', l: 'oo3', t: 'caso', dif: 2,
       q: 'En un sistema de sueldos, <code>Gerente</code> es subclase de <code>Empleado</code> y redefine el método <code>sueldo()</code>. Una función que espera un <code>Empleado</code> recibe un <code>Gerente</code> y funciona. ¿Qué concepto se ve?',
       o: ['Polimorfismo', 'Encapsulación', 'Herencia múltiple', 'Identidad'],
-      w: 'Usar la subclase donde se espera la superclase, y que la subclase redefina un método, es lo que IBM llama polimorfismo.',
+      w: 'Usar la subclase donde se espera la superclase, y que la subclase redefina un método, es el polimorfismo.',
       n: [null, 'No hay datos ocultos ni acceso restringido por métodos.', 'Gerente tiene una sola superclase: es herencia simple.', 'La identidad distingue un objeto de otro; no explica la redefinición del método.'],
       src: 'IBM Docs: POO' },
     { id: 'oo-25', l: 'oo3', t: 'vf', dif: 2,
       q: 'Una subclase tiene disponibles todos los atributos y métodos de su superclase, incluidos los ocultos.',
       o: ['Falso: solo tiene disponibles los no ocultos', 'Verdadero: la herencia copia todo, oculto o no', 'Falso: una subclase no recibe ningún método'],
-      w: 'IBM dice que la subclase tiene disponibles los atributos y métodos no ocultos de la superclase.',
+      w: 'La subclase tiene disponibles solo los atributos y métodos no ocultos de la superclase.',
       n: [null, 'Lo oculto con <code>__</code> no queda disponible.', 'Recibe los métodos y atributos no ocultos; para eso sirve la herencia.'],
       src: 'IBM Docs: POO' },
     { id: 'oo-26', l: 'oo3', t: 'caso', dif: 3,
@@ -409,20 +454,20 @@ ${fuera('El resumen agrega la <b>abstracción</b> (quedarse con lo esencial del 
     { id: 'oo-27', l: 'oo3', t: 's', dif: 2,
       q: '¿Por qué la herencia facilita reutilizar y extender el software?',
       o: ['Porque la subclase aprovecha lo que ya define la superclase y solo agrega lo nuevo', 'Porque la subclase oculta los datos de la superclase y los expone por sus métodos', 'Porque cada objeto de la subclase tiene una identidad y un estado propios', 'Porque permite simular los objetos antes de codificar toda la lógica'],
-      w: 'IBM señala que la herencia da reutilización (la subclase tiene disponible lo no oculto de la superclase, no hay que reescribirlo) y facilidad de extensión (se agrega solo lo nuevo).',
+      w: 'La herencia da reutilización (la subclase tiene disponible lo no oculto de la superclase, no hay que reescribirlo) y facilidad de extensión (se agrega solo lo nuevo).',
       n: [null, 'Ocultar datos y exponerlos por métodos es la encapsulación, no la herencia.', 'Identidad y estado los tiene todo objeto, herede o no: no explican la reutilización.', 'Simular objetos es el prototipado rápido del DOO en general, no un efecto de la herencia.'],
       src: 'IBM Docs: POO' },
     { id: 'oo-28', l: 'oo3', t: 'm', dif: 1,
-      q: 'Marcá todos los mecanismos con los que, según IBM, Python soporta la programación orientada a objetos.',
+      q: 'Marcá todos los mecanismos con los que Python soporta la programación orientada a objetos.',
       o: ['Creación de objetos basada en clases', 'Herencia con polimorfismo', 'Encapsulación con ocultación de datos', 'Herencia solo simple (una superclase)', 'Atributos privados con la palabra private'],
       c: [0, 1, 2],
-      w: 'IBM nombra tres mecanismos: creación de objetos basada en clases, herencia con polimorfismo y encapsulación con ocultación de datos.',
+      w: 'Son tres mecanismos: creación de objetos basada en clases, herencia con polimorfismo y encapsulación con ocultación de datos.',
       n: [null, null, null, 'Python admite herencia simple y también múltiple (varias superclases).', 'En Python lo privado se marca con el prefijo <code>__</code>, no con una palabra reservada.'],
       src: 'IBM Docs: POO' },
     { id: 'oo-36', l: 'oo3', t: 'caso', dif: 3,
       q: 'Una universidad ya tiene la clase <code>Persona</code> con nombre y DNI. Necesita <code>Alumno</code> (que además tiene legajo) y <code>Docente</code> (que además tiene cargo). ¿Qué conviene hacer?',
       o: ['Crear Alumno y Docente como subclases de Persona y agregar solo lo propio', 'Crear dos clases independientes que copien nombre y DNI cada una', 'Crear Persona como subclase de Alumno y de Docente con herencia múltiple', 'Agregar legajo y cargo como atributos de clase dentro de Persona'],
-      w: 'Es el caso típico de herencia: la subclase tiene disponible lo que define la superclase (nombre, DNI) y solo agrega lo nuevo. IBM lo resume en dos beneficios: reutilización y facilidad de extensión.',
+      w: 'Es el caso típico de herencia: la subclase tiene disponible lo que define la superclase (nombre, DNI) y solo agrega lo nuevo. Los dos beneficios: reutilización y facilidad de extensión.',
       n: [null, 'Repite el mismo código en dos lugares: se pierde la reutilización que da la herencia.', 'Está invertido: lo general (Persona) es la superclase y lo específico (Alumno, Docente), la subclase.', 'Serían datos compartidos por todas las personas, y cada alumno tiene su propio legajo.'],
       src: 'Elaboración propia sobre IBM Docs: POO' },
     { id: 'oo-37', l: 'oo3', t: 'par', dif: 3,
@@ -431,7 +476,7 @@ ${fuera('El resumen agrega la <b>abstracción</b> (quedarse con lo esencial del 
       w: 'Dato oculto que solo se toca con métodos → encapsulación; clase creada a partir de otra → herencia; subclase usada donde se espera la superclase y que redefine un método → polimorfismo; objeto distinto de otro aunque su estado coincida → identidad.',
       src: 'Elaboración propia sobre IBM Docs: POO' },
     { id: 'oo-38', l: 'oo3', t: 'caso', dif: 3,
-      q: 'La clase <code>Cuenta</code> guarda el saldo en <code>self.__saldo</code> y tiene el método <code>verSaldo()</code>. <code>CajaAhorro</code> es subclase de <code>Cuenta</code>, y uno de sus métodos necesita el saldo. Según lo que explica IBM sobre herencia y variables ocultas, ¿cómo lo obtiene?',
+      q: 'La clase <code>Cuenta</code> guarda el saldo en <code>self.__saldo</code> y tiene el método <code>verSaldo()</code>. <code>CajaAhorro</code> es subclase de <code>Cuenta</code>, y uno de sus métodos necesita el saldo. ¿Cómo lo obtiene?',
       o: ['Llamando a <code>verSaldo()</code>, porque el saldo está oculto y no le queda disponible', 'Leyendo <code>self.__saldo</code>, porque la subclase recibe todo lo de la superclase', 'Redefiniendo <code>verSaldo()</code>, porque solo así puede leer <code>self.__saldo</code>', 'No puede obtenerlo, porque una subclase no recibe ningún método de la superclase'],
       w: 'La subclase tiene disponibles los atributos y métodos no ocultos de la superclase. <code>__saldo</code> está oculto, así que <code>CajaAhorro</code> no lo ve directamente; <code>verSaldo()</code> no está oculto, así que lo hereda y puede usarlo.',
       n: [null, 'Lo oculto con <code>__</code> no queda disponible en la subclase (Python le agrega el nombre de la clase).', 'Redefinir el método no cambia nada: el atributo sigue oculto para la subclase.', 'Recibe los métodos no ocultos, y <code>verSaldo()</code> es uno de ellos.'],
@@ -439,7 +484,7 @@ ${fuera('El resumen agrega la <b>abstracción</b> (quedarse con lo esencial del 
     { id: 'oo-39', l: 'oo3', t: 'vf', dif: 2,
       q: 'Tal como lo define el material, el polimorfismo se apoya en la herencia.',
       o: ['Verdadero: se trata de usar la subclase donde se espera la superclase', 'Falso: el polimorfismo es ocultar datos y exponerlos solo por métodos', 'Falso: el polimorfismo consiste en tener varias superclases a la vez'],
-      w: 'IBM habla de «herencia con polimorfismo»: una instancia de la subclase puede usarse donde se espera la superclase, y la subclase puede redefinir los métodos que heredó. Sin superclase y subclase, esa definición no tiene sentido.',
+      w: 'Python soporta la «herencia con polimorfismo»: una instancia de la subclase puede usarse donde se espera la superclase, y la subclase puede redefinir los métodos que heredó. Sin superclase y subclase, esa definición no tiene sentido.',
       n: [null, 'Eso es la encapsulación.', 'Eso es la herencia múltiple, no el polimorfismo.'],
       src: 'IBM Docs: POO' },
     { id: 'oo-40', l: 'oo3', t: 'caso', dif: 3, fuera: true,
@@ -468,7 +513,8 @@ ${fuera('El resumen agrega la <b>abstracción</b> (quedarse con lo esencial del 
     ['Prefijo __ en Python', 'Vuelve privado un atributo o método. Python le agrega el nombre de la clase (name mangling). No queda disponible en las subclases.', 'oo3'],
     ['Herencia simple vs. múltiple', 'Simple: la subclase hereda de una superclase. Múltiple: de varias, por ejemplo class Class4(Class3, Class2).', 'oo3'],
     ['Polimorfismo', 'Usar una instancia de la subclase donde se espera la superclase. Las subclases pueden redefinir los métodos heredados.', 'oo3'],
-    ['Beneficios de la herencia', 'Reutilización (se aprovecha lo que ya existe) y facilidad de extensión (se agrega solo lo nuevo).', 'oo3']
+    ['Beneficios de la herencia', 'Reutilización (se aprovecha lo que ya existe) y facilidad de extensión (se agrega solo lo nuevo).', 'oo3'],
+    ['Abstracción', 'Quedarse con lo esencial del problema para modelarlo y dejar afuera lo que no importa. La nombra el resumen de cátedra como cuarto pilar; las fuentes no la definen.', 'oo3']
   ],
 
   desarrollo: [
@@ -484,7 +530,7 @@ ${fuera('El resumen agrega la <b>abstracción</b> (quedarse con lo esencial del 
       src: 'Invid: ¿Qué es el DOO?' },
     { id: 'oo-d3', l: 'oo2',
       q: 'Explicá con un ejemplo propio las tres características de todo objeto. Después justificá, en ese mismo ejemplo, qué dato pondrías como atributo de clase y cuál como atributo de instancia.',
-      a: '<p>Según IBM, todo objeto tiene <b>identidad</b>, <b>estado</b> y <b>comportamiento</b>. Tomemos una clase <code>Socio</code> de un club. La <b>identidad</b> es lo que hace que cada socio sea ese y no otro, aunque dos socios tuvieran los mismos datos; en Python se compara con <code>is</code>. El <b>estado</b> son los datos que guarda, en atributos: número de socio, nombre, si tiene la cuota al día. El <b>comportamiento</b> es lo que hace con ese estado, programado en métodos: pagar la cuota, reservar una cancha.</p><p>El número de socio y el nombre van como <b>atributos de instancia</b> (<code>self.numero</code>), porque son propios de cada objeto. El valor de la cuota mensual, si es igual para todos, va como <b>atributo de clase</b>, porque lo comparten todas las instancias. Si el número de socio fuera atributo de clase, todos los socios tendrían el mismo.</p>',
+      a: '<p>Todo objeto tiene <b>identidad</b>, <b>estado</b> y <b>comportamiento</b>. Tomemos una clase <code>Socio</code> de un club. La <b>identidad</b> es lo que hace que cada socio sea ese y no otro, aunque dos socios tuvieran los mismos datos; en Python se compara con <code>is</code>. El <b>estado</b> son los datos que guarda, en atributos: número de socio, nombre, si tiene la cuota al día. El <b>comportamiento</b> es lo que hace con ese estado, programado en métodos: pagar la cuota, reservar una cancha.</p><p>El número de socio y el nombre van como <b>atributos de instancia</b> (<code>self.numero</code>), porque son propios de cada objeto. El valor de la cuota mensual, si es igual para todos, va como <b>atributo de clase</b>, porque lo comparten todas las instancias. Si el número de socio fuera atributo de clase, todos los socios tendrían el mismo.</p>',
       k: ['Identidad: distingue al objeto de los demás (is / is not)', 'Estado: los datos, guardados en atributos', 'Comportamiento: lo que hace, programado en métodos', 'Atributo de instancia: propio de cada objeto (self.x)', 'Atributo de clase: compartido por todas las instancias', 'El ejemplo propio es coherente con cada concepto'],
       src: 'IBM Docs: POO' },
     { id: 'oo-d4', l: 'oo3',
