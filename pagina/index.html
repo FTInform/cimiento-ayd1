@@ -8,7 +8,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23143a78'/%3E%3Cpath d='M16 5 27 16 16 27 5 16Z' fill='none' stroke='%23dbe7ff' stroke-width='2.5'/%3E%3Cpath d='M16 10.5 21.5 16 16 21.5 10.5 16Z' fill='%23ffd23f'/%3E%3C/svg%3E">
 <link rel="preload" href="fuentes/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
-<script>/* aplica el tema guardado antes de pintar */try{var s=JSON.parse(localStorage.getItem('ayd1-v1'));if(s&&['plano','claro','noche'].indexOf(s.tema)>=0)document.documentElement.dataset.tema=s.tema;}catch(e){}</script>
+<meta name="theme-color" content="#0f2e62">
+<script>/* aplica el tema guardado antes de pintar (y el color de la barra del navegador en el celular) */try{var s=JSON.parse(localStorage.getItem('ayd1-v1')),c={plano:'#0f2e62',claro:'#cdd9ec',noche:'#0a1a3a'};if(s&&c[s.tema]){document.documentElement.dataset.tema=s.tema;document.querySelector('meta[name=theme-color]').content=c[s.tema];}}catch(e){}</script>
 </head>
 <body>
 <div class="shell">
@@ -16,10 +17,12 @@
   <a class="marca" href="#inicio"><b>Cimiento<span class="gema" aria-hidden="true"></span></b><small>Análisis y Diseño I</small></a>
   <nav class="menu" aria-label="Secciones">
     <a href="#inicio" data-s="inicio">Inicio</a>
+    <a href="#ruta" data-s="ruta">Ruta y rangos</a>
     <a href="#temas" data-s="temas">Temas</a>
     <a href="#practicar" data-s="practicar">Practicar</a>
     <a href="#examen" data-s="examen">Examen rápido</a>
     <a href="#tarjetas" data-s="tarjetas">Tarjetas</a>
+    <a href="#diferencias" data-s="diferencias">Diferencias</a>
     <a href="#desarrollo" data-s="desarrollo">Desarrollo</a>
     <a href="#resumen" data-s="resumen">Resumen</a>
     <a href="#glosario" data-s="glosario">Glosario</a>
@@ -42,6 +45,7 @@
 <script src="datos/06-objetos.js"></script>
 <script src="datos/07-calidad.js"></script>
 <script src="datos/08-patrones.js"></script>
+<script src="datos/diferencias.js"></script>
 <script src="datos/resumen.js"></script>
 <script src="app.js"></script>
 </body>

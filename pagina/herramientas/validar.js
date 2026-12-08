@@ -199,5 +199,49 @@ for (const arg of args) {
   warns.forEach(w => console.log('  aviso ' + w));
   errTotal += errs.length;
 }
+
+/* «¿En qué se diferencian?» (datos/diferencias.js): se valida contra las lecciones de todos los temas */
+const DIFF = path.join(RAIZ, 'datos/diferencias.js');
+if (fs.existsSync(DIFF)) (() => {
+  const errs = [], warns = [];
+  const E = m => errs.push(m), W = m => warns.push(m);
+  const ctx = {}; vm.createContext(ctx);
+  try {
+    vm.runInContext(fs.readFileSync(path.join(RAIZ, 'datos/_base.js'), 'utf8'), ctx, { filename: '_base.js' });
+    for (const f of Object.values(FILES)) if (fs.existsSync(path.join(RAIZ, 'datos', f))) vm.runInContext(fs.readFileSync(path.join(RAIZ, 'datos', f), 'utf8'), ctx, { filename: f });
+    vm.runInContext(fs.readFileSync(DIFF, 'utf8'), ctx, { filename: 'diferencias.js' });
+  } catch (e) { console.log(`\n✗ datos/diferencias.js: no se pudo ejecutar: ${e.message}`); errTotal++; return; }
+  const lecTema = {};
+  (ctx.TEMAS || []).forEach(t => (t.lecciones || []).forEach(l => { lecTema[l.id] = t.id; }));
+  const P = ctx.DIFS || [], ids = new Set(), pares = new Map(), porTema = {};
+  if (!P.length) E('no registró ningún par: falta DIFERENCIAS([...])');
+  P.forEach((p, i) => {
+    const d = `par ${i + 1} [${(p && p.id) || '?'}]`;
+    if (!p || typeof p !== 'object') return E(`${d}: no es un objeto`);
+    if (!p.id || !/^[a-z]+-[a-z0-9-]+$/.test(p.id)) E(`${d}: id tiene que ser tema-algo (minúsculas, números y guiones)`);
+    else if (ids.has(p.id)) E(`${d}: id repetido (el progreso se guarda por id)`);
+    ids.add(p.id);
+    if (!FILES[p.tema]) E(`${d}: tema desconocido ${p.tema}`);
+    else if (p.id && !p.id.startsWith(p.tema + '-')) E(`${d}: el id tiene que empezar con ${p.tema}-`);
+    if (!lecTema[p.l]) E(`${d}: l=${p.l} no es una lección`);
+    else if (lecTema[p.l] !== p.tema) E(`${d}: la lección ${p.l} es de otro tema (${lecTema[p.l]})`);
+    for (const k of ['a', 'b', 'clave', 'src']) if (typeof p[k] !== 'string' || !p[k].trim()) E(`${d}: falta ${k}`);
+    if (typeof p.a === 'string' && typeof p.b === 'string') {
+      const k = [p.a, p.b].map(x => quitarTags(x).trim().toLowerCase()).sort().join(' | ');
+      if (k.split(' | ')[0] === k.split(' | ')[1]) E(`${d}: a y b son el mismo concepto`);
+      else if (pares.has(k)) W(`${d}: mismo par que ${pares.get(k)}`); else pares.set(k, p.id);
+    }
+    if (!Array.isArray(p.c) || p.c.length < 2 || p.c.length > 4) E(`${d}: c necesita 2-4 filas`);
+    else p.c.forEach((f, j) => { if (!Array.isArray(f) || f.length !== 3 || f.some(x => typeof x !== 'string' || !x.trim())) E(`${d} fila ${j + 1}: tiene que ser [criterio, cómo es A, cómo es B], con texto`); });
+    if (typeof p.clave === 'string' && quitarTags(p.clave).split(/\s+/).length > 60) W(`${d}: clave larga (más de 60 palabras)`);
+    if (p.fuera !== undefined && p.fuera !== true) E(`${d}: fuera es true o no va`);
+    if (/\bUML\b/.test(JSON.stringify(p))) W(`${d}: menciona UML (no entra)`);
+    porTema[p.tema] = (porTema[p.tema] || 0) + 1;
+  });
+  console.log(`\n${errs.length ? '✗' : '✓'} datos/diferencias.js: ${P.length} pares (${Object.entries(porTema).map(([k, v]) => k + ' ' + v).join(', ')})`);
+  errs.forEach(e => console.log('  ERROR ' + e));
+  warns.forEach(w => console.log('  aviso ' + w));
+  errTotal += errs.length;
+})();
 console.log(errTotal ? `\n${errTotal} error(es)` : '\nSin errores');
 process.exit(errTotal ? 1 : 0);

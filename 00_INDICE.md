@@ -100,4 +100,4 @@ Material organizado por tema. Cada carpeta tiene un `README.md` con: fuentes, ma
 - Patrones (Unidad 5): **testeabilidad** y **cohesión** sin material; **Memento**, **Prototipo** y **antipatrón** solo con una definición; escalabilidad, descomposición, flexibilidad y portabilidad aparecen como consecuencias, sin definirse.
 
 ## La página
-Ya está construida en `pagina/` (ver `pagina/README.md`). Cada tema es un archivo `pagina/datos/NN-tema.js` con el formato de `pagina/DATOS.md`. Plan y decisiones: `00_PLAN_PAGINA.md`; qué falta del programa: `00_PLANIFICACION_VS_MATERIAL.md`.
+Ya está construida en `pagina/` (ver `pagina/README.md`). Cada tema es un archivo `pagina/datos/NN-tema.js` con el formato de `pagina/DATOS.md`. Plan y decisiones: `00_PLAN_PAGINA.md`; qué falta del programa: `00_PLANIFICACION_VS_MATERIAL.md`; ruta de estudio y rangos (propuesta): `00_PLAN_ROADMAP_RANGOS.md`.

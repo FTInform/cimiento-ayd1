@@ -2,6 +2,9 @@
    Define TEMA() para registrar un tema y los ayudantes para escribir lecciones. */
 var TEMAS = [];
 function TEMA(t) { TEMAS.push(t); }
+/* Pares de conceptos que se confunden («¿En qué se diferencian?»): los registra datos/diferencias.js */
+var DIFS = [];
+function DIFERENCIAS(a) { DIFS.push.apply(DIFS, a); }
 
 /* Cajas de lección. h = HTML. */
 function clave(t, h) { if (h === undefined) { h = t; t = 'Idea clave'; } return '<div class="caja"><b class="t">' + t + '</b>' + h + '</div>'; }

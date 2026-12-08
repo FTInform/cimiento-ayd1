@@ -37,24 +37,26 @@ Analicé el repo **FTInform/VETA** (página de AyD II). Funciona muy bien como h
 ## 2. Secciones
 
 ```
-Inicio · Temas · Practicar · Examen rápido · Tarjetas · Desarrollo · Resumen · Glosario · Cómo estudiar
+Inicio · Ruta y rangos · Temas · Practicar · Examen rápido · Tarjetas · Diferencias · Desarrollo · Resumen · Glosario · Cómo estudiar
 ```
 
 El detalle vigente de cada sección está en `pagina/README.md` («Qué hay»).
 
 | Sección | Qué hay |
 |---|---|
-| **Inicio** | Avance total (%), botón **"Seguí donde quedaste"**, **Para repasar hoy**, botón **"Una pregunta al azar"**, lista de los 8 temas con su % y su estado. Abajo, discreto: tema más flojo y "Mis errores (n)". |
-| **Temas** | Los 8 temas → lecciones cortas (5-9 min). Cada lección: *En pocas palabras* → objetivos → contenido (cajas *Definición*, tablas, *Pensalo antes de seguir*, desplegable *Para ampliar*) → *Para memorizar* → 3 preguntas de control. Al terminarlas se marca como leída. |
-| **Practicar** | Elegís temas, tipo de pregunta y nivel. Modos: **Sesión de 10**, **Para repasar hoy**, **Solo nuevas**, **Mis errores**, **Todas** y **Una al azar**. Feedback inmediato con explicación. |
+| **Inicio** | Avance total (%), botón **"Seguí donde quedaste"**, **Para repasar hoy** (preguntas, controles de lectura, tarjetas, desarrollo y diferencias), botón **"Una pregunta al azar"**, lista de los 8 temas con su % y su estado. Abajo, discreto: tema más flojo y "Mis errores (n)" con link para verlos o imprimirlos. También la tarjeta del rango con el próximo checkpoint. |
+| **Ruta y rangos** | 8 checkpoints con examen; cada uno aprobado da un rango (Bronce → Challenger). Plan y reglas: `00_PLAN_ROADMAP_RANGOS.md`. |
+| **Temas** | Los 8 temas → lecciones cortas (5-9 min). Cada lección: *En pocas palabras* → objetivos → contenido (cajas *Definición*, tablas, *Pensalo antes de seguir*, desplegable *Para ampliar*) → *Para memorizar* → 3 preguntas de control → *Practicar esta lección*. Al terminar el control se marca como leída. La portada del tema suma **Lecciones para releer** (≥ 4 respondidas y < 60 % bien, hasta 3) y sus **diferencias**. |
+| **Practicar** | Elegís temas, tipo de pregunta y nivel. Modos: **Sesión de 10**, **Para repasar hoy**, **Solo nuevas**, **Mis errores**, **Todas** y **Una al azar**. Feedback inmediato con explicación. Opción **Pensar la respuesta primero** (las opciones aparecen al tocar «Ver las opciones») y botón **«La adiviné»** después de un acierto. **Mis errores** también tiene su página, por tema, para imprimir. |
+| **Diferencias** | «¿En qué se diferencian A y B?»: pares de conceptos que se confunden (`datos/diferencias.js`). Decir la diferencia → tabla de 2-4 criterios + clave + fuente y lección → «La tenía / A medias / No la tenía». Espaciadas como las tarjetas. |
 | **Examen rápido** | 15 preguntas **al azar de todos los temas** (o de los que elijas), **sin feedback hasta el final**, reloj visible opcional. Nota /10, desglose por tema y las que fallaste con su explicación. Variante **"Examen largo"** (30). |
 | **Tarjetas** | Concepto ↔ definición. Filtro por tema. Repetición espaciada simple (ver §3). |
 | **Resumen** | El `00_RESUMEN_GENERAL.md` convertido en página, con índice lateral e **imprimible / PDF**. |
 | **Glosario** | Buscador de todos los términos (sin tildes, sin mayúsculas), con link a la lección. |
-| **Desarrollo** | 46 preguntas para el parcial y la defensa oral. Mismo esquema que Veta: escribir → respuesta modelo → puntos clave. |
+| **Desarrollo** | 46 preguntas para el parcial y la defensa oral. Mismo esquema que Veta: escribir → respuesta modelo → puntos clave. Las hechas vuelven para escribirlas de nuevo sin mirar (ver §3). |
 | **Cómo estudiar** | Guía: el método en tres pasos, la plantilla de respuesta, el camino de cada tema, una semana tipo, antes del parcial y la defensa oral. |
 
-**Atajos de teclado:** `1-7` elegir opción · `Enter` comprobar / siguiente · `Espacio` dar vuelta tarjeta · `R` pregunta al azar · `Esc` salir de la sesión.
+**Atajos de teclado:** `1-7` elegir opción · `Enter` comprobar / siguiente · `Espacio` ver las opciones, dar vuelta tarjeta o ver la comparación · `1-3` calificarse en Diferencias · `R` pregunta al azar · `Esc` salir de la sesión.
 
 **Modo foco:** durante una sesión o examen se **oculta la barra lateral** y solo queda la pregunta, una barra fina de progreso y "Salir".
 
@@ -71,7 +73,7 @@ completitud(tema) = 35% · lecciones leídas / lecciones del tema
 
 total = promedio de los temas ponderado por la cantidad de contenido
 ```
-- **Pregunta dominada** = la última vez que la respondiste, la acertaste.
+- **Pregunta dominada** = la última vez que la respondiste, la acertaste (y no la marcaste con «La adiviné»).
 - Se muestra **un solo número** grande en Inicio y una barra fina por tema.
 - Estados de tema: *Sin empezar* (0 %) · *En curso* · *Repasar* (dominio < 60 % con al menos 5 respondidas) · *Dominado* (≥ 85 %).
 
@@ -80,9 +82,12 @@ total = promedio de los temas ponderado por la cantidad de contenido
 - Las opciones **siempre se mezclan** (como Veta).
 
 ### Repaso espaciado (simple, sin estrés)
-- Cada pregunta y tarjeta está en una **caja 0-4**. Un acierto la sube una caja y el próximo repaso vence en 1, 3, 7 o 15 días. Un error la vuelve a 0 (vence ya).
+- Cada pregunta (del banco, de los casos y de los **controles de lectura**), tarjeta y par de diferencias está en una **caja 0-4**. Un acierto la sube una caja y el próximo repaso vence en 1, 3, 7 o 15 días. Un error la vuelve a 0 (vence ya). Un acierto con pista no sube de caja; uno marcado con **«La adiviné»** vuelve a la caja 0 (vence ya y, en una sesión, sale de nuevo al final) y no cuenta como dominado.
+- **Diferencias:** «La tenía» sube una caja; «A medias» y «No la tenía», caja 0 (vence ya y sale de nuevo en el mazo: 1 y hasta 2 veces). Al final del mazo, «Repasarlas ahora».
+- **Desarrollo:** calendario propio (0, 3, 7, 15 y 30 días). Cada vuelta se escribe de nuevo sin mirar y se marcan los puntos clave: con el 60 % o más sube una caja; si no, queda en la caja 0 (vence ya). La respuesta anterior se guarda y se muestra al final de la vuelta. Las hechas antes de este calendario arrancan en la caja 1 si tenían el 60 % de los puntos, y si no en la 0.
 - "Mis errores" = caja 0 vista al menos una vez.
-- Todo lo vencido aparece en **Para repasar hoy** (Inicio y Practicar). No hay rachas ni notificaciones (para no distraer).
+- Todo lo vencido aparece en **Para repasar hoy** (Inicio; las preguntas y controles también en Practicar). No hay rachas ni notificaciones (para no distraer).
+- **Sin bloqueos de tiempo:** el calendario ordena qué conviene repasar, pero nada espera a mañana. Todo se puede practicar, reescribir (desarrollo: «Escribirla de nuevo ahora») o volver a rendir cuando quieras.
 
 ### Guardado
 - `localStorage` con clave `ayd1-v1`.

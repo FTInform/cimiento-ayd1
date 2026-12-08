@@ -1,8 +1,8 @@
 # Formato de los datos
 
-Cada tema es un archivo `datos/NN-nombre.js` que llama a `TEMA({...})`. Lo carga `index.html` con un `<script>` clásico, después de `datos/_base.js`, que define `TEMA` y los ayudantes (`def`, `pensa`, `extra`, `clave`, `ojo`, `ej`, `parcial`, `fuera`, `fig`, `figsvg`, `tabla`).
+Cada tema es un archivo `datos/NN-nombre.js` que llama a `TEMA({...})`. Lo carga `index.html` con un `<script>` clásico, después de `datos/_base.js`, que define `TEMA` y los ayudantes (`def`, `pensa`, `extra`, `clave`, `ojo`, `ej`, `parcial`, `fuera`, `fig`, `figsvg`, `tabla`). Los pares de «¿En qué se diferencian?» van aparte, en `datos/diferencias.js` (formato más abajo, después de las tarjetas).
 
-Para validar un archivo: `node herramientas/validar.js datos/01-tgs.js`. Sin argumentos valida todos.
+Para validar un archivo: `node herramientas/validar.js datos/01-tgs.js`. Sin argumentos valida todos. Si cambia la cantidad de preguntas, de casos o de desarrollo, corré también `node herramientas/ruta.js`: comprueba que cada examen de la ruta se pueda armar tres veces sin repetir. El campo `dif` de cada pregunta decide en qué parte de esos exámenes puede salir.
 
 | Archivo | `id` | `n` | Tema |
 |---|---|---|---|
@@ -97,6 +97,27 @@ Tipos:
 `['Término o pregunta corta', 'Definición o respuesta (máximo ~40 palabras)', 'idLeccion']`
 
 El progreso de cada tarjeta se guarda por su frente. Para **cambiarle el frente** sin perder el progreso, agregá el frente anterior como cuarto elemento: `['Función', 'Output dirigido…', 'tgs2', 'Función (Arnold y Osorio)']`.
+
+## Diferencias («¿En qué se diferencian?»)
+
+Los pares de conceptos que se confunden van todos en `datos/diferencias.js`, que llama a `DIFERENCIAS([...])` (definida en `_base.js`) y se carga después de los temas. La página los ordena por tema.
+
+```js
+{ id: 'cal-qa-qc', tema: 'cal', l: 'cal1',            // id: tema-algo · l: la lección donde está la comparación
+  a: 'Aseguramiento de la calidad (QA)', b: 'Control de la calidad (QC)',
+  c: [                                                 // 2-4 filas: [criterio, cómo es A, cómo es B]
+    ['Sobre qué actúa', 'El proceso', 'El producto'],
+    ['Enfoque', 'Preventivo: evitar que aparezcan defectos', 'Detectivo: encontrar los defectos'],
+  ],
+  clave: 'La diferencia en una o dos frases, con la trampa típica si la hay.',
+  src: 'Resumen de cátedra (Calidad), secciones 1 a 4',
+  fuera: true }                                        // opcional: si no sale del material
+```
+
+- **No cambies los `id`**: el progreso se guarda por id.
+- Cada par sale de una tabla comparativa o de una caja `ojo()` de la lección `l`: lo que dice la tabla tiene que poder leerse en esa lección.
+- Criterios cortos («Qué mira», «Cuándo conviene», «Ejemplo») y celdas paralelas: la misma idea dicha para A y para B. Una fila de ejemplo ayuda.
+- `validar.js` revisa ids únicos, que la lección sea del tema, 2-4 filas de 3 textos, `clave` y `src`, y avisa si dos pares comparan lo mismo.
 
 ## Estilo simple y directo (obligatorio en las lecciones)
 
