@@ -47,12 +47,13 @@ ${def('<p><b>Un prototipo es</b> una versión de prueba del sistema: los objetos
 ${ej('En una red social, el prototipo tiene usuarios y publicaciones falsos. En un sistema de contabilidad interna, se simulan una transacción, un usuario y una cuenta.')}
 ${ojo('La <b>lógica de negocio</b> son las reglas reales del sistema: cómo se calcula, qué se permite. Va <b>al final</b>: primero se prueba la idea con el prototipo y se valida. No se valida «después de programar todo».')}
 ${pensa('¿Qué se gana validando el prototipo antes de programar la lógica de negocio completa? ¿Qué pasaría al revés?', 'Con objetos simulados se comprueba que los objetos elegidos y la interfaz sirven, antes de programar todo. Al revés, un error en el modelo aparecería recién con el sistema terminado, y habría que rehacer la lógica ya escrita.')}
+${ojo('Los <b>casos de uso</b> (tema 4) se suelen presentar como una técnica orientada a objetos, porque los propuso Jacobson, uno de los precursores de la OO. Pero la tesis LEL aclara que <b>no son orientados a objetos</b> en sí: parten de los <b>servicios o funciones</b> que el sistema ofrece a su entorno, que es lo que propone el análisis estructurado.', 'Ojo: los casos de uso')}
 ${extra(`<p><b>De dónde sale cada ventaja:</b> el artículo de Invid destaca el código limpio y comprensible y el prototipado rápido. La documentación de IBM dice que la programación orientada a objetos crea un modelo del problema dentro del programa, y que eso da menos errores y reutilización de código.</p>
 <p><b>Objetos «bajo el capó»:</b> juegos, sitios web, servicios y redes sociales usan objetos por dentro. Facebook, por ejemplo, puede verse como una gran red de objetos y relaciones, que se recorre con GraphQL.</p>
-<p><b>Casos de uso:</b> los propuso <b>Jacobson</b>, uno de los tres precursores del análisis y diseño orientado a objetos (los otros dos son Rumbaugh y Booch). Después se incorporaron a UML, el lenguaje de diagramas que crearon los tres y que no entra en la materia. Como vienen de un precursor de la OO, se los suele presentar como una técnica OO. Pero la tesis LEL aclara que <b>poco tienen que ver</b> con ver el sistema como objetos que interactúan: parten de los <b>servicios o funciones</b> que el sistema ofrece a su entorno, que es lo que propone el análisis estructurado.</p>
+<p><b>Más sobre los casos de uso:</b> Jacobson es uno de los tres precursores del análisis y diseño orientado a objetos (los otros dos son Rumbaugh y Booch). Después los casos de uso se incorporaron a UML, el lenguaje de diagramas que crearon los tres y que no entra en la materia. La tesis LEL dice que <b>poco tienen que ver</b> con ver el sistema como objetos que interactúan.</p>
 <p><b>La ERS «por objetos» (tema 4):</b> la <b>IEEE 830</b> permite organizar los requisitos por objetos (entidades del mundo real con atributos y funciones, agrupables en clases). Pero aclara que eso <b>no implica</b> que el diseño siga el paradigma OO.</p>
 <p><b>DFD y OO:</b> desde los años 90, los sistemas orientados a objetos se describen en detalle con otros diagramas, y los DFD quedaron como <b>complemento</b> de alto nivel.</p>`)}`,
-      mem: ['OO = pensar el sistema como objetos que interactúan (imita el mundo real).', 'Objeto = propiedades (datos) + comportamiento (lo que hace).', 'Propiedad = describe a un objeto · Relación = une dos objetos.', 'Proceso: identificar → prototipo → validar → objetos completos con lógica de negocio.', 'Estructurado arranca por funciones y flujos de datos · OO arranca por objetos.'],
+      mem: ['OO = pensar el sistema como objetos que interactúan (imita el mundo real).', 'Objeto = propiedades (datos) + comportamiento (lo que hace).', 'Propiedad = describe a un objeto · Relación = une dos objetos.', 'Proceso: identificar → prototipo → validar → objetos completos con lógica de negocio.', 'Estructurado arranca por funciones y flujos de datos · OO arranca por objetos.', 'Casos de uso: se presentan como OO, pero parten de las funciones del sistema (como el estructurado).'],
       src: 'Invid: ¿Qué es el diseño orientado a objetos?; IBM Docs: POO; tesis LEL, cap. 2; IEEE 830; IBM: ¿Qué es un DFD?',
       chk: [
         { id: 'oo1-c1', t: 's', q: '¿Cómo se piensa un sistema en el diseño orientado a objetos?',
@@ -142,8 +143,8 @@ x = MyClass()                     # x es una instancia de MyClass</code></pre>
           w: 'El estado se guarda en atributos (también llamados variables de instancia o campos); los métodos son el comportamiento.',
           n: [null, 'Los métodos manipulan el estado, pero no lo guardan: son el comportamiento.', 'Las superclases son las clases de las que se hereda.'],
           src: 'IBM Docs: POO' },
-        { id: 'oo2-c3', t: 's', q: 'Desde fuera de la clase, ¿cómo podés leer el atributo de clase <code>attr1</code> de <code>MyClass</code> si <code>x</code> es una instancia?',
-          o: ['Con <code>MyClass.attr1</code> o con <code>x.attr1</code>', 'Solo con <code>self.attr1</code>', 'Solo desde un método de la clase'],
+        { id: 'oo2-c3', t: 's', q: 'Desde fuera de la clase, ¿cómo podés leer el atributo de clase <code>club</code> de <code>Socio</code> si <code>ana</code> es una instancia?',
+          o: ['Con <code>Socio.club</code> o con <code>ana.club</code>', 'Solo con <code>self.club</code>', 'Solo desde un método de la clase'],
           w: 'Un atributo de clase se lee desde afuera con el nombre de la clase o a través de una instancia.',
           n: [null, '<code>self</code> solo existe dentro de los métodos.', 'Los atributos de clase no están ocultos: se pueden leer desde afuera.'],
           src: 'IBM Docs: POO' }
@@ -239,8 +240,8 @@ class Class4(Class3, Class2): pass   # herencia múltiple</code></pre>
           n: [null, 'Contradice la definición de polimorfismo del material.', 'Redefinir métodos es parte del polimorfismo, no un impedimento.'],
           src: 'IBM Docs: POO' },
         { id: 'oo3-c3', t: 's', q: '¿Qué hace Python con un atributo cuyo nombre empieza con <code>__</code>?',
-          o: ['Lo vuelve privado y le agrega el nombre de la clase', 'Lo convierte en un atributo compartido por la clase', 'Lo hereda a todas las subclases sin cambios'],
-          w: 'El prefijo doble guion bajo oculta el atributo; Python le agrega el nombre de la clase (name mangling).',
+          o: ['Lo oculta: no se puede usar desde afuera ni desde una subclase', 'Lo convierte en un atributo compartido por la clase', 'Lo hereda a todas las subclases sin cambios'],
+          w: 'Un nombre que empieza con dos guiones bajos queda oculto (privado): solo se usa desde los métodos de la clase, y la subclase no lo recibe.',
           n: [null, 'Lo que lo hace atributo de clase es definirlo con una asignación en la clase, no el prefijo.', 'Lo oculto justamente no queda disponible en la subclase.'],
           src: 'IBM Docs: POO' }
       ] }
@@ -283,12 +284,6 @@ class Class4(Class3, Class2): pass   # herencia múltiple</code></pre>
       w: 'Identificados los objetos, se pueden simular, incluida la interfaz, por ejemplo con usuarios y publicaciones falsos.',
       n: [null, 'La lógica completa se codifica después de validar el prototipo.', 'Lo que se simula son justamente los objetos, y además la interfaz.'],
       src: 'Invid: ¿Qué es el DOO?' },
-    { id: 'oo-07', l: 'oo1', t: 'vf', dif: 2,
-      q: 'Si una ERS organiza los requisitos funcionales «por objetos», el sistema se va a diseñar con orientación a objetos.',
-      o: ['Falso: la IEEE 830 aclara que esa organización no implica diseñar en OO', 'Verdadero: organizar por objetos obliga a diseñar con clases y herencia', 'Verdadero: la IEEE 830 solo admite organizar los requisitos por objetos'],
-      w: 'La IEEE 830 describe la organización por objetos (entidades con atributos y funciones, agrupables en clases), pero aclara que no implica que el diseño siga el paradigma OO.',
-      n: [null, 'Es justo lo que la norma aclara que no ocurre.', 'La norma propone varias organizaciones: por tipo de usuario, objetos, objetivos, estímulos, jerarquía funcional…'],
-      src: 'IEEE 830' },
     { id: 'oo-08', l: 'oo1', t: 's', dif: 2,
       q: 'Los casos de uso se suelen presentar como una técnica de análisis orientado a objetos. ¿Por qué se puede decir que, en realidad, están más cerca del análisis estructurado?',
       o: ['Porque parten de los servicios o funciones que el sistema ofrece a su entorno', 'Porque describen el sistema como un conjunto de objetos que interactúan', 'Porque se dibujan con los mismos símbolos que un diagrama de flujo de datos', 'Porque fueron propuestos por los mismos autores del análisis estructurado'],
@@ -375,12 +370,6 @@ class Class4(Class3, Class2): pass   # herencia múltiple</code></pre>
       w: 'Identidad y estado son características distintas: el estado son los atributos; la identidad es lo que distingue a un objeto de los demás (operadores is / is not).',
       n: [null, 'Eso confunde identidad con estado.', 'Cada vez que se llama a la clase se crea un objeto distinto.'],
       src: 'IBM Docs: POO' },
-    { id: 'oo-19', l: 'oo2', t: 'caso', dif: 2,
-      q: 'Con una clase vacía creás <code>x = MyClass()</code> e <code>y = MyClass()</code>, y después escribís <code>x.color = 1</code>. ¿Qué pasa?',
-      o: ['<code>x</code> tiene el atributo color y <code>y</code> no lo tiene', '<code>x</code> e <code>y</code> tienen color porque comparten la clase', 'Da error: los atributos solo se definen dentro de la clase', 'color pasa a ser un atributo de clase de MyClass'],
-      w: 'En Python se le pueden agregar atributos a una instancia ya creada, y quedan solo en esa instancia.',
-      n: [null, 'Lo que se comparte son los atributos de clase; este se agregó solo a <code>x</code>.', 'Python sí permite agregar atributos a una instancia existente.', 'Los atributos de clase se definen con asignaciones dentro de la clase; este se agregó solo a <code>x</code>.'],
-      src: 'IBM Docs: POO' },
     { id: 'oo-20', l: 'oo2', t: 'm', dif: 2,
       q: 'Marcá todas las afirmaciones correctas sobre la relación entre una clase y sus instancias.',
       o: ['Con una misma clase se pueden crear muchas instancias distintas', 'Dos instancias de la misma clase tienen identidades distintas', 'Un atributo de clase lo comparten todas las instancias', 'Una clase solo se puede usar para crear una única instancia', 'Dos instancias de la misma clase comparten sus atributos de instancia', 'Para declarar una clase hay que indicar al menos una superclase'],
@@ -407,13 +396,6 @@ class Class4(Class3, Class2): pass   # herencia múltiple</code></pre>
       w: 'El estado son los datos que guarda el objeto (atributos): legajo, nombre, carrera. Lo que el objeto hace con esos datos es su comportamiento y se programa en métodos.',
       n: [null, null, null, 'Es una acción del alumno: iría como método.', 'Es una acción que usa los datos del alumno: método.', 'Es una acción: método.'],
       src: 'Elaboración propia sobre IBM Docs: POO' },
-    { id: 'oo-41', l: 'oo2', t: 'm', dif: 1,
-      q: 'Marcá todas las afirmaciones correctas sobre cómo se define una clase en Python.',
-      o: ['La lista de superclases es opcional', 'El nombre de la clase debe ser único en su ámbito', 'Un archivo puede tener varias clases públicas', 'Las asignaciones dentro de la clase crean atributos de clase', 'Cada archivo admite una sola clase pública', 'Un módulo de Python equivale a una clase de Java'],
-      c: [0, 1, 2, 3],
-      w: 'Las superclases son opcionales; el nombre es único en su ámbito; a diferencia de Java, un archivo puede tener varias clases públicas; y en el cuerpo de la clase las asignaciones son atributos de clase y las funciones, métodos.',
-      n: [null, null, null, null, 'Esa es la regla de Java; en Python no es así.', 'Un módulo de Python se compara con un paquete de Java, no con una clase.'],
-      src: 'IBM Docs: POO' },
 
     /* ── oo3: pilares ── */
     { id: 'oo-21', l: 'oo3', t: 's', dif: 1,
@@ -457,13 +439,6 @@ class Class4(Class3, Class2): pass   # herencia múltiple</code></pre>
       w: 'La herencia da reutilización (la subclase tiene disponible lo no oculto de la superclase, no hay que reescribirlo) y facilidad de extensión (se agrega solo lo nuevo).',
       n: [null, 'Ocultar datos y exponerlos por métodos es la encapsulación, no la herencia.', 'Identidad y estado los tiene todo objeto, herede o no: no explican la reutilización.', 'Simular objetos es el prototipado rápido del DOO en general, no un efecto de la herencia.'],
       src: 'IBM Docs: POO' },
-    { id: 'oo-28', l: 'oo3', t: 'm', dif: 1,
-      q: 'Marcá todos los mecanismos con los que Python soporta la programación orientada a objetos.',
-      o: ['Creación de objetos basada en clases', 'Herencia con polimorfismo', 'Encapsulación con ocultación de datos', 'Herencia solo simple (una superclase)', 'Atributos privados con la palabra private'],
-      c: [0, 1, 2],
-      w: 'Son tres mecanismos: creación de objetos basada en clases, herencia con polimorfismo y encapsulación con ocultación de datos.',
-      n: [null, null, null, 'Python admite herencia simple y también múltiple (varias superclases).', 'En Python lo privado se marca con el prefijo <code>__</code>, no con una palabra reservada.'],
-      src: 'IBM Docs: POO' },
     { id: 'oo-36', l: 'oo3', t: 'caso', dif: 3,
       q: 'Una universidad ya tiene la clase <code>Persona</code> con nombre y DNI. Necesita <code>Alumno</code> (que además tiene legajo) y <code>Docente</code> (que además tiene cargo). ¿Qué conviene hacer?',
       o: ['Crear Alumno y Docente como subclases de Persona y agregar solo lo propio', 'Crear dos clases independientes que copien nombre y DNI cada una', 'Crear Persona como subclase de Alumno y de Docente con herencia múltiple', 'Agregar legajo y cargo como atributos de clase dentro de Persona'],
@@ -503,15 +478,14 @@ class Class4(Class3, Class2): pass   # herencia múltiple</code></pre>
     ['Pasos del diseño orientado a objetos', '1) Identificar objetos, interfaces y relaciones. 2) Codificar un prototipo. 3) Validarlo. 4) Codificar los objetos completos con la lógica de negocio.', 'oo1', 'Proceso del DOO (Invid)'],
     ['OO vs. análisis estructurado', 'El estructurado parte de las funciones del sistema y de los datos que fluyen entre procesos (DFD). La OO parte de los objetos, que juntan datos y comportamiento, y de sus relaciones.', 'oo1'],
     ['¿Los casos de uso son una técnica OO?', 'No del todo. Se presentan así porque los propuso Jacobson, precursor de la OO, pero parten de los servicios o funciones que el sistema ofrece a su entorno, como el análisis estructurado.', 'oo1', 'Casos de uso (tesis LEL)'],
-    ['ERS organizada «por objetos» (IEEE 830)', 'Requisitos agrupados por entidades del mundo real con sus atributos y funciones. No implica que el diseño siga el paradigma OO.', 'oo1'],
     ['Tres características de un objeto', 'Identidad (se distingue de los demás; is / is not), estado (atributos) y comportamiento (métodos).', 'oo2'],
-    ['Clase vs. instancia', 'Clase: plantilla para crear objetos. Instancia: objeto concreto creado a partir de la clase, por ejemplo x = MyClass().', 'oo2'],
-    ['Atributo de clase vs. de instancia', 'De clase: se define con una asignación en la clase y lo comparten todas las instancias (MyClass.attr). De instancia: propio de cada objeto (self.attr).', 'oo2'],
+    ['Clase vs. instancia', 'Clase: plantilla para crear objetos. Instancia: objeto concreto creado a partir de la clase, por ejemplo ana = Socio().', 'oo2'],
+    ['Atributo de clase vs. de instancia', 'De clase: se define con una asignación en la clase y lo comparten todas las instancias (Socio.club). De instancia: propio de cada objeto (self.numero).', 'oo2'],
     ['Método', 'Función definida dentro de una clase: es el comportamiento del objeto. Su primer parámetro es siempre self.', 'oo2'],
     ['self', 'La instancia sobre la que se ejecuta el método. Es el primer parámetro de todo método; en Python se escribe siempre (no hay this implícito).', 'oo2'],
-    ['pass', 'Instrucción que marca un bloque vacío, por ejemplo una clase que todavía no define nada: class MyClass: pass.', 'oo2'],
+    ['pass', 'Instrucción que marca un bloque vacío, por ejemplo una clase que todavía no define nada: class Socio: pass.', 'oo2'],
     ['Encapsulación', 'Ocultar los datos del objeto y permitir leerlos o modificarlos solo a través de sus métodos. En Python, con el prefijo __.', 'oo3'],
-    ['Prefijo __ en Python', 'Vuelve privado un atributo o método. Python le agrega el nombre de la clase (name mangling). No queda disponible en las subclases.', 'oo3'],
+    ['Prefijo __ en Python', 'Vuelve privado (oculto) un atributo o método: solo se usa desde los métodos de la clase y no queda disponible en las subclases.', 'oo3'],
     ['Herencia', 'Crear una clase nueva (subclase) a partir de otra que ya existe (superclase): la subclase recibe lo que tiene la superclase y agrega lo suyo. Ej.: Gerente hereda de Empleado.', 'oo3'],
     ['Herencia simple vs. múltiple', 'Simple: la subclase hereda de una superclase. Múltiple: de varias, por ejemplo class Class4(Class3, Class2).', 'oo3'],
     ['Polimorfismo', 'Usar una instancia de la subclase donde se espera la superclase. Las subclases pueden redefinir los métodos heredados.', 'oo3'],

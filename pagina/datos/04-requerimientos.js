@@ -341,12 +341,13 @@ ${extra(`<p><b>Lectores completos según Sommerville.</b> Requisitos del usuario
     {
       id: 'ir5',
       t: 'El proceso de IR: actividades',
-      min: 6,
+      min: 7,
       pp: 'El proceso de IR son cuatro actividades que se repiten en ciclos: <b>extracción</b> (descubrir los requisitos), <b>análisis</b> (estudiarlos y discutirlos), <b>especificación</b> (escribirlos) y <b>validación</b> (comprobar con el equipo y con el cliente que estén bien).',
       obj: [
         'Ordenar y explicar las cuatro actividades de la IR.',
         'Distinguir el análisis de la especificación.',
-        'Explicar por qué cuesta especificar requisitos.'
+        'Explicar por qué cuesta especificar requisitos.',
+        'Reconocer los procesos de Pressman, Loucopoulos y CORE.'
       ],
       html: `
 ${def('<p><b>El proceso de IR es</b> el camino que lleva de las <b>ideas vagas</b> del cliente a un documento de requisitos <b>acordado</b>. La cátedra lo ordena en cuatro actividades: <b>extracción → análisis → especificación → validación</b>.</p>')}
@@ -372,10 +373,16 @@ ${pensa('¿Qué riesgo corrés si validás los requisitos solo al final, cuando 
 <li>Los requisitos <b>cambian</b>, porque cambian el ambiente y lo que entienden las dos partes.</li>
 </ol>
 ${pensa('¿Cuál de estos cinco factores ataca directamente usar el vocabulario del cliente? ¿Por qué?', 'La poca calidad en la comunicación: si analista y cliente usan los mismos términos (los del cliente), hay menos malentendidos y el cliente puede validar lo que se escribió.')}
-${extra(`<p><b>Otros procesos del material.</b> No existe un proceso ideal de IR: cada autor ordena las actividades a su manera.</p>
-<p><b>Pressman</b> identifica cinco tareas en el análisis de requisitos: <b>reconocimiento del problema</b> (estudiar las especificaciones y el plan del proyecto; reconocer el problema como lo ve el usuario) → <b>evaluación y síntesis</b> (flujo y estructura de la información, funciones, interfaz, restricciones de diseño) → <b>modelización</b> (modelos del sistema que sirven de base al diseño y a la especificación) → <b>especificación</b> (una representación del software) → <b>revisión</b> (criterios de validación y revisión del cliente, que puede traer cambios en funciones, plan y estimaciones).</p>
-<p><b>Loucopoulos</b> pide considerar tres aspectos: <b>comprender</b> el problema, <b>describirlo formalmente</b> y <b>obtener un acuerdo</b> sobre su naturaleza. De ahí salen tres etapas: <b>elicitación</b> (ganar conocimiento relevante del problema; un problema es «la diferencia entre las cosas como se perciben y las cosas como se desean», según Gause y Weinberg) → <b>especificación</b> (un <b>contrato</b> entre usuarios y desarrolladores que define el comportamiento deseado, y propiedades como desempeño o confiabilidad, <b>sin decir cómo</b> se logrará) → <b>validación</b> (certifica que el modelo coincide con las intenciones de clientes y usuarios; ocurre <b>en paralelo</b> con las otras dos y se aplica también a los <b>modelos intermedios</b>, cada vez que entra una pieza nueva de información o se integran varias en un todo).</p>
-<p><b>Método CORE</b> (<em>Controlled Requirements Expression</em>): primero define el problema y después lo divide en <b>puntos de vista</b>. Tiene siete etapas, y la salida de cada una alimenta a la siguiente: definición del problema → estructuración de puntos de vista → colección tabular → estructuración de datos → modelado individual de puntos de vista → modelado combinado → análisis de restricciones (desempeño, seguridad).</p>
+<h3>Otros procesos del material</h3>
+<p>No existe un proceso ideal de IR: cada autor ordena las actividades a su manera. Además del de la cátedra, el material trae estos tres:</p>
+${tabla(['Autor', 'Pasos'], [
+  ['<b>Pressman</b> (5 tareas)', 'Reconocimiento del problema → evaluación y síntesis → modelización → especificación → revisión.'],
+  ['<b>Loucopoulos</b> (3 etapas)', 'Elicitación → especificación → validación. La validación va <b>en paralelo</b> con las otras dos y se aplica también a los <b>modelos intermedios</b>.'],
+  ['<b>Método CORE</b> (7 etapas)', 'Primero <b>define el problema</b> y después lo divide en <b>puntos de vista</b>: definición del problema → estructuración de puntos de vista → colección tabular → estructuración de datos → modelado individual de puntos de vista → modelado combinado → análisis de restricciones.']
+])}
+${extra(`<p><b>Qué hace cada tarea de Pressman:</b> <b>reconocimiento del problema</b> (estudiar las especificaciones y el plan del proyecto; reconocer el problema como lo ve el usuario) → <b>evaluación y síntesis</b> (flujo y estructura de la información, funciones, interfaz, restricciones de diseño) → <b>modelización</b> (modelos del sistema que sirven de base al diseño y a la especificación) → <b>especificación</b> (una representación del software) → <b>revisión</b> (criterios de validación y revisión del cliente, que puede traer cambios en funciones, plan y estimaciones).</p>
+<p><b>Loucopoulos, en detalle:</b> pide considerar tres aspectos: <b>comprender</b> el problema, <b>describirlo formalmente</b> y <b>obtener un acuerdo</b> sobre su naturaleza. Sus tres etapas: <b>elicitación</b> (ganar conocimiento relevante del problema; un problema es «la diferencia entre las cosas como se perciben y las cosas como se desean», según Gause y Weinberg) → <b>especificación</b> (un <b>contrato</b> entre usuarios y desarrolladores que define el comportamiento deseado, y propiedades como desempeño o confiabilidad, <b>sin decir cómo</b> se logrará) → <b>validación</b> (certifica que el modelo coincide con las intenciones de clientes y usuarios; ocurre <b>en paralelo</b> con las otras dos y se aplica también a los <b>modelos intermedios</b>, cada vez que entra una pieza nueva de información o se integran varias en un todo).</p>
+<p><b>CORE</b> significa <em>Controlled Requirements Expression</em>. La salida de cada etapa alimenta a la siguiente, y el análisis de restricciones mira, por ejemplo, el desempeño y la seguridad.</p>
 <p><b>Otras ideas:</b> Booch señala la <b>complejidad del dominio</b> como fuente de problemas. Cuando es difícil especificar temprano, se pueden usar <b>prototipos</b>: un modelo que se puede ejecutar y a partir del cual se refinan los requisitos. Para la especificación, el apunte menciona técnicas o estándares como UML.</p>`)}
 `,
       mem: [
@@ -383,7 +390,8 @@ ${extra(`<p><b>Otros procesos del material.</b> No existe un proceso ideal de IR
         'Extracción = elicitación = captura: descubrir requisitos.',
         'Análisis = estudiar y discutir. Especificación = pasar en limpio lo acordado.',
         'Validación = consistente y completo; control interno (equipo) + externo (cliente).',
-        'Cuesta por: comunicación · técnicas · poco tiempo · sin alternativas · cambios.'
+        'Cuesta por: comunicación · técnicas · poco tiempo · sin alternativas · cambios.',
+        'Otros procesos: Pressman (5 tareas) · Loucopoulos (3 etapas, validación en paralelo) · CORE (7 etapas, por puntos de vista).'
       ],
       src: 'Apunte de cátedra · Clase de IR · Tesis LEL, cap. 2',
       chk: [
@@ -692,19 +700,6 @@ ${extra(`<p><b>Otras miradas sobre la validación</b> (ver también la lección 
   preguntas: [
 
     /* ── ir1 ── */
-    { id: 'ir-01', l: 'ir1', dif: 1, t: 's', q: '¿Qué autor define la IR como la disciplina para desarrollar una especificación <b>completa, consistente y no ambigua</b>, base de acuerdos entre las partes?',
-      o: ['Boehm', 'Zave', 'Leite', 'Loucopoulos'],
-      w: 'Esa es la definición de Boehm. Zave habla de objetivos, funciones y restricciones; Leite, de intercambio de puntos de vista; Loucopoulos, de un proceso iterativo y cooperativo.',
-      n: [null, 'Zave la define como la rama que establece objetivos, funciones y restricciones.', 'Leite pone el acento en intercambiar puntos de vista para modelar el sistema.', 'Loucopoulos habla de un trabajo sistemático, iterativo y cooperativo.'],
-      src: 'Tesis LEL, cap. 2' },
-    { id: 'ir-02', l: 'ir1', dif: 1, t: 'par', q: 'Uní cada autor con la idea central de su definición de IR.',
-      o: [['Zave', 'Objetivos, funciones y restricciones del sistema'],
-          ['Boehm', 'Especificación completa, consistente y no ambigua'],
-          ['Loucopoulos', 'Proceso iterativo y cooperativo de análisis'],
-          ['Leite', 'Intercambio de puntos de vista para modelar'],
-          ['Cátedra', 'Descubrir, documentar y mantener de forma sistemática y repetible']],
-      w: 'Son las cinco definiciones del material: cuatro de la tesis LEL y la del apunte de cátedra.',
-      src: 'Tesis LEL, cap. 2 · Apunte de cátedra' },
     { id: 'ir-03', l: 'ir1', dif: 2, t: 'vf', q: 'Según el IEEE, un requisito puede surgir de un contrato o un estándar, y no solo de lo que necesita el usuario.',
       o: ['Verdadero: la segunda acepción habla de satisfacer un contrato o estándar',
           'Falso: el IEEE solo considera requisito lo que necesita el usuario final',
@@ -1011,14 +1006,6 @@ ${extra(`<p><b>Otras miradas sobre la validación</b> (ver también la lección 
       w: 'Los cinco factores son: poca comunicación, técnicas inadecuadas, poco tiempo de análisis, no considerar alternativas y cambios en los requisitos.',
       n: [null, null, null, null, 'Usar el léxico del cliente es lo que la tesis recomienda para mejorar la comunicación.', 'La participación del usuario en la validación es recomendada, no un problema.'],
       src: 'Tesis LEL, cap. 2' },
-    { id: 'ir-36', l: 'ir5', dif: 1, t: 's', q: 'Según Loucopoulos, ¿qué tres aspectos hay que considerar en la IR?',
-      o: ['Comprender el problema, describirlo formalmente y acordar su naturaleza',
-          'Entrevistar, hacer brainstorming y documentar con casos de uso',
-          'Definir el problema, dividirlo en puntos de vista y analizar restricciones',
-          'Reconocer el problema, modelizarlo y revisarlo con el cliente'],
-      w: 'Loucopoulos plantea comprender el problema, describirlo formalmente y obtener un acuerdo sobre su naturaleza; de ahí salen sus tres etapas.',
-      n: [null, 'Son técnicas de elicitación, no los aspectos de Loucopoulos.', 'Eso resume etapas del método CORE.', 'Eso mezcla tareas del proceso de Pressman.'],
-      src: 'Tesis LEL, cap. 2' },
     { id: 'ir-37', l: 'ir5', dif: 2, t: 'vf', q: 'El método CORE empieza dividiendo el sistema en puntos de vista y recién después define el problema.',
       o: ['Falso: primero define el problema y luego lo divide en puntos de vista',
           'Verdadero: los puntos de vista son la primera de sus siete etapas',
@@ -1157,11 +1144,6 @@ ${extra(`<p><b>Otras miradas sobre la validación</b> (ver también la lección 
       w: 'La tesis advierte que reunirse sin conocer la actividad del cliente hace que no se entiendan sus necesidades y que se deteriore su confianza; además, el producto final puede no ser el esperado.',
       n: [null, 'Conocer el dominio prepara las reuniones; no las reemplaza.', 'Es al revés: la tesis pide centrarse en el léxico del cliente.', 'Conocer el dominio no reemplaza validar con el cliente.'],
       src: 'Tesis LEL, cap. 2' },
-    { id: 'ir-86', l: 'ir6', dif: 1, t: 's', q: 'En la tabla de técnicas por actividad de EcuRed, ¿qué técnicas figuran en las <b>cuatro</b> actividades de la IR?',
-      o: ['Casos de uso y ESRE', 'Entrevistas y observación', 'FODA y cadena de valor', 'Casa de calidad y checklist'],
-      w: 'Según la tabla de EcuRed, casos de uso y ESRE sirven para extracción, análisis, especificación y validación.',
-      n: [null, 'Figuran solo en extracción.', 'Figuran solo en análisis.', 'La casa de calidad figura en validación; el checklist, en extracción y validación.'],
-      src: 'EcuRed: Ingeniería de requisitos' },
 
     /* ── ir7 ── */
     { id: 'ir-50', l: 'ir7', dif: 2, t: 'par', q: 'Uní cada subsección con la sección de la ERS (IEEE 830) en la que va.',
@@ -1214,14 +1196,6 @@ ${extra(`<p><b>Otras miradas sobre la validación</b> (ver también la lección 
           'Falso: la numeración solo se exige en la sección de apéndices'],
       w: 'Entre los principios de la sección 3, la plantilla IEEE 830 pide que todo requisito sea unívocamente identificable mediante un código o sistema de numeración.',
       n: [null, 'El lenguaje natural no reemplaza la identificación de cada requisito.', 'La identificación unívoca se pide justamente para los requisitos específicos.'],
-      src: 'IEEE 830 (plantilla ERS)' },
-    { id: 'ir-56', l: 'ir7', dif: 1, t: 's', q: 'Al organizar la subsección 3.2 (Funciones) de la ERS «por objetos», ¿qué aclara el IEEE 830?',
-      o: ['Que no obliga a que el diseño siga el paradigma orientado a objetos',
-          'Que obliga a diseñar el sistema con el paradigma orientado a objetos',
-          'Que es la única organización que admite la versión actual del estándar',
-          'Que reemplaza a la organización por jerarquía funcional de los DFD'],
-      w: 'La plantilla dice que organizar por objetos no implica que el diseño siga la orientación a objetos; además, cualquier organización elegida debe justificarse.',
-      n: [null, 'La plantilla aclara justamente lo contrario.', 'Hoy se admiten varias: por usuario, objetos, objetivos, estímulos o jerarquía funcional.', 'La jerarquía funcional sigue siendo una opción válida.'],
       src: 'IEEE 830 (plantilla ERS)' },
     { id: 'ir-57', l: 'ir7', dif: 3, t: 'caso', q: 'Al especificar con forma estándar la función «registrar préstamo» de una biblioteca se anota: «el socio está registrado y no tiene préstamos vencidos». ¿Qué ítem de la forma estándar es?',
       o: ['Precondición', 'Postcondición', 'Efecto colateral', 'Salida de la función'],
@@ -1322,8 +1296,6 @@ ${extra(`<p><b>Otras miradas sobre la validación</b> (ver también la lección 
   tarjetas: [
     ['Requisito', 'Condición o capacidad que el sistema tiene que tener: algo que hace o una restricción que respeta. El IEEE le da tres acepciones: necesidad del usuario, exigencia formal (contrato, estándar) y su representación escrita.', 'ir1', 'Requisito (IEEE)'],
     ['Ingeniería de requisitos (IR)', 'Proceso de descubrir, documentar y mantener los requisitos de un sistema de forma sistemática y repetible. Su meta: una especificación correcta y completa, acordada entre cliente y desarrolladores.', 'ir1', 'Ingeniería de requisitos (cátedra)'],
-    ['¿Qué subraya la definición de IR de Boehm?', 'Que la especificación sea completa, consistente y no ambigua, y sirva de base de acuerdos entre todas las partes.', 'ir1', 'IR según Boehm'],
-    ['¿Qué subraya la definición de IR de Leite?', 'El intercambio de puntos de vista para recopilar y modelar lo que hará el sistema. Su producto es un modelo del que sale el documento de requisitos.', 'ir1', 'IR según Leite'],
     ['Beneficios de la IR', 'Gestión estructurada, mejor predicción de cronogramas, menos costos y retrasos, más calidad, mejor comunicación y menos rechazos de usuarios.', 'ir1'],
     ['Requisito funcional', 'Declaración de un servicio que provee el sistema y de cómo reacciona en situaciones particulares.', 'ir2'],
     ['Requisito no funcional', 'Restricción sobre los servicios o funciones (tiempo, proceso, estándares). Se refiere a propiedades emergentes: fiabilidad, tiempo de respuesta, almacenamiento. Suele ser más crítico.', 'ir2'],
@@ -1348,13 +1320,12 @@ ${extra(`<p><b>Otras miradas sobre la validación</b> (ver también la lección 
     ['Fases de la entrevista', 'Preparación → realización (apertura, desarrollo, terminación) → análisis. Máx. 2 h, 20 % entrevistador / 80 % entrevistado, orden top-down.', 'ir6'],
     ['Preguntas abiertas y cerradas', 'Abiertas: el encuestado responde con su propia terminología. Cerradas: se predeterminan las respuestas y elige una.', 'ir6'],
     ['Fases del brainstorming', 'Preparación → generación (sin críticas, muchas ideas, combinar) → consolidación (revisar, descartar, priorizar) → documentación. De 4 a 10 participantes.', 'ir6'],
-    ['Caso de uso', 'Secuencia de interacciones entre el sistema, visto como caja negra, y uno o más actores (personas u otros sistemas). Propuesto por Jacobson.', 'ir6'],
+    ['Caso de uso', 'Secuencia de interacciones entre el sistema, visto como caja negra, y uno o más actores (personas u otros sistemas).', 'ir6'],
     ['Evento vs. caso de uso', 'Evento: algo puntual de afuera al que el sistema responde (una entrada, un proceso, una salida). Caso de uso: el diálogo completo entre actor y sistema; puede agrupar varios eventos.', 'ir6'],
     ['JAD', 'Joint Application Development (IBM, 1977): reuniones grupales de 2 a 4 días. Principios: dinámica de grupo, ayudas visuales, proceso organizado, documentación WYSIWYG.', 'ir6'],
     ['ERS', 'Especificación de requisitos del software: la declaración oficial de lo que se les pide a los desarrolladores (documento de requisitos). Incluye los requisitos del usuario y los del sistema. El IEEE 830 la organiza en 4 secciones.', 'ir7'],
     ['PDL', 'Lenguaje de descripción de programas: deriva de uno de programación (Java, Ada) y especifica de forma operacional. Se verifica con herramientas; útil para secuencias de acciones ordenadas e interfaces de hardware y software.', 'ir7'],
     ['Estructura de la ERS (IEEE 830)', '1 Introducción · 2 Descripción general (contexto) · 3 Requisitos específicos (la más larga) · 4 Apéndices.', 'ir7'],
-    ['Organizar las funciones (3.2)', 'Por tipos de usuario, objetos, objetivos, estímulos o jerarquía funcional, justificando la elección.', 'ir7'],
     ['Buena ERS (IEEE 830)', 'Correcta, no ambigua, completa, consistente, clasificada, verificable, modificable y trazable.', 'ir8'],
     ['Requisito verificable', 'Existe un proceso finito y no costoso para demostrar que el sistema lo cumple. «A veces», «bien», «adecuado» lo impiden.', 'ir8'],
     ['Trazabilidad', 'Hacia atrás: origen del requisito (documento, persona). Hacia adelante: componentes del sistema que lo realizan.', 'ir8']

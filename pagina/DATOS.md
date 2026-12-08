@@ -127,11 +127,11 @@ Las lecciones son para estudiar un final: tienen que decir **qué es cada cosa**
 2. **Una sola definición por concepto.** No encadenar «según A…, según B…, para C…». Se elige la más clara. Si dos fuentes dicen cosas distintas y eso importa para el examen, va **una** línea en un `ojo()` o en `extra()`.
 3. **Sin «según tal autor» en el texto.** Los autores van en `src`. Se nombra a un autor solo si su nombre es parte de lo que hay que saber (Bertalanffy creó la TGS, Boehm el espiral, Sommerville clasifica los no funcionales).
 4. **Frases cortas** (menos de ~25 palabras), voz activa, palabras comunes. Un término técnico se explica en la misma frase («biunívoca» → «de ida y vuelta»).
-5. **Lo central primero, el detalle plegado.** Historia, fechas, listas de nombres secundarios, matices entre autores y clasificaciones poco usadas van al final, en `extra('…')` («Para ampliar»), que queda plegado. No se borra contenido del material: se reubica.
+5. **Lo central primero, el detalle plegado.** Historia, fechas, listas de nombres secundarios, matices entre autores y clasificaciones poco usadas van al final, en `extra('…')` («Para ampliar»), que queda plegado. No se borra contenido del material: se reubica. Lo que va ahí es **opcional**: no se pregunta (regla 9).
 6. **Comparar con tablas.** Todo lo que se confunde (A vs. B) va en una `tabla()` con una columna de ejemplo.
 7. **Orden de cada lección:** qué es → para qué sirve / por qué existe → partes o tipos → con qué se confunde → ejemplo. 2-3 `pensa()` por lección.
 8. **`obj`**: 2-3 objetivos cortos. **`mem`**: 3-5 líneas tipo fórmula («Retro negativa = corrige = estabiliza»).
-9. **Preguntas, tarjetas y desarrollo**: sin «Según A y B,» en el enunciado salvo que la pregunta sea justamente sobre una diferencia entre autores. Que se puedan responder con lo que dice la lección (incluido lo de «Para ampliar»).
+9. **Preguntas, tarjetas y desarrollo**: sin «Según A y B,» en el enunciado salvo que la pregunta sea justamente sobre una diferencia entre autores. Que se puedan responder con el **cuerpo** de la lección, sin abrir «Para ampliar». Lo de `extra()` es opcional y no se toma en ningún lado: ni en el banco, ni en los controles, ni en los casos, ni en las tarjetas, ni en los puntos clave del desarrollo, ni en las diferencias. Si un dato de «Para ampliar» es importante (por ejemplo, porque está en `00_RESUMEN_GENERAL.md`), se pasa al cuerpo y recién ahí se pregunta.
 ## Criterios de redacción
 - Español rioplatense con voseo en las consignas («Elegí», «Marcá», «Ordená»). Claro y directo.
 - Todo tiene que salir del material de la materia (carpetas `01_…` a `08_…` y `00_RESUMEN_GENERAL.md`). Si algo no sale de ahí, va con `fuera: true` o dentro de `fuera()`.
